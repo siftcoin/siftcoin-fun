@@ -16,7 +16,6 @@
   .detail-tab{padding:6px 12px;border-radius:9999px;font-size:12px;background:#262626;color:#d4d4d4;white-space:nowrap}
   .detail-tab.active{background:#FFD500;color:#000;font-weight:700}
   .detail-row{display:flex;gap:8px;padding:8px 0;border-bottom:1px solid #262626;font-size:13px}
-  /* BARU: badge hype narrative */
   .hype-hot{background:#ef4444;color:#fff}
   .hype-warm{background:#f59e0b;color:#000}
   .hype-cold{background:#3f3f46;color:#d4d4d4}
@@ -73,12 +72,10 @@
         </div>
         <p id="emptyHint" class="text-sm text-zinc-400 mt-4" data-i="emptyHint"></p>
         <div id="checks" class="mt-4 space-y-2 text-sm"></div>
-        <!-- BARU: Insight Sifty (dari chat.js: insight / narrative) - Penjelasan Top Holder + Dev -->
         <div id="insightBox" class="hidden mt-4 bg-zinc-900 border border-zinc-800 rounded-xl p-3">
           <b class="text-sm">💡 Insight Sifty</b>
           <p id="insightText" class="text-sm text-zinc-300 mt-1 whitespace-pre-wrap"></p>
         </div>
-        <!-- BARU: Narrative Memecoin (dari chat.js: coinNarrative) - Cerita koinnya -->
         <div id="narrativeBox" class="hidden mt-4 bg-yellow-400/10 border border-yellow-400/30 rounded-xl p-3">
           <div class="flex justify-between items-start gap-2">
             <b class="text-sm">📖 Narrative</b>
@@ -177,7 +174,7 @@ const TXT = {
   EN:{pro:"• Remove ads",login:"Login",signup:"Sign Up",h1:"SIFTY AI — Your Solana Memecoin Risk Scanner",sub:"Paste a token address. Sifty checks on-chain risk signals and explains them in plain words. Not financial advice.",example:"EXAMPLE ONLY",exQ:"I just scanned a new coin. Is it risky?",exA:"Example: Score 82/100 — LOW RISK",exB:"Mint authority revoked • LP mostly locked • No big warnings. Low risk is not a guarantee.",emptyHint:"Scan a token to see real data here.",holders:"Holders",vol:"Volume 24h",liq:"Liquidity",scanTitle:"🔍 Quick Scanner",caPh:"Enter token address...",scanBtn:"Scan Now →",scanning:"Scanning...",scanHint:"Scan any Solana token",loading:"🧠 Sifty is sniffing the trail...",chatPh:"Ask Sifty...",hello:"Hi! Paste a token address and I will sniff out the warning signs. I can't guarantee any coin is safe, so always do your own research.",you:"You",badCA:"That doesn't look like a valid Solana address.",limit:"Free scans used up. Log in for unlimited scans.",left:"GUEST - Scans left: ",soon:"Coming soon!",thinking:"⏳ Thinking...",wallet:"Connect Wallet",google:"Continue with Google",account:"Account",tabHist:"Scan history",tabPw:"Password",noHist:"No scans yet. Your scans will appear here.",scanAgain:"Scan again",clearHist:"Clear history",clearConfirm:"Delete all your scan history?",pwNew:"New password",pwConfirm:"Confirm new password",pwMismatch:"Passwords do not match.",pwChanged:"Password changed.",histLocal:"History is saved on this device only (database not set up).",or:"or",forgot:"Forgot password?",resetT:"Reset password",sendReset:"Send reset link",resetSent:"If that email has an account, a reset link is on its way.",newPassT:"Set a new password",newPass:"New password",savePass:"Save password",passUpdated:"Password updated. You are logged in.",backToLogin:"Back to log in",needEmail:"Enter your email.",logout:"Log out",unlimited:"Unlimited scans",email:"Email",pass:"Password",loginT:"Log in",signupT:"Create account",doLogin:"Log in",doSignup:"Sign up",toSignup:"No account? Sign up",toLogin:"Have an account? Log in",checkEmail:"Check your email to confirm your account, then log in.",pw8:"Password must be at least 8 characters.",supaMissing:"Login is not configured yet.",buy:"Connect Wallet & Buy ",loginToBuy:"Log in to buy",noBuy:"Buying is disabled: this token is flagged as rugged.",riskConfirm:"This token is HIGH RISK. You can lose everything. Continue to the swap?",buyNote:"Swaps run on Jupiter. Check the address and only use money you can afford to lose.",jupWait:"Swap is still loading. Try again in a moment.",adLabel:"ADVERTISEMENT",adWait:"Close in ",adClose:"Close",swapOk:"✅ Swap sent: ",swapErr:"❌ Swap failed or was cancelled.",roast:"🔥 ",q:["Why this score?","What should I check next?","Who holds the supply?","Is it a rug?"]},
   ID:{pro:"• Hapus iklan",login:"Masuk",signup:"Daftar",h1:"SIFTY AI — Pemindai Risiko Memecoin Solana",sub:"Tempel alamat token. Sifty memeriksa sinyal risiko on-chain dan menjelaskannya dengan bahasa sederhana. Bukan saran investasi.",example:"CONTOH SAJA",exQ:"Aku baru scan koin baru. Berisiko gak?",exA:"Contoh: Skor 82/100 — RISIKO RENDAH",exB:"Mint authority dicabut • LP sebagian besar terkunci • Tidak ada peringatan besar. Risiko rendah bukan jaminan.",emptyHint:"Scan token untuk melihat data asli di sini.",holders:"Pemegang",vol:"Volume 24j",liq:"Likuiditas",scanTitle:"🔍 Scan Cepat",caPh:"Masukkan alamat token...",scanBtn:"Scan Sekarang →",scanning:"Memindai...",scanHint:"Scan token Solana apa pun",loading:"🧠 Sifty lagi mengendus jejak...",chatPh:"Tanya Sifty...",hello:"Halo! Tempel alamat token dan aku endus tanda bahayanya. Aku tidak bisa menjamin koin mana pun aman, jadi tetap riset sendiri ya.",you:"Kamu",badCA:"Itu bukan alamat Solana yang valid.",limit:"Scan gratis habis. Login untuk scan tanpa batas.",left:"TAMU - Sisa scan: ",soon:"Segera hadir!",thinking:"⏳ Mikir dulu...",wallet:"Hubungkan Wallet",google:"Lanjut dengan Google",account:"Akun",tabHist:"Riwayat scan",tabPw:"Kata sandi",noHist:"Belum ada scan. Scan kamu akan muncul di sini.",scanAgain:"Scan lagi",clearHist:"Hapus riwayat",clearConfirm:"Hapus semua riwayat scan?",pwNew:"Kata sandi baru",pwConfirm:"Ulangi kata sandi baru",pwMismatch:"Kata sandi tidak cocok.",pwChanged:"Kata sandi diubah.",histLocal:"Riwayat hanya tersimpan di perangkat ini (database belum disiapkan).",or:"atau",forgot:"Lupa kata sandi?",resetT:"Atur ulang kata sandi",sendReset:"Kirim tautan reset",resetSent:"Jika email itu punya akun, tautan reset sedang dikirim.",newPassT:"Buat kata sandi baru",newPass:"Kata sandi baru",savePass:"Simpan kata sandi",passUpdated:"Kata sandi diperbarui. Kamu sudah masuk.",backToLogin:"Kembali ke login",needEmail:"Masukkan emailmu.",logout:"Keluar",unlimited:"Scan tanpa batas",email:"Email",pass:"Kata sandi",loginT:"Masuk",signupT:"Buat akun",doLogin:"Masuk",doSignup:"Daftar",toSignup:"Belum punya akun? Daftar",toLogin:"Sudah punya akun? Masuk",checkEmail:"Cek emailmu untuk konfirmasi akun, lalu masuk.",pw8:"Kata sandi minimal 8 karakter.",supaMissing:"Login belum dikonfigurasi.",buy:"Hubungkan Wallet & Beli ",loginToBuy:"Masuk untuk membeli",noBuy:"Pembelian dinonaktifkan: token ini ditandai rugged.",riskConfirm:"Token ini RISIKO TINGGI. Kamu bisa kehilangan semuanya. Lanjut ke swap?",buyNote:"Swap berjalan di Jupiter. Periksa alamatnya dan gunakan hanya dana yang siap hilang.",jupWait:"Swap masih dimuat. Coba lagi sebentar.",adLabel:"IKLAN",adWait:"Tutup dalam ",adClose:"Tutup",swapOk:"✅ Swap terkirim: ",swapErr:"❌ Swap gagal atau dibatalkan.",roast:"🔥 ",q:["Kenapa skornya segini?","Apa yang perlu dicek lagi?","Siapa pemegang suplai?","Ini rug gak?"]}
 };
-const SUPABASE_URL = 'YOUR_SUPABASE_URL', SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+const SUPABASE_URL = 'https://plfjfxglxpqcozefqsoz.supabase.co', SUPABASE_ANON_KEY = 'sb_publishable_lw2yyRzwuqFFTPeABXp0_w_N2pDDFzo';
 const SOL = 'So11111111111111111111111111111111111111112';
 const sb = (window.supabase && !SUPABASE_URL.startsWith('YOUR_')) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 let session = null, authMode = 'login', lastScan = null, adTimer = null;
@@ -206,13 +203,11 @@ function clearCA(){
   $('coinMeta').textContent=''; $('dataSourceLabel').textContent='';
   $('coinHolders').textContent='—'; $('coinVolume').textContent='—'; $('coinLP').textContent='—';
   $('checks').innerHTML=''; $('detailTabs').classList.add('hidden'); $('detailPanel').innerHTML='';
-  // BARU: reset box Insight + Narrative juga
   $('insightBox').classList.add('hidden'); $('insightText').textContent='';
   $('narrativeBox').classList.add('hidden');
   $('emptyHint').classList.remove('hidden');
 }
 
-// ===== 5 tab detail - SEKARANG NYAMBUNG KE chat.js BARU (topHolders, dev, goplusTop10Pct) =====
 let activeDetailTab = 'chart';
 function showDetailTab(tab){
   activeDetailTab = tab;
@@ -227,7 +222,6 @@ function showDetailTab(tab){
     <iframe src="https://dexscreener.com/solana/${encodeURIComponent(lastScan.ca)}?embed=1&theme=dark&info=0" class="w-full h-[320px] rounded-xl border border-zinc-800 bg-black" loading="lazy"></iframe>
     <p class="text-[11px] text-zinc-500 mt-2">Jika chart kosong, token belum ter-index DexScreener atau masih baru. Coba lagi dalam beberapa menit.</p>`;
   } else if(tab==='holders'){
-    // BARU: pakai lastScan.topHolders (dari chat.js) - bukan lagi cuma dari checks
     const top = Array.isArray(lastScan.topHolders) ? lastScan.topHolders : [];
     const holderChecks = findCheck('holder','top holder','supply','distribution');
     let html = row('👥','Total Holders', lastScan.holders ? lastScan.holders.toLocaleString() : '—');
@@ -251,7 +245,6 @@ function showDetailTab(tab){
     const mintChecks = findCheck('mint','freeze','authority','metadata','mutable');
     p.innerHTML = mintChecks.length ? mintChecks.map(c=>row(ICON[c.status]||'❔', c.label, c.detail)).join('') : emptyRow('Data Mint / Freeze belum tersedia — kemungkinan RugCheck + GoPlus gagal untuk token ini. Jangan anggap aman.');
   } else if(tab==='dev'){
-    // BARU: pakai lastScan.dev (dari chat.js: creator + creatorTokens) - bukan lagi cuma dari checks
     const dev = lastScan.dev || null;
     const devChecks = findCheck('dev','creator','deployer','owner');
     let html = '';
@@ -342,7 +335,10 @@ async function saveHistory(d){
 async function loadHistory(){
   let remote=[], dbOk=false;
   if(sb){ try{ const {data,error}=await sb.from('scan_history').select('ca,symbol,name,score,level,verdict,created_at').order('created_at',{ascending:false}).limit(HIST_MAX); if(!error){ remote=data||[]; dbOk=true; } }catch(e){} }
-  const rows = remote.concat(localHist()).sort((a,b)=> new Date(b.created_at)-new Date(a.created_at)).slice(0,HIST_MAX);
+  // FIX: cegah dobel - kalo udah ada di Supabase, jangan tampilin lagi yang dari HP
+  const seen = new Set(remote.map(r=>r.ca+'|'+r.created_at));
+  const localOnly = localHist().filter(r=>!seen.has(r.ca+'|'+r.created_at));
+  const rows = remote.concat(localOnly).sort((a,b)=> new Date(b.created_at)-new Date(a.created_at)).slice(0,HIST_MAX);
   return {rows, dbOk};
 }
 async function renderHistory(){
@@ -457,17 +453,14 @@ async function scanCoin(){
     $('coinChange').className = ch>0 ? 'text-green-400' : 'text-red-400';
     $('coinScore').textContent = d.score+'/100 '+d.verdict; $('coinScore').className = 'font-bold '+(COLOR[d.level]||'');
     $('coinMeta').textContent = 'SIFT score';
-    // BARU: label sumber data dari chat.js baru
     $('dataSourceLabel').textContent = d.dataSource ? 'Data dari: '+d.dataSource : '';
     $('coinHolders').textContent = d.holders ? d.holders.toLocaleString() : '—';
     $('coinVolume').textContent = fmt(d.volume24h); $('coinLP').textContent = fmt(d.liquidity);
     $('checks').innerHTML = '';
     d.checks.forEach(c => { const row=document.createElement('div'); row.className='flex gap-2'; const i=document.createElement('span'); i.textContent=ICON[c.status]||'❔'; const tx=document.createElement('span'); tx.textContent=c.label+': '+c.detail; row.append(i,tx); $('checks').appendChild(row); });
-    // BARU: Insight Sifty (insight / narrative) - hanya tampil kalo ada
     const insight = d.insight || d.narrative || null;
     if(insight){ $('insightBox').classList.remove('hidden'); $('insightText').textContent = insight; }
     else { $('insightBox').classList.add('hidden'); $('insightText').textContent=''; }
-    // BARU: Narrative Memecoin (coinNarrative) - hanya tampil kalo ada
     if(d.coinNarrative){
       $('narrativeBox').classList.remove('hidden');
       $('narrativeTheme').textContent = d.coinNarrative.theme || '';
@@ -480,7 +473,6 @@ async function scanCoin(){
       hypeEl.className = 'text-[11px] px-2 py-0.5 rounded-full font-bold ' + (hype.includes('PANAS')||hype.includes('HOT') ? 'hype-hot' : hype.includes('HANGAT')||hype.includes('WARM') ? 'hype-warm' : 'hype-cold');
     } else { $('narrativeBox').classList.add('hidden'); }
     $('detailTabs').classList.remove('hidden'); showDetailTab('chart');
-    // BARU: lastContext sekarang ikut bawa narrative + insight, biar chat Sifty nyambung
     lastContext = d.symbol+' | '+d.verdict+' '+d.score+'/100 | '+d.checks.map(c=>c.label+':'+c.status).join(', ') + (d.coinNarrative ? ' | Narrative: '+d.coinNarrative.theme+' - '+d.coinNarrative.story : '') + (insight ? ' | Insight: '+insight : '') + (d.dataSource ? ' | Source: '+d.dataSource : '');
     addChat('Sifty', d.score+'/100 — '+d.verdict+'\n'+d.reason+(d.roast ? '\n\n'+t('roast')+d.roast : ''));
   }catch(e){ addChat('Sifty','❌ '+e.message); }
