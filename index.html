@@ -199,7 +199,7 @@ const FALLBACK_TRENDING = [
 ];
 let TRENDING = [...FALLBACK_TRENDING];
 let trendData = {};
-  async function loadTrending(){
+async function loadTrending(){
   const list = $('trendList'); if(!list) return;
   list.innerHTML = `<p class="text-center text-xs text-zinc-500 py-4">Loading trending...</p>`;
   try{
@@ -312,4 +312,103 @@ async function saveHistory(d){ if(!session) return; const row = {user_id:session
 async function loadHistory(){ let remote=[], dbOk=false; if(sb){ try{ const {data,error}=await sb.from('scan_history').select('ca,symbol,name,score,level,verdict,created_at').order('created_at',{ascending:false}).limit(HIST_MAX); if(!error){ remote=data||[]; dbOk=true; } }catch(e){} } const seen = new Set(remote.map(r=>r.ca+'|'+r.created_at)); const localOnly = localHist().filter(r=>!seen.has(r.ca+'|'+r.created_at)); const rows = remote.concat(localOnly).sort((a,b)=> new Date(b.created_at)-new Date(a.created_at)).slice(0,HIST_MAX); return {rows, dbOk}; }
 async function renderHistory(){ const list=$('histList'); list.innerHTML=''; $('histMsg').textContent='…'; const {rows,dbOk}=await loadHistory(); $('histMsg').textContent = dbOk ? '' : t('histLocal'); $('histClear').classList.toggle('hidden', !rows.length); if(!rows.length){ $('histMsg').textContent = t('noHist'); return; } const fmtDate = x => { try{ return new Date(x).toLocaleString(lang==='ID'?'id-ID':'en-US',{dateStyle:'medium',timeStyle:'short'}); }catch(e){ return ''; } }; rows.forEach(r=>{ const row=document.createElement('div'); row.className='bg-zinc-900 rounded-lg p-3 flex justify-between items-center gap-3 text-sm'; const l=document.createElement('div'); l.className='min-w-0'; const top=document.createElement('div'); const sym=document.createElement('b'); sym.textContent='$'+(r.symbol||'?')+' '; const v=document.createElement('span'); v.className='text-xs '+(COLOR[r.level]||''); v.textContent=r.score+'/100 '+r.verdict; top.append(sym,v); const sub=document.createElement('div'); sub.className='text-[11px] text-zinc-500 truncate'; sub.textContent=fmtDate(r.created_at)+' • '+String(r.ca).slice(0,6)+'…'+String(r.ca).slice(-4); l.append(top,sub); const b=document.createElement('button'); b.className='bg-zinc-800 px-3 py-1.5 rounded-full text-xs shrink-0'; b.textContent=t('scanAgain'); b.onclick=()=>{ closeAccount(); $('caInput').value=r.ca; toggleClearBtn(); scanCoin(); }; row.append(l,b); list.appendChild(row); }); }
 async function clearHistory(){ if(!confirm(t('clearConfirm'))) return; if(sb){ try{ await sb.from('scan_history').delete().eq('user_id',session.user.id); }catch(e){} } try{ localStorage.removeItem(lk()); }catch(e){} renderHistory(); }
-function accTab(w){ const h=w==='hist'; $('histPane').classList.toggle('hidden',!h); $('pwPane').classList.toggle('hidden',h); $('tabHist').className='px-3 py-1.5 rounded-full '+(h?'gold font-bold':'bg-zinc-800 text-zinc-300'); $('tabPw').className='px-3 py-1.5 rounded-full '+(h?'bg-zinc-800 text-zinc-300':'gold font-bol
+function accTab(w){ const h=w==='hist'; $('histPane').classList.toggle('hidden',!h); $('pwPane').classList.toggle('hidden',h); $('tabHist').className='px-3 py-1.5 rounded-full '+(h?'gold font-bold':'bg-zinc-800 text-zinc-300'); $('tabPw').className='px-3 py-1.5 rounded-full '+(h?'bg-zinc-800 text-zinc-300':'gold font-bold'); if(h) renderHistory(); else { $('newPw1').value=''; $('newPw2').value=''; pwMsg(''); } }
+function openAccount(){ if(!session) return openLogin('login'); $('accEmail').textContent=session.user.email||''; $('accModal').classList.remove('hidden'); accTab('hist'); }
+function closeAccount(){ $('accModal').classList.add('hidden'); }
+function pwMsg(m,ok){ const e=$('pwMsg'); e.textContent=m; e.className='text-xs mt-3 min-h-[1rem] '+(ok?'text-green-400':'text-red-400'); }
+async function changePassword(){ const a=$('newPw1').value, b=$('newPw2').value; if(a.length<8){ pwMsg(t('pw8')); return; } if(a!==b){ pwMsg(t('pwMismatch')); return; } if(!sb){ pwMsg(t('supaMissing')); return; } $('pwSave').disabled=true; try{ const {error}=await sb.auth.updateUser({password:a}); if(error) throw error; $('newPw1').value=''; $('newPw2').value=''; pwMsg(t('pwChanged'),true); } catch(e){ pwMsg(e.message); } finally{ $('pwSave').disabled=false; } }
+function maybeAd(){ if(!session) return; const k='siftAds:'+session.user.id; let n=0; try{ n=(+localStorage.getItem(k)||0)+1; localStorage.setItem(k,String(n)); }catch(e){} if(n>0 && n%10===0) showAd(); }
+function showAd(){ const btn=$('adClose'); let left=5; btn.disabled=true; btn.textContent=t('adWait')+left+'s'; $('adModal').classList.remove('hidden'); clearInterval(adTimer); adTimer=setInterval(()=>{ left--; if(left<=0){ clearInterval(adTimer); btn.disabled=false; btn.textContent=t('adClose'); btn.focus(); } else btn.textContent=t('adWait')+left+'s'; },1000); }
+function closeAd(){ $('adModal').classList.add('hidden'); }
+let connectedWallet = null;
+function openWalletModal(){
+  const isMobile = /Android|iPhone|iPad/i.test(navigator.userAgent);
+  $('phantomStatus').textContent = window.solana?.isPhantom ? '✅ Detected' : (isMobile ? '📱 Open from Phantom app' : 'Not installed');
+  $('solflareStatus').textContent = window.solflare?.isSolflare ? '✅ Detected' : (isMobile ? '📱 Open from Solflare app' : 'Not installed');
+  $('backpackStatus').textContent = window.backpack?.isBackpack ? '✅ Detected' : 'Not installed';
+  if(connectedWallet){
+    $('walletAddr').classList.remove('hidden');
+    $('walletAddr').textContent = 'Connected: ' + connectedWallet.slice(0,4) + '...' + connectedWallet.slice(-4);
+    $('disconnectWalletBtn').classList.remove('hidden');
+  } else {
+    $('walletAddr').classList.add('hidden');
+    $('disconnectWalletBtn').classList.add('hidden');
+  }
+  $('walletModal').classList.remove('hidden');
+}
+function closeWalletModal(){ $('walletModal').classList.add('hidden'); }
+function setWallet(addr){
+  connectedWallet = addr;
+  const btn = $('walletBtn');
+  if(btn) btn.textContent = addr.slice(0,4) + '...' + addr.slice(-4);
+  closeWalletModal();
+  addChat('Sifty', '✅ Wallet connected: ' + addr.slice(0,4) + '...' + addr.slice(-4));
+}
+async function connectPhantom(){
+  try{
+    if(window.solana?.isPhantom){
+      const r = await window.solana.connect();
+      return setWallet(r.publicKey.toString());
+    }
+    if(/Android|iPhone/i.test(navigator.userAgent)){
+      window.open('https://phantom.app/download', '_blank');
+      alert('Install Phantom, then open siftcoin.fun from the browser INSIDE the Phantom app, then click Connect again.');
+    } else {
+      window.open('https://phantom.app/download', '_blank');
+    }
+  }catch(e){ alert('Phantom: ' + e.message); }
+}
+async function connectSolflare(){
+  try{
+    if(window.solflare?.isSolflare){
+      await window.solflare.connect();
+      return setWallet(window.solflare.publicKey.toString());
+    }
+    window.open('https://solflare.com/download', '_blank');
+  }catch(e){ alert('Solflare: ' + e.message); }
+}
+async function connectBackpack(){
+  try{
+    if(window.backpack?.isBackpack){
+      const r = await window.backpack.connect();
+      return setWallet(r.publicKey.toString());
+    }
+    window.open('https://backpack.app/download', '_blank');
+  }catch(e){ alert('Backpack: ' + e.message); }
+}
+function connectJupiterWallet(){ closeWalletModal(); openJupiter(lastScan && lastScan.ca); }
+async function disconnectWallet(){
+  try{ if(window.solana?.isPhantom) await window.solana.disconnect(); }catch(e){}
+  connectedWallet = null;
+  const btn = $('walletBtn'); if(btn) btn.textContent = 'Connect Wallet';
+  closeWalletModal();
+}
+function openJupiter(mint){ if(!session) return openLogin('login'); if(!window.Jupiter){ alert(t('jupWait')); return; } try{ window.Jupiter.close(); }catch(e){} window.Jupiter.init({ displayMode:'modal', formProps: mint ? {initialInputMint:SOL, initialOutputMint:mint} : {initialInputMint:SOL, initialOutputMint:SOL}, onSuccess:({txid})=>addChat('Sifty', t('swapOk')+'https://solscan.io/tx/'+txid), onSwapError:()=>addChat('Sifty', t('swapErr')) }); }
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeLogin(); closeAccount(); closeWalletModal(); } });
+function addChat(who, text){ const div = document.createElement('div'); div.className='chat-bubble p-3 rounded-xl text-sm flex gap-2'; const img = document.createElement('img'); img.src='logo.png'; img.alt=''; img.className='w-6 h-6 rounded-full shrink-0'; const span = document.createElement('span'); const b=document.createElement('b'); b.textContent=who+': '; const body = document.createElement('span'); body.textContent = text; span.append(b, body); div.append(img, span); $('chatBox').appendChild(div); $('chatBox').scrollTop = $('chatBox').scrollHeight; return body; }
+async function api(payload){ const headers = {'Content-Type':'application/json'}; if(session) headers.Authorization = 'Bearer '+session.access_token; const r = await fetch('/api/chat',{method:'POST',headers,body:JSON.stringify({...payload,lang})}); let d = null; try{ d = await r.json(); }catch(e){} if(d && d.needLogin) openLogin('login', d.reply); if(!r.ok || !d) throw new Error((d && d.reply) || ('Server '+r.status)); return d; }
+const ICON = {ok:'✅',warn:'⚠️',bad:'❌',unknown:'❔'}; const COLOR = {LOW:'text-green-400',MEDIUM:'text-yellow-400',HIGH:'text-red-400'}; const fmt = n => (n==null||isNaN(n)) ? '—' : '$'+Math.round(n).toLocaleString();
+async function scanCoin(){
+  const ca = $('caInput').value.trim(); if(!B58.test(ca)){ addChat('Sifty','❌ '+t('badCA')); return; } if(!session && scansUsed() >= 3){ addChat('Sifty','🔒 '+t('limit')); openLogin('signup', t('limit')); return; }
+  const btn=$('scanBtn'); btn.disabled=true; btn.textContent=t('scanning'); $('scanLoading').classList.remove('hidden'); addChat(t('you'),'Scan: '+ca);
+  try{
+    const d = await api({type:'scan',ca}); lastScan = d; if(session){ saveHistory(d); maybeAd(); } else useScan(); $('emptyHint').classList.add('hidden'); currentCoin = d.symbol;
+    $('coinName').textContent = d.symbol + (d.name ? ' • '+d.name : ''); $('coinPrice').textContent = d.price ? '$'+d.price : '—'; const ch = d.priceChange24h; $('coinChange').textContent = (ch==null) ? '' : (ch>0?'+':'')+ch+'% 24h'; $('coinChange').className = ch>0 ? 'text-green-400' : 'text-red-400';
+    $('coinScore').textContent = d.score+'/100 '+d.verdict; $('coinScore').className = 'font-bold '+(COLOR[d.level]||''); $('coinMeta').textContent = 'SIFT score'; $('dataSourceLabel').textContent = d.dataSource ? (lang==='ID' ? 'Data dari: ' : 'Data from: ')+d.dataSource : '';
+    $('coinHolders').textContent = d.holders ? d.holders.toLocaleString() : '—'; $('coinVolume').textContent = fmt(d.volume24h); $('coinLP').textContent = fmt(d.liquidity);
+    $('checks').innerHTML = ''; d.checks.forEach(c => { const row=document.createElement('div'); row.className='flex gap-2'; const i=document.createElement('span'); i.textContent=ICON[c.status]||'❔'; const tx=document.createElement('span'); tx.textContent=c.label+': '+c.detail; row.append(i,tx); $('checks').appendChild(row); });
+    const insight = d.insight || d.narrative || null; if(insight){ $('insightBox').classList.remove('hidden'); $('insightText').textContent = insight; } else { $('insightBox').classList.add('hidden'); $('insightText').textContent=''; }
+    if(d.coinNarrative){ $('narrativeBox').classList.remove('hidden'); $('narrativeTheme').textContent = d.coinNarrative.theme || ''; $('narrativeStory').textContent = d.coinNarrative.story || ''; $('narrativeRisk').textContent = d.coinNarrative.riskNote || ''; $('narrativeExamples').textContent = d.coinNarrative.examples ? (lang==='ID' ? 'Contoh: ' : 'Examples: ')+d.coinNarrative.examples : ''; const hypeEl = $('narrativeHype'); const hype = d.coinNarrative.hype || ''; hypeEl.textContent = hype; hypeEl.className = 'text-[11px] px-2 py-0.5 rounded-full font-bold ' + (hype.includes('PANAS')||hype.includes('HOT') ? 'hype-hot' : hype.includes('HANGAT')||hype.includes('WARM') ? 'hype-warm' : 'hype-cold'); } else { $('narrativeBox').classList.add('hidden'); }
+    $('detailTabs').classList.remove('hidden'); showDetailTab('chart');
+    lastContext = d.symbol+' | '+d.verdict+' '+d.score+'/100 | '+d.checks.map(c=>c.label+':'+c.status).join(', ') + (d.coinNarrative ? ' | Narrative: '+d.coinNarrative.theme+' - '+d.coinNarrative.story : '') + (insight ? ' | Insight: '+insight : '') + (d.dataSource ? ' | Source: '+d.dataSource : '');
+    addChat('Sifty', d.score+'/100 — '+d.verdict+'\n'+d.reason+(d.roast ? '\n\n'+t('roast')+d.roast : ''));
+  }catch(e){ addChat('Sifty','❌ '+e.message); } finally{ btn.disabled=false; btn.textContent=t('scanBtn'); $('scanLoading').classList.add('hidden'); }
+}
+async function sendChat(){ const inp=$('chatInput'); const msg=inp.value.trim(); if(!msg) return; inp.value=''; addChat(t('you'),msg); const slot = addChat('Sifty', t('thinking')); try{ const d = await api({type:'chat',message:msg,history:hist.slice(-6),context:lastContext||currentCoin}); slot.textContent = d.reply; hist.push({role:'user',content:msg},{role:'assistant',content:d.reply}); hist = hist.slice(-12); }catch(e){ slot.textContent = '❌ '+e.message; } }
+$('chatInput').addEventListener('keydown',e=>{ if(e.key==='Enter') sendChat(); });
+$('caInput').addEventListener('keydown',e=>{ if(e.key==='Enter') scanCoin(); });
+$('caInput').addEventListener('input', toggleClearBtn);
+setLang('EN'); addChat('Sifty', t('hello')); initAuth(); loadTrending();
+</script>
+</body>
+</html>
