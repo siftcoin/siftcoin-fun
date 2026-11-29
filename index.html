@@ -13,6 +13,10 @@
   .card{background:#161616;border:1px solid #262626;border-radius:16px}
   .chat-bubble{background:#1e1e1e;border:1px solid #2a2a2a;white-space:pre-wrap;word-break:break-word}
   button:focus-visible,input:focus-visible{outline:3px solid #FFD500;outline-offset:2px}
+  /* === TAMBAHAN KECIL: tombol Clear + tab detail === */
+  .detail-tab{padding:6px 12px;border-radius:9999px;font-size:12px;background:#262626;color:#d4d4d4;white-space:nowrap}
+  .detail-tab.active{background:#FFD500;color:#000;font-weight:700}
+  .detail-row{display:flex;gap:8px;padding:8px 0;border-bottom:1px solid #262626;font-size:13px}
 </style>
 </head>
 <body>
@@ -66,11 +70,22 @@
         </div>
         <p id="emptyHint" class="text-sm text-zinc-400 mt-4" data-i="emptyHint"></p>
         <div id="checks" class="mt-4 space-y-2 text-sm"></div>
-        <div id="buyBox" class="hidden mt-4 border-t border-zinc-800 pt-4"><div id="buyBtnWrap"></div><p class="text-xs text-zinc-400 mt-2" data-i="buyNote"></p></div>
+        <!-- DIHAPUS: buyBox (Log in to buy + Swaps run on Jupiter...) -->
         <div class="grid grid-cols-3 text-center text-xs mt-4">
           <div><p class="text-zinc-400" data-i="holders"></p><b id="coinHolders">—</b></div>
           <div><p class="text-zinc-400" data-i="vol"></p><b id="coinVolume">—</b></div>
           <div><p class="text-zinc-400" data-i="liq"></p><b id="coinLP">—</b></div>
+        </div>
+        <!-- TAMBAHAN: 5 tombol kecil detail - muncul setelah scan -->
+        <div id="detailTabs" class="hidden mt-4 border-t border-zinc-800 pt-4">
+          <div class="flex gap-2 overflow-x-auto pb-1" id="detailTabBtns">
+            <button class="detail-tab active" data-tab="chart" onclick="showDetailTab('chart')">📊 Chart</button>
+            <button class="detail-tab" data-tab="holders" onclick="showDetailTab('holders')">👥 Holders</button>
+            <button class="detail-tab" data-tab="lp" onclick="showDetailTab('lp')">💧 LP Lock</button>
+            <button class="detail-tab" data-tab="mint" onclick="showDetailTab('mint')">🔒 Mint/Freeze</button>
+            <button class="detail-tab" data-tab="dev" onclick="showDetailTab('dev')">👨‍💻 Dev</button>
+          </div>
+          <div id="detailPanel" class="mt-3"></div>
         </div>
       </div>
 
@@ -84,11 +99,15 @@
 
     <div class="space-y-4">
       <div class="card p-5"><b class="text-lg" data-i="scanTitle"></b>
-        <input id="caInput" class="w-full bg-zinc-800 rounded-lg px-4 py-3 text-sm mt-4 outline-none" data-ip="caPh" aria-label="Token address" autocomplete="off" spellcheck="false">
+        <!-- TAMBAHAN: wrapper + tombol X Clear -->
+        <div class="relative mt-4">
+          <input id="caInput" class="w-full bg-zinc-800 rounded-lg px-4 pr-10 py-3 text-sm outline-none" data-ip="caPh" aria-label="Token address" autocomplete="off" spellcheck="false">
+          <button id="clearCaBtn" onclick="clearCA()" class="hidden absolute right-2 top-1/2 -translate-y-1/2 bg-zinc-700 hover:bg-zinc-600 w-6 h-6 rounded-full text-xs leading-none" aria-label="Clear">✕</button>
+        </div>
         <button onclick="scanCoin()" class="w-full gold font-bold py-3 rounded-lg mt-3" id="scanBtn"></button>
         <p class="text-xs text-zinc-400 mt-3" data-i="scanHint"></p>
         <p id="scanLoading" class="hidden text-xs text-yellow-300 mt-3 text-center" data-i="loading"></p>
-        <div class="flex gap-2 mt-3 flex-wrap text-xs" id="samples"></div>
+        <!-- DIHAPUS: <div id="samples"> BONK / POPCAT / WIF -->
       </div>
       <div class="card p-5"><b class="text-lg">$SIFT Tokenomics</b><ul class="text-sm space-y-2 mt-4 text-zinc-300"><li>• Total Supply: <span class="text-zinc-500">[TBD]</span></li><li>• Tax: <span class="text-zinc-500">[TBD]</span></li><li>• Liquidity: <span class="text-zinc-500">[TBD]</span></li><li>• Holders: <span class="text-zinc-500">[TBD]</span></li></ul></div>
     </div>
@@ -165,9 +184,54 @@ function setLang(l){
   authText(); updateUI();
 }
 
-// Full addresses; double-check them on dexscreener.com before relying on them.
-const SAMPLES = {BONK:'DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263',POPCAT:'7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr',WIF:'EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm'};
-Object.entries(SAMPLES).forEach(([n,ca]) => { const b=document.createElement('button'); b.className='bg-zinc-800 px-3 py-1 rounded-full'; b.textContent=n; b.onclick=()=>{ $('caInput').value=ca; scanCoin(); }; $('samples').appendChild(b); });
+// DIHAPUS: SAMPLES BONK / POPCAT / WIF + render tombol samples
+
+// ===== TAMBAHAN: Clear input scan =====
+function toggleClearBtn(){ $('clearCaBtn').classList.toggle('hidden', !$('caInput').value.trim()); }
+function clearCA(){
+  $('caInput').value=''; toggleClearBtn(); $('caInput').focus();
+  // Reset hasil scan ke awal, tanpa ganggu chat / login / fungsi lain
+  lastScan=null; currentCoin=''; lastContext='';
+  $('coinName').textContent='—'; $('coinPrice').textContent='—'; $('coinChange').textContent='';
+  $('coinScore').textContent='—'; $('coinScore').className='text-zinc-400';
+  $('coinMeta').textContent=''; $('coinHolders').textContent='—'; $('coinVolume').textContent='—'; $('coinLP').textContent='—';
+  $('checks').innerHTML=''; $('detailTabs').classList.add('hidden'); $('detailPanel').innerHTML='';
+  $('emptyHint').classList.remove('hidden');
+}
+
+// ===== TAMBAHAN: 5 tab detail hasil scan =====
+let activeDetailTab = 'chart';
+function showDetailTab(tab){
+  activeDetailTab = tab;
+  document.querySelectorAll('#detailTabBtns .detail-tab').forEach(b=>b.classList.toggle('active', b.dataset.tab===tab));
+  const p = $('detailPanel'); if(!lastScan){ p.innerHTML=''; return; }
+  const esc = s => String(s??'').replace(/</g,'&lt;');
+  const findCheck = (...keys) => (lastScan.checks||[]).filter(c=>keys.some(k=>(c.label+' '+c.detail).toLowerCase().includes(k)));
+  const row = (icon,label,val) => `<div class="detail-row"><span>${icon}</span><span class="text-zinc-400 w-32 shrink-0">${label}</span><b>${esc(val)}</b></div>`;
+  const emptyRow = (msg) => `<p class="text-xs text-zinc-400 py-2">${msg}</p>`;
+  if(tab==='chart'){
+    // DexScreener embed live - pakai CA token, tidak perlu pair address
+    p.innerHTML = `<p class="text-xs text-zinc-400 mb-2">Chart • LIVE — DexScreener • ${esc(lastScan.symbol||'')}</p>
+    <iframe src="https://dexscreener.com/solana/${encodeURIComponent(lastScan.ca)}?embed=1&theme=dark&info=0" class="w-full h-[320px] rounded-xl border border-zinc-800 bg-black" loading="lazy"></iframe>
+    <p class="text-[11px] text-zinc-500 mt-2">Jika chart kosong, token belum ter-index DexScreener atau masih baru. Coba lagi dalam beberapa menit.</p>`;
+  } else if(tab==='holders'){
+    const holderChecks = findCheck('holder','top holder','supply','distribution');
+    p.innerHTML = row('👥','Total Holders', lastScan.holders ? lastScan.holders.toLocaleString() : '—')
+      + (holderChecks.length ? holderChecks.map(c=>row(ICON[c.status]||'❔', c.label, c.detail)).join('') : emptyRow('Data holder detail belum tersedia dari provider untuk token ini.'))
+      + `<p class="text-[11px] text-zinc-500 mt-2">Aturan Sifty: 1 wallet &gt; 30% = bahaya. Top 10 &gt; 50% = rawan dump bareng.</p>`;
+  } else if(tab==='lp'){
+    const lpChecks = findCheck('liquidity','lp','lock','burn');
+    p.innerHTML = row('💧','Liquidity', lastScan.liquidity!=null ? '$'+Math.round(lastScan.liquidity).toLocaleString() : '—')
+      + row('📊','Volume 24h', lastScan.volume24h!=null ? '$'+Math.round(lastScan.volume24h).toLocaleString() : '—')
+      + (lpChecks.length ? lpChecks.map(c=>row(ICON[c.status]||'❔', c.label, c.detail)).join('') : emptyRow('Data LP Lock detail belum tersedia dari provider untuk token ini.'));
+  } else if(tab==='mint'){
+    const mintChecks = findCheck('mint','freeze','authority','metadata','mutable');
+    p.innerHTML = mintChecks.length ? mintChecks.map(c=>row(ICON[c.status]||'❔', c.label, c.detail)).join('') : emptyRow('Data Mint / Freeze belum tersedia — kemungkinan RugCheck gagal untuk token ini. Jangan anggap aman.');
+  } else if(tab==='dev'){
+    const devChecks = findCheck('dev','creator','deployer','owner');
+    p.innerHTML = devChecks.length ? devChecks.map(c=>row(ICON[c.status]||'❔', c.label, c.detail)).join('') : emptyRow('Data Dev / Creator belum tersedia dari provider untuk token ini. Cek manual di Solscan: siapa wallet pembuatnya, dan apakah dia pernah bikin token lain.');
+  }
+}
 
 // Guest scan counter (browser only; the server also limits guests per IP)
 function scansUsed(){ try{ const d=JSON.parse(localStorage.getItem('siftScans')||'{}'); return d.date===new Date().toDateString() ? d.n : 0; }catch(e){ return 0; } }
@@ -181,7 +245,7 @@ function updateUI(){
   $('authIn').classList.toggle('flex', on);
   $('userEmail').textContent = on ? (session.user.email||'') : '';
   $('scansLeft').textContent = on ? t('unlimited') : t('left') + Math.max(0, 3 - scansUsed()) + '/3';
-  renderBuy();
+  // DIHAPUS: renderBuy() - buyBox sudah dihapus dari card hasil scan
 }
 function authText(){
   const m=authMode;
@@ -261,7 +325,7 @@ async function renderHistory(){
     const sub=document.createElement('div'); sub.className='text-[11px] text-zinc-500 truncate'; sub.textContent=fmtDate(r.created_at)+' • '+String(r.ca).slice(0,6)+'…'+String(r.ca).slice(-4);
     l.append(top,sub);
     const b=document.createElement('button'); b.className='bg-zinc-800 px-3 py-1.5 rounded-full text-xs shrink-0'; b.textContent=t('scanAgain');
-    b.onclick=()=>{ closeAccount(); $('caInput').value=r.ca; scanCoin(); };
+    b.onclick=()=>{ closeAccount(); $('caInput').value=r.ca; toggleClearBtn(); scanCoin(); };
     row.append(l,b); list.appendChild(row);
   });
 }
@@ -306,21 +370,7 @@ function showAd(){
 }
 function closeAd(){ $('adModal').classList.add('hidden'); }
 
-// ===== Wallet + buy (Jupiter Plugin handles wallet connection and the swap) =====
-function renderBuy(){
-  const box=$('buyBox'), wrap=$('buyBtnWrap'); if(!lastScan){ box.classList.add('hidden'); return; }
-  box.classList.remove('hidden'); wrap.innerHTML='';
-  const b=document.createElement('button'); b.className='w-full gold font-bold py-3 rounded-lg';
-  if(!session){ b.textContent=t('loginToBuy'); b.onclick=()=>openLogin('login'); }
-  else if(lastScan.rugged){ b.className='w-full bg-zinc-800 text-zinc-400 py-3 rounded-lg'; b.disabled=true; b.textContent=t('noBuy'); }
-  else { b.textContent=t('buy')+'$'+lastScan.symbol; b.onclick=buyCoin; }
-  wrap.appendChild(b);
-}
-function buyCoin(){
-  if(!lastScan) return;
-  if(lastScan.level==='HIGH' && !confirm(t('riskConfirm'))) return;
-  openJupiter(lastScan.ca);
-}
+// ===== Wallet (Jupiter Plugin) - dipertahankan, buyBox di card sudah dihapus =====
 function openJupiter(mint){
   if(!session) return openLogin('login');
   if(!window.Jupiter){ alert(t('jupWait')); return; }
@@ -378,7 +428,8 @@ async function scanCoin(){
     $('coinVolume').textContent = fmt(d.volume24h); $('coinLP').textContent = fmt(d.liquidity);
     $('checks').innerHTML = '';
     d.checks.forEach(c => { const row=document.createElement('div'); row.className='flex gap-2'; const i=document.createElement('span'); i.textContent=ICON[c.status]||'❔'; const tx=document.createElement('span'); tx.textContent=c.label+': '+c.detail; row.append(i,tx); $('checks').appendChild(row); });
-    renderBuy();
+    // TAMBAHAN: tampilkan tab detail, default Chart
+    $('detailTabs').classList.remove('hidden'); showDetailTab('chart');
     lastContext = d.symbol+' | '+d.verdict+' '+d.score+'/100 | '+d.checks.map(c=>c.label+':'+c.status).join(', ');
     addChat('Sifty', d.score+'/100 — '+d.verdict+'\n'+d.reason+(d.roast ? '\n\n'+t('roast')+d.roast : ''));
   }catch(e){ addChat('Sifty','❌ '+e.message); }
@@ -396,6 +447,7 @@ async function sendChat(){
 }
 $('chatInput').addEventListener('keydown',e=>{ if(e.key==='Enter') sendChat(); });
 $('caInput').addEventListener('keydown',e=>{ if(e.key==='Enter') scanCoin(); });
+$('caInput').addEventListener('input', toggleClearBtn);
 setLang('EN'); addChat('Sifty', t('hello')); initAuth();
 </script>
 </body>
