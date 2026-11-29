@@ -122,293 +122,243 @@
     </div>
   </div>
 </main>
-<footer class="max-w-6xl mx-auto px-4 pb-10 text-zinc-400 text-sm leading-relaxed">
-  <h2 class="text-white text-xl font-bold mt-4" data-i="footerTitle">How to Check a Rug Pull on Solana with SiftCoin</h2>
-  <p class="mt-2" data-i="footerP1">SiftCoin ($SIFTCOIN) is built around Sifty AI, a Solana memecoin risk scanner at siftcoin.fun. Paste any Solana token address (CA) and Sifty checks on-chain signals: mint authority, freeze authority, liquidity lock, top holders, and dev wallet history.</p>
-</footer>
-<div id="walletModal" class="hidden fixed inset-0 z-[100] bg-black/80 flex items-center justify-center p-4">
-  <div class="card p-6 w-full max-w-sm">
-    <div class="flex justify-between items-center"><b class="text-lg">Connect Wallet</b><button onclick="closeWalletModal()" class="text-zinc-400 text-xl px-2">✕</button></div>
-    <p class="text-xs text-zinc-400 mt-1">Choose your Solana wallet. On mobile, open this site from inside your wallet app so it gets detected.</p>
-    <p id="walletAddr" class="hidden text-xs text-green-400 bg-green-400/10 border border-green-400/30 rounded-lg px-3 py-2 mt-3"></p>
-    <div class="space-y-2 mt-4">
-      <button onclick="connectPhantom()" class="w-full bg-zinc-800 hover:bg-zinc-700 rounded-xl p-3 flex items-center gap-3 text-left"><span class="text-2xl">👻</span><span><b class="text-sm block">Phantom</b><span class="text-xs text-zinc-400">Most popular</span></span><span class="ml-auto text-xs" id="phantomStatus"></span></button>
-      <button onclick="connectSolflare()" class="w-full bg-zinc-800 hover:bg-zinc-700 rounded-xl p-3 flex items-center gap-3 text-left"><span class="text-2xl">☀️</span><span><b class="text-sm block">Solflare</b><span class="text-xs text-zinc-400">Phantom alternative</span></span><span class="ml-auto text-xs" id="solflareStatus"></span></button>
-      <button onclick="connectBackpack()" class="w-full bg-zinc-800 hover:bg-zinc-700 rounded-xl p-3 flex items-center gap-3 text-left"><span class="text-2xl">🎒</span><span><b class="text-sm block">Backpack</b><span class="text-xs text-zinc-400">By Mad Lads</span></span><span class="ml-auto text-xs" id="backpackStatus"></span></button>
-      <button onclick="connectJupiterWallet()" class="w-full gold font-bold py-3 rounded-lg mt-2">Open Jupiter Swap →</button>
-      <button id="disconnectWalletBtn" onclick="disconnectWallet()" class="hidden w-full border border-zinc-600 py-2.5 rounded-lg text-sm mt-2">Disconnect Wallet</button>
-    </div>
-    <p class="text-[11px] text-zinc-500 mt-3">If the button does nothing on mobile: install Phantom / Solflare, open the app, use the browser inside that app, then open siftcoin.fun from there.</p>
-  </div>
-</div>
-<div id="loginModal" class="hidden fixed inset-0 z-[100] bg-black/80 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="authTitle">
-  <div class="card p-6 w-full max-w-sm">
-    <div class="flex justify-between items-center"><b id="authTitle" class="text-lg"></b><button onclick="closeLogin()" class="text-zinc-400 text-xl px-2" aria-label="Close">✕</button></div>
-    <div id="googleWrap"><button onclick="googleLogin()" class="w-full bg-white text-black font-bold py-3 rounded-lg mt-4 flex items-center justify-center gap-2"><span class="font-black text-base">G</span><span data-i="google"></span></button><p class="text-center text-xs text-zinc-500 mt-3" data-i="or"></p></div>
-    <label id="emailWrap" class="block text-sm mt-4"><span data-i="email"></span><input id="authEmail" type="email" autocomplete="email" class="w-full bg-zinc-800 rounded-lg px-4 py-3 text-sm mt-1 outline-none"></label>
-    <label id="passWrap" class="block text-sm mt-3"><span id="passLabel"></span><input id="authPass" type="password" autocomplete="current-password" class="w-full bg-zinc-800 rounded-lg px-4 py-3 text-sm mt-1 outline-none"></label>
-    <button id="forgotBtn" onclick="openLogin('reset')" class="text-xs text-zinc-400 underline mt-2" data-i="forgot"></button>
-    <p id="authMsg" class="text-xs mt-3 min-h-[1rem]" role="status"></p>
-    <button id="authSubmit" onclick="submitAuth()" class="w-full gold font-bold py-3 rounded-lg mt-2"></button>
-    <button id="authSwitch" onclick="switchAuth()" class="w-full text-xs text-zinc-400 mt-3 underline"></button>
-  </div>
-</div>
-<div id="accModal" class="hidden fixed inset-0 z-[100] bg-black/80 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="accTitle">
-  <div class="card p-6 w-full max-w-md">
-    <div class="flex justify-between items-center"><b id="accTitle" class="text-lg" data-i="account"></b><button onclick="closeAccount()" class="text-zinc-400 text-xl px-2" aria-label="Close">✕</button></div>
-    <p id="accEmail" class="text-xs text-zinc-400 mt-1"></p>
-    <div class="flex gap-2 mt-4 text-sm"><button id="tabHist" onclick="accTab('hist')" class="px-3 py-1.5 rounded-full" data-i="tabHist"></button><button id="tabPw" onclick="accTab('pw')" class="px-3 py-1.5 rounded-full" data-i="tabPw"></button></div>
-    <div id="histPane" class="mt-4"><div id="histList" class="space-y-2 max-h-72 overflow-y-auto"></div><p id="histMsg" class="text-xs text-zinc-400 mt-2"></p><button id="histClear" onclick="clearHistory()" class="text-xs underline text-zinc-400 mt-3" data-i="clearHist"></button></div>
-    <div id="pwPane" class="hidden mt-4">
-      <label class="block text-sm"><span data-i="pwNew"></span><input id="newPw1" type="password" autocomplete="new-password" class="w-full bg-zinc-800 rounded-lg px-4 py-3 text-sm mt-1 outline-none"></label>
-      <label class="block text-sm mt-3"><span data-i="pwConfirm"></span><input id="newPw2" type="password" autocomplete="new-password" class="w-full bg-zinc-800 rounded-lg px-4 py-3 text-sm mt-1 outline-none"></label>
-      <p id="pwMsg" class="text-xs mt-3 min-h-[1rem]" role="status"></p>
-      <button id="pwSave" onclick="changePassword()" class="w-full gold font-bold py-3 rounded-lg mt-2" data-i="savePass"></button>
+<div id="loginModal" class="hidden fixed inset-0 bg-black/80 z-[60] flex items-center justify-center px-4" role="dialog" aria-modal="true">
+  <div class="card p-5 w-full max-w-sm">
+    <div class="flex justify-between items-center"><b id="authTitle" class="text-lg"></b><button onclick="closeLogin()" class="text-zinc-400 text-xl leading-none" aria-label="Close">✕</button></div>
+    <div class="mt-4 space-y-3">
+      <div id="googleWrap"><button onclick="googleLogin()" class="w-full bg-white text-black font-bold py-2.5 rounded-lg text-sm">Continue with Google</button></div>
+      <div id="emailWrap"><label class="text-xs text-zinc-400" for="authEmail">Email</label><input id="authEmail" type="email" class="w-full bg-zinc-800 rounded-lg px-3 py-2.5 text-sm outline-none" autocomplete="email"></div>
+      <div id="passWrap"><label id="passLabel" class="text-xs text-zinc-400" for="authPass">Password</label><input id="authPass" type="password" class="w-full bg-zinc-800 rounded-lg px-3 py-2.5 text-sm outline-none"></div>
+      <button id="authSubmit" onclick="submitAuth()" class="w-full gold font-bold py-2.5 rounded-lg text-sm"></button>
+      <p class="text-center"><button id="authSwitch" onclick="switchAuth()" class="text-xs text-yellow-300 underline"></button></p>
+      <p class="text-center"><button id="forgotBtn" onclick="openLogin('reset')" class="text-xs text-zinc-400 underline" data-i="forgot"></button></p>
+      <p id="authMsg" class="text-xs mt-3 min-h-[1rem]"></p>
     </div>
   </div>
 </div>
-<div id="adModal" class="hidden fixed inset-0 z-[110] bg-black/90 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Advertisement">
-  <div class="card p-5 w-full max-w-md text-center">
-    <p class="text-[11px] text-zinc-400 tracking-widest" data-i="adLabel"></p>
-    <div id="adSlot" class="my-4 min-h-[250px] bg-zinc-900 rounded-xl flex items-center justify-center text-zinc-500 text-sm p-4">Ad space (300×250)</div>
-    <button id="adClose" onclick="closeAd()" disabled class="w-full gold font-bold py-3 rounded-lg disabled:opacity-40"></button>
+<div id="accModal" class="hidden fixed inset-0 bg-black/80 z-[60] flex items-center justify-center px-4" role="dialog" aria-modal="true">
+  <div class="card p-5 w-full max-w-md">
+    <div class="flex justify-between items-center"><b data-i="account"></b><button onclick="closeAccount()" class="text-zinc-400 text-xl leading-none" aria-label="Close">✕</button></div>
+    <p id="accEmail" class="text-xs text-zinc-400 mt-1 truncate"></p>
+    <div class="flex gap-2 mt-3"><button id="tabHist" onclick="accTab('hist')" class="px-3 py-1.5 rounded-full gold font-bold">History</button><button id="tabPw" onclick="accTab('pw')" class="px-3 py-1.5 rounded-full bg-zinc-800 text-zinc-300">Change Password</button></div>
+    <div id="histPane" class="mt-3"><div class="flex justify-between items-center"><p class="text-xs text-zinc-400" data-i="histTitle"></p><button id="histClear" onclick="clearHistory()" class="text-xs text-red-400 underline hidden" data-i="histClear"></button></div><div id="histList" class="mt-2 space-y-2 max-h-64 overflow-y-auto"></div><p id="histMsg" class="text-xs text-zinc-500 mt-2"></p></div>
+    <div id="pwPane" class="hidden mt-3 space-y-3"><input id="newPw1" type="password" placeholder="New password" class="w-full bg-zinc-800 rounded-lg px-3 py-2.5 text-sm outline-none"><input id="newPw2" type="password" placeholder="Confirm new password" class="w-full bg-zinc-800 rounded-lg px-3 py-2.5 text-sm outline-none"><button id="pwSave" onclick="changePassword()" class="w-full gold font-bold py-2.5 rounded-lg text-sm" data-i="savePass"></button><p id="pwMsg" class="text-xs mt-3 min-h-[1rem]"></p></div>
   </div>
+</div>
+<div id="walletModal" class="hidden fixed inset-0 bg-black/80 z-[60] flex items-center justify-center px-4" role="dialog" aria-modal="true">
+  <div class="card p-5 w-full max-w-sm">
+    <div class="flex justify-between items-center"><b>Connect Wallet</b><button onclick="closeWalletModal()" class="text-zinc-400 text-xl leading-none" aria-label="Close">✕</button></div>
+    <p class="text-xs text-zinc-400 mt-2">Choose your Solana wallet to connect to siftcoin.fun</p>
+    <p id="walletAddr" class="hidden text-xs text-green-400 mt-2 break-all"></p>
+    <div class="mt-4 space-y-2">
+      <button onclick="connectPhantom()" class="w-full bg-zinc-800 hover:bg-zinc-700 rounded-lg px-4 py-3 text-sm flex justify-between items-center"><span class="flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-purple-500 flex items-center justify-center text-xs">👻</span><b>Phantom</b></span><span id="phantomStatus" class="text-xs text-zinc-400"></span></button>
+      <button onclick="connectSolflare()" class="w-full bg-zinc-800 hover:bg-zinc-700 rounded-lg px-4 py-3 text-sm flex justify-between items-center"><span class="flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-orange-500 flex items-center justify-center text-xs">☀️</span><b>Solflare</b></span><span id="solflareStatus" class="text-xs text-zinc-400"></span></button>
+      <button onclick="connectBackpack()" class="w-full bg-zinc-800 hover:bg-zinc-700 rounded-lg px-4 py-3 text-sm flex justify-between items-center"><span class="flex items-center gap-2"><span class="w-6 h-6 rounded-full bg-red-500 flex items-center justify-center text-xs">🎒</span><b>Backpack</b></span><span id="backpackStatus" class="text-xs text-zinc-400"></span></button>
+      <button onclick="connectJupiterWallet()" class="w-full gold font-bold rounded-lg px-4 py-3 text-sm mt-2">Open Jupiter Swap</button>
+      <button id="disconnectWalletBtn" onclick="disconnectWallet()" class="hidden w-full border border-red-500/50 text-red-400 rounded-lg px-4 py-2.5 text-sm">Disconnect Wallet</button>
+      <p class="text-[11px] text-zinc-500 text-center pt-1">Most popular: Phantom • On mobile, open this site inside your wallet app browser.</p>
+    </div>
+  </div>
+</div>
+<div id="adModal" class="hidden fixed inset-0 bg-black/80 z-[70] flex items-center justify-center px-4" role="dialog" aria-modal="true">
+  <div class="card p-5 w-full max-w-sm text-center"><b>Ad</b><p class="text-sm text-zinc-400 mt-2">Thanks for using Sifty AI</p><button id="adClose" onclick="closeAd()" disabled class="w-full gold font-bold py-2.5 rounded-lg text-sm mt-4">Please wait...</button></div>
 </div>
 <script>
-const $ = id => document.getElementById(id);
-const B58 = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
-const TXT = {
-  EN:{pro:"• Remove ads",login:"Login",signup:"Sign Up",h1:"SIFTY AI — Your Solana Memecoin Risk Scanner",sub:"Paste a token address. Sifty checks on-chain risk signals and explains them in plain words. Not financial advice.",example:"EXAMPLE ONLY",exQ:"I just scanned a new coin. Is it risky?",exA:"Example: Score 82/100 — LOW RISK",exB:"Mint authority revoked • LP mostly locked • No big warnings. Low risk is not a guarantee.",emptyHint:"Scan a token to see real data here.",holders:"Holders",vol:"Volume 24h",liq:"Liquidity",scanTitle:"🔍 Quick Scanner",caPh:"Enter token address...",scanBtn:"Scan Now →",scanning:"Scanning...",scanHint:"Scan any Solana token",loading:"🧠 Sifty is sniffing the trail...",chatPh:"Ask Sifty...",hello:"Hi! Paste a token address and I will sniff out the warning signs. I can't guarantee any coin is safe, so always do your own research.",you:"You",badCA:"That doesn't look like a valid Solana address.",limit:"Free scans used up. Log in for unlimited scans.",left:"GUEST - Scans left: ",soon:"Coming soon!",thinking:"⏳ Thinking...",wallet:"Connect Wallet",google:"Continue with Google",account:"Account",tabHist:"Scan history",tabPw:"Password",noHist:"No scans yet. Your scans will appear here.",scanAgain:"Scan again",clearHist:"Clear history",clearConfirm:"Delete all your scan history?",pwNew:"New password",pwConfirm:"Confirm new password",pwMismatch:"Passwords do not match.",pwChanged:"Password changed.",histLocal:"History is saved on this device only (database not set up).",or:"or",forgot:"Forgot password?",resetT:"Reset password",sendReset:"Send reset link",resetSent:"If that email has an account, a reset link is on its way.",newPassT:"Set a new password",newPass:"New password",savePass:"Save password",passUpdated:"Password updated. You are logged in.",backToLogin:"Back to log in",needEmail:"Enter your email.",logout:"Log out",unlimited:"Unlimited scans",email:"Email",pass:"Password",loginT:"Log in",signupT:"Create account",doLogin:"Log in",doSignup:"Sign up",toSignup:"No account? Sign up",toLogin:"Have an account? Log in",checkEmail:"Check your email to confirm your account, then log in.",pw8:"Password must be at least 8 characters.",supaMissing:"Login is not configured yet.",buy:"Connect Wallet & Buy ",loginToBuy:"Log in to buy",noBuy:"Buying is disabled: this token is flagged as rugged.",riskConfirm:"This token is HIGH RISK. You can lose everything. Continue to the swap?",buyNote:"Swaps run on Jupiter. Check the address and only use money you can afford to lose.",jupWait:"Swap is still loading. Try again in a moment.",adLabel:"ADVERTISEMENT",adWait:"Close in ",adClose:"Close",swapOk:"✅ Swap sent: ",swapErr:"❌ Swap failed or was cancelled.",roast:"🔥 ",tokenTitle:"$SIFTCOIN Tokenomics",preLaunch:"🟡 PRE-LAUNCH — $SIFTCOIN has not launched yet. Do not buy any $SIFTCOIN until the official CA is announced on this website & @siftcoinfun.",statusLabel:"Status:",statusVal:"Coming Soon",chainLabel:"Chain:",utilityLabel:"Utility:",utilityVal:"Unlock Sifty AI Pro",caLabel:"Contract Address:",caVal:"To be announced here",tokenNote:"Full tokenomics + official CA will be published at launch. Beware of fake $SIFTCOIN.",footerTitle:"How to Check a Rug Pull on Solana with SiftCoin",footerP1:"SiftCoin ($SIFTCOIN) is built around Sifty AI, a Solana memecoin risk scanner at siftcoin.fun. Paste any Solana token address (CA) and Sifty checks on-chain signals: mint authority, freeze authority, liquidity lock, top holders, and dev wallet history.",trendTitle:"🔥 Trending on Solana",trendScan:"Tap to scan",trendScanFull:"Scan Full with Sifty",trendBuy:"Buy via Jupiter",q:["Why this score?","What should I check next?","Who holds the supply?","Is it a rug?"]},
-  ID:{pro:"• Hapus iklan",login:"Masuk",signup:"Daftar",h1:"SIFTY AI — Pemindai Risiko Memecoin Solana",sub:"Tempel alamat token. Sifty memeriksa sinyal risiko on-chain dan menjelaskannya dengan bahasa sederhana. Bukan saran investasi.",example:"CONTOH SAJA",exQ:"Aku baru scan koin baru. Berisiko gak?",exA:"Contoh: Skor 82/100 — RISIKO RENDAH",exB:"Mint authority dicabut • LP sebagian besar terkunci • Tidak ada peringatan besar. Risiko rendah bukan jaminan.",emptyHint:"Scan token untuk melihat data asli di sini.",holders:"Pemegang",vol:"Volume 24j",liq:"Likuiditas",scanTitle:"🔍 Scan Cepat",caPh:"Masukkan alamat token...",scanBtn:"Scan Sekarang →",scanning:"Memindai...",scanHint:"Scan token Solana apa pun",loading:"🧠 Sifty lagi mengendus jejak...",chatPh:"Tanya Sifty...",hello:"Halo! Tempel alamat token dan aku endus tanda bahayanya. Aku tidak bisa menjamin koin mana pun aman, jadi tetap riset sendiri ya.",you:"Kamu",badCA:"Itu bukan alamat Solana yang valid.",limit:"Scan gratis habis. Login untuk scan tanpa batas.",left:"TAMU - Sisa scan: ",soon:"Segera hadir!",thinking:"⏳ Mikir dulu...",wallet:"Hubungkan Wallet",google:"Lanjut dengan Google",account:"Akun",tabHist:"Riwayat scan",tabPw:"Kata sandi",noHist:"Belum ada scan. Scan kamu akan muncul di sini.",scanAgain:"Scan lagi",clearHist:"Hapus riwayat",clearConfirm:"Hapus semua riwayat scan?",pwNew:"Kata sandi baru",pwConfirm:"Ulangi kata sandi baru",pwMismatch:"Kata sandi tidak cocok.",pwChanged:"Kata sandi diubah.",histLocal:"Riwayat hanya tersimpan di perangkat ini (database belum disiapkan).",or:"atau",forgot:"Lupa kata sandi?",resetT:"Atur ulang kata sandi",sendReset:"Kirim tautan reset",resetSent:"Jika email itu punya akun, tautan reset sedang dikirim.",newPassT:"Buat kata sandi baru",newPass:"Kata sandi baru",savePass:"Simpan kata sandi",passUpdated:"Kata sandi diperbarui. Kamu sudah masuk.",backToLogin:"Kembali ke login",needEmail:"Masukkan emailmu.",logout:"Keluar",unlimited:"Scan tanpa batas",email:"Email",pass:"Kata sandi",loginT:"Masuk",signupT:"Buat akun",doLogin:"Masuk",doSignup:"Daftar",toSignup:"Belum punya akun? Daftar",toLogin:"Sudah punya akun? Masuk",checkEmail:"Cek emailmu untuk konfirmasi akun, lalu masuk.",pw8:"Kata sandi minimal 8 karakter.",supaMissing:"Login belum dikonfigurasi.",buy:"Hubungkan Wallet & Beli ",loginToBuy:"Masuk untuk membeli",noBuy:"Pembelian dinonaktifkan: token ini ditandai rugged.",riskConfirm:"Token ini RISIKO TINGGI. Kamu bisa kehilangan semuanya. Lanjut ke swap?",buyNote:"Swap berjalan di Jupiter. Periksa alamatnya dan gunakan hanya dana yang siap hilang.",jupWait:"Swap masih dimuat. Coba lagi sebentar.",adLabel:"IKLAN",adWait:"Tutup dalam ",adClose:"Tutup",swapOk:"✅ Swap terkirim: ",swapErr:"❌ Swap gagal atau dibatalkan.",roast:"🔥 ",tokenTitle:"$SIFTCOIN Tokenomics",preLaunch:"🟡 PRE-LAUNCH — Token $SIFTCOIN belum launch. Jangan beli $SIFTCOIN manapun sampai CA resmi diumumkan di web ini & di @siftcoinfun.",statusLabel:"Status:",statusVal:"Segera Hadir",chainLabel:"Chain:",utilityLabel:"Utilitas:",utilityVal:"Buka Sifty AI Pro",caLabel:"Alamat Kontrak:",caVal:"Akan diumumkan di sini",tokenNote:"Tokenomics lengkap + CA resmi akan di-publish saat launch. Waspada $SIFTCOIN palsu.",footerTitle:"Cara Cek Rug Pull di Solana dengan SiftCoin",footerP1:"SiftCoin ($SIFTCOIN) dibangun di sekitar Sifty AI, pemindai risiko memecoin Solana di siftcoin.fun. Tempel alamat token Solana (CA) dan Sifty akan cek sinyal on-chain: mint authority, freeze authority, LP lock, top holder, dan riwayat wallet dev.",trendTitle:"🔥 Trending di Solana",trendScan:"Ketuk untuk scan",trendScanFull:"Scan Lengkap dengan Sifty",trendBuy:"Beli via Jupiter",q:["Kenapa skornya segini?","Apa yang perlu dicek lagi?","Siapa pemegang suplai?","Ini rug gak?"]}
+const SUPABASE_URL = 'https://lzzkqhhjvnhgbyxcdlpg.supabase.co'; const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx6emtxaGhqdm5oZ2J5eGNkbHBnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjQxNDgzNzksImV4cCI6MjA3OTcyNDM3OX0.kkK4V6n5U4Qj3G_2XW5qB1rB2p3cYQJcZQJcZQJcZQ';
+let sb = null; try{ if(window.supabase) sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); }catch(e){}
+const SOL = 'So11111111111111111111111111111111111111112'; const B58 = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
+const FALLBACK_TRENDING = [ {sym:'BONK',name:'Bonk',ca:'DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPBw'}, {sym:'WIF',name:'dogwifhat',ca:'EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zc'}, {sym:'POPCAT',name:'Popcat',ca:'7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr'}, {sym:'MEW',name:'cat in a dogs world',ca:'MEW1gQWJ3nEXg2qgERiKu7FAFj79PHvQVREQUz9'}, {sym:'BOME',name:'BOOK OF MEME',ca:'ukHH6c7mMyiWCf1b9pnHkuKEkAQqJqv5V4zZRq8y'}, {sym:'PENGU',name:'Pudgy Penguins',ca:'2zMMhcVQEXDtdE6a3D7AZ8hsj04M3rfmEbtMUS5R9'} ];
+let TRENDING = [...FALLBACK_TRENDING]; let lang = 'EN'; let session = null; let authMode = 'login'; let hist = []; let lastScan = null; let currentCoin = ''; let lastContext = ''; let adTimer = null;
+const T = {
+EN:{login:'Log In',signup:'Sign Up',logout:'Log Out',account:'Account',pro:'PRO',forgot:'Forgot password?',h1:'SIFTY AI — Your Solana Memecoin Risk Scanner',sub:'Paste a token address. Sifty checks on-chain risk signals and explains them in plain words. Not financial advice.',example:'EXAMPLE ONLY',exQ:'I just scanned a new coin. Is it risky?',exA:'Example: Score 82/100 — LOW RISK',exB:'Mint authority revoked • LP mostly locked • No big warnings. Low risk is not a guarantee.',holders:'Holders',vol:'Volume 24h',liq:'Liquidity',trendTitle:'🔥 Trending on Solana',trendScan:'Tap to scan',trendScanFull:'Full SIFT Scan',trendBuy:'Buy on Jupiter',scanTitle:'Quick Scanner',caPh:'Paste Solana token address (CA)',scanBtn:'Scan Coin',scanHint:'Free: 3 scans/day without login. Unlimited after login.',loading:'⏳ Scanning... Please wait.',emptyHint:'Your scan result will appear here. Paste a CA on the right and hit Scan.',chatPh:'Ask Sifty AI...',hello:'Hi! I am Sifty AI. Paste a CA to scan, or ask me anything about memecoins.',thinking:'Thinking...',you:'You',badCA:'That does not look like a valid Solana address. Paste a real CA (32-44 characters).',limit:'Free limit reached (3/day). Sign up free for unlimited scans.',soon:'PRO coming soon! Stay tuned.',unlimited:'Unlimited scans',left:'Free scans left: ',supaMissing:'Auth is not configured.',needEmail:'Please enter your email.',pw8:'Password must be at least 8 characters.',checkEmail:'Check your email to confirm your account.',resetSent:'Reset link sent. Check your email.',passUpdated:'Password updated!',sendReset:'Send Reset Link',savePass:'Save New Password',doLogin:'Log In',doSignup:'Create Account',toSignup:'No account? Create one',toLogin:'Have an account? Log in',backToLogin:'Back to log in',loginT:'Log In',signupT:'Create Account',resetT:'Reset Password',newPassT:'Set New Password',newPass:'New Password',pass:'Password',histTitle:'Your Scan History',histClear:'Clear',histLocal:'Saved locally (database not available).',noHist:'No scans yet.',scanAgain:'Scan Again',clearConfirm:'Clear all history?',pwMismatch:'Passwords do not match.',pwChanged:'Password changed!',jupWait:'Jupiter is still loading, try again in a few seconds.',swapOk:'Swap done! ',swapErr:'Swap failed or cancelled.',roast:'Roast: '},
+ID:{login:'Masuk',signup:'Daftar',logout:'Keluar',account:'Akun',pro:'PRO',forgot:'Lupa password?',h1:'SIFTY AI — Scanner Risiko Memecoin Solana',sub:'Tempel alamat token. Sifty cek sinyal risiko on-chain dan jelasin pake bahasa gampang. Bukan nasihat keuangan.',example:'CONTOH SAJA',exQ:'Baru scan koin baru. Berbahaya gak?',exA:'Contoh: Skor 82/100 — RISIKO RENDAH',exB:'Mint authority dicabut • LP mostly terkunci • Gak ada warning gede. Risiko rendah bukan jaminan.',holders:'Holders',vol:'Volume 24h',liq:'Likuiditas',trendTitle:'🔥 Trending di Solana',trendScan:'Ketuk untuk scan',trendScanFull:'Scan SIFT Lengkap',trendBuy:'Beli di Jupiter',scanTitle:'Scanner Cepat',caPh:'Tempel alamat token Solana (CA)',scanBtn:'Scan Koin',scanHint:'Gratis: 3 scan/hari tanpa login. Unlimited setelah login.',loading:'⏳ Lagi scanning... Tunggu sebentar.',emptyHint:'Hasil scan lu bakal muncul di sini. Tempel CA di kanan terus pencet Scan.',chatPh:'Tanya Sifty AI...',hello:'Halo! Gue Sifty AI. Tempel CA buat scan, atau tanya gue apa aja soal memecoin.',thinking:'Mikirm...',you:'Kamu',badCA:'Kayaknya bukan alamat Solana yang valid. Tempel CA asli (32-44 karakter).',limit:'Limit gratis habis (3/hari). Daftar gratis buat scan unlimited.',soon:'PRO segera hadir! Tungguin ya.',unlimited:'Scan unlimited',left:'Sisa scan gratis: ',supaMissing:'Auth belum dikonfigurasi.',needEmail:'Masukin email dulu.',pw8:'Password minimal 8 karakter.',checkEmail:'Cek email lu buat konfirmasi akun.',resetSent:'Link reset dikirim. Cek email lu.',passUpdated:'Password berhasil diubah!',sendReset:'Kirim Link Reset',savePass:'Simpan Password Baru',doLogin:'Masuk',doSignup:'Buat Akun',toSignup:'Belum punya akun? Daftar',toLogin:'Udah punya akun? Masuk',backToLogin:'Balik ke login',loginT:'Masuk',signupT:'Buat Akun',resetT:'Reset Password',newPassT:'Atur Password Baru',newPass:'Password Baru',pass:'Password',histTitle:'Riwayat Scan Kamu',histClear:'Hapus',histLocal:'Disimpan lokal (database belum tersedia).',noHist:'Belum ada scan.',scanAgain:'Scan Lagi',clearConfirm:'Hapus semua riwayat?',pwMismatch:'Password gak sama.',pwChanged:'Password berhasil diubah!',jupWait:'Jupiter masih loading, coba lagi beberapa detik.',swapOk:'Swap berhasil! ',swapErr:'Swap gagal atau dibatalkan.',roast:'Roast: '},
+q:{EN:['Is this coin safe?','What is a rug pull?','Explain LP lock'],ID:['Koin ini aman gak?','Apa itu rug pull?','Jelasin LP lock']}
 };
-const SUPABASE_URL = 'https://plfjfxglxpqcozefqsoz.supabase.co', SUPABASE_ANON_KEY = 'sb_publishable_lw2yyRzwuqFFTPeABXp0_w_N2pDDFzo';
-const SOL = 'So11111111111111111111111111111111111111112';
-const sb = (window.supabase && !SUPABASE_URL.startsWith('YOUR_')) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
-let session = null, authMode = 'login', lastScan = null, adTimer = null;
-let lang = 'EN', currentCoin = '', lastContext = '', hist = [];
-const t = k => TXT[lang][k];
-function isProUser(){ return !!session && (session.user?.user_metadata?.is_pro === true || session.user?.user_metadata?.pro === true); }
-function canScanTrending(){ return !!session; }
-const FALLBACK_TRENDING = [
-  {sym:'BONK', ca:'DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB', source:'DEX'},
-  {sym:'WIF', ca:'EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm', source:'DEX'},
-  {sym:'POPCAT', ca:'7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr', source:'DEX'},
-  {sym:'MEW', ca:'MEW1gQWJ3nEXg2qgERiKu7FAFj79PHvQVREQUzSm1', source:'GECKO'},
-  {sym:'BOME', ca:'ukHH6c7mMyiWCf1b9pnWe25TSpkDDt3H5pQZgZ74J82', source:'GECKO'},
-  {sym:'PENGU', ca:'2zMMhcVQEXDtdE6vsFS7S7D5oUodfJHE8vd1gnBouauv', source:'GECKO'},
-];
-let TRENDING = [...FALLBACK_TRENDING];
+function t(k){ if(k==='q') return T[lang].q; return (T[lang] && T[lang][k]) || (T.EN && T.EN[k]) || ''; }
+function $(id){ return document.getElementById(id); }
+function canScanTrending(){ return !!session || scansUsed() < 3; }
+function openJupiter(mint){ if(!session) return openLogin('login'); if(!window.Jupiter){ alert(t('jupWait')); return; } try{ window.Jupiter.close(); }catch(e){} window.Jupiter.init({ displayMode:'modal', formProps: mint ? {initialInputMint:SOL, initialOutputMint:mint} : {initialInputMint:SOL, initialOutputMint:SOL}, onSuccess:({txid})=>addChat('Sifty', t('swapOk')+'https://solscan.io/tx/'+txid), onSwapError:()=>addChat('Sifty', t('swapErr')) }); }
 let trendData = {};
+</script>
+<script>
+function esc(s){ return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function fmt(n){ if(n==null||isNaN(n)) return '—'; if(n>=1e9) return '$'+(n/1e9).toFixed(2)+'B'; if(n>=1e6) return '$'+(n/1e6).toFixed(2)+'M'; if(n>=1e3) return '$'+(n/1e3).toFixed(1)+'K'; return '$'+Number(n).toFixed(2); }
+function fmtPrice(p){ if(!p||isNaN(p)) return '—'; return '$'+Number(p).toPrecision(4); }
+function scansUsed(){ try{ const d=JSON.parse(localStorage.getItem('sift_scans')||'{}'); const today=new Date().toDateString(); return d.date===today?d.count||0:0; }catch(e){ return 0; } }
+function bumpScan(){ try{ const today=new Date().toDateString(); let d=JSON.parse(localStorage.getItem('sift_scans')||'{}'); if(d.date!==today) d={date:today,count:0}; d.count=(d.count||0)+1; localStorage.setItem('sift_scans',JSON.stringify(d)); }catch(e){} updateScansLeft(); }
+function updateScansLeft(){ const el=$('scansLeft'); if(!el) return; if(session){ el.textContent='✅ '+t('unlimited'); } else { el.textContent=t('left')+(3-scansUsed()); } }
+function setLang(l){ lang=l; $('langEN').className=(l==='EN'?'gold px-3 py-1 rounded-full font-bold text-xs':'px-3 py-1 rounded-full text-zinc-400 text-xs'); $('langID').className=(l==='ID'?'gold px-3 py-1 rounded-full font-bold text-xs':'px-3 py-1 rounded-full text-zinc-400 text-xs'); document.querySelectorAll('[data-i]').forEach(e=>{ const k=e.getAttribute('data-i'); if(t(k)) e.textContent=t(k); }); document.querySelectorAll('[data-ip]').forEach(e=>{ const k=e.getAttribute('data-ip'); if(t(k)) e.placeholder=t(k); }); $('scanBtn').textContent=t('scanBtn'); $('scanTitle') && ($('scanTitle').textContent=t('scanTitle')); renderQuick(); updateScansLeft(); }
+function renderQuick(){ const q=$('quick'); if(!q) return; q.innerHTML=t('q').map(x=>`<button onclick="quickAsk('${esc(x)}')" class="bg-zinc-800 hover:bg-zinc-700 px-3 py-1.5 rounded-full">${esc(x)}</button>`).join(''); }
+function quickAsk(x){ $('chatInput').value=x; sendChat(); }
+function addChat(who,msg){ const box=$('chatBox'); if(!box) return; const d=document.createElement('div'); d.className='chat-bubble rounded-xl px-3 py-2 text-sm'; d.innerHTML=`<b class="text-xs ${who==='Sifty'?'text-yellow-300':'text-zinc-400'}">${who==='Sifty'?'Sifty AI':t('you')}</b><div class="mt-0.5">${esc(msg)}</div>`; box.appendChild(d); box.scrollTop=box.scrollHeight; }
+function addChatHTML(who,html){ const box=$('chatBox'); if(!box) return; const d=document.createElement('div'); d.className='chat-bubble rounded-xl px-3 py-2 text-sm'; d.innerHTML=`<b class="text-xs text-yellow-300">Sifty AI</b><div class="mt-0.5">${html}</div>`; box.appendChild(d); box.scrollTop=box.scrollHeight; }
+async function api(payload){ const r=await fetch('/api/sift',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}); if(!r.ok) throw new Error('API '+r.status); return r.json(); }
+async function sendChat(){
+  const inp=$('chatInput'); const msg=inp.value.trim(); if(!msg) return; inp.value='';
+  addChat('You',msg);
+  const m=msg.match(/[1-9A-HJ-NP-Za-km-z]{32,44}/); if(m){ $('caInput').value=m[0]; scanCoin(); return; }
+  addChat('Sifty',t('thinking'));
+  try{ const d=await api({type:'chat',message:msg,lang,lastContext}); const bubbles=document.querySelectorAll('#chatBox .chat-bubble'); if(bubbles.length) bubbles[bubbles.length-1].remove(); addChat('Sifty',d.reply||'—'); if(d.context) lastContext=d.context; }catch(e){ const bubbles=document.querySelectorAll('#chatBox .chat-bubble'); if(bubbles.length) bubbles[bubbles.length-1].remove(); addChat('Sifty','Gagal nyambung ke Sifty. Coba lagi.'); }
+}
+function clearCA(){ $('caInput').value=''; $('clearCaBtn').classList.add('hidden'); }
+$('caInput')?.addEventListener('input',e=>{ $('clearCaBtn').classList.toggle('hidden',!e.target.value); });
+$('chatInput')?.addEventListener('keydown',e=>{ if(e.key==='Enter') sendChat(); });
+$('caInput')?.addEventListener('keydown',e=>{ if(e.key==='Enter') scanCoin(); });
+
+async function scanCoin(caOverride){
+  const ca=(caOverride||$('caInput').value||'').trim(); if(!B58.test(ca)){ addChat('Sifty',t('badCA')); return; }
+  if(!session && scansUsed()>=3){ addChat('Sifty',t('limit')); openLogin('signup'); return; }
+  $('scanLoading').classList.remove('hidden'); $('scanBtn').disabled=true;
+  try{
+    const d=await api({type:'scan',ca,lang});
+    if(!session) bumpScan(); else updateScansLeft();
+    lastScan=d; currentCoin=ca;
+    $('coinName').textContent=d.symbol?('$'+d.symbol+' — '+(d.name||'')):'$'+ca.slice(0,6);
+    $('coinPrice').textContent=fmtPrice(d.price);
+    const ch=$('coinChange'); if(d.change24h!=null){ ch.textContent=(d.change24h>=0?'▲ ':'▼ ')+Math.abs(d.change24h).toFixed(2)+'%'; ch.className=d.change24h>=0?'text-green-400':'text-red-400'; } else ch.textContent='';
+    const sc=$('coinScore'); sc.textContent=d.score+'/100 — '+d.level; sc.className=d.level==='LOW'?'text-green-400 font-bold':d.level==='HIGH'?'text-red-400 font-bold':'text-yellow-300 font-bold';
+    $('coinMeta').textContent=(d.name||'')+' • '+ca.slice(0,4)+'...'+ca.slice(-4);
+    $('dataSourceLabel').textContent='Data: DexScreener + Helius + Sifty AI';
+    $('emptyHint').classList.add('hidden');
+    $('checks').innerHTML=(d.checks||[]).map(c=>`<div class="flex gap-2 bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-2"><span>${c.status==='ok'?'✅':c.status==='warn'?'⚠️':'❌'}</span><div><b>${esc(c.label)}</b><p class="text-xs text-zinc-400">${esc(c.detail)}</p></div></div>`).join('');
+    if(d.insight){ $('insightBox').classList.remove('hidden'); $('insightText').textContent=d.insight; } else $('insightBox').classList.add('hidden');
+    if(d.narrative){ $('narrativeBox').classList.remove('hidden'); $('narrativeTheme').textContent=d.narrative.theme||''; $('narrativeStory').textContent=d.narrative.story||''; $('narrativeRisk').textContent=d.narrative.risk||''; $('narrativeExamples').textContent=d.narrative.examples?('Contoh: '+d.narrative.examples):''; const h=$('narrativeHype'); if(h){ h.textContent=d.narrative.hype||''; h.className='text-[11px] px-2 py-0.5 rounded-full font-bold '+(d.narrative.hype==='HOT'?'hype-hot':d.narrative.hype==='WARM'?'hype-warm':'hype-cold'); } } else $('narrativeBox').classList.add('hidden');
+    $('coinHolders').textContent=d.holders!=null?d.holders.toLocaleString():'—';
+    $('coinVolume').textContent=fmt(d.volume24h); $('coinLP').textContent=fmt(d.liquidity);
+    const det=$('detailTabs'); if(det){ det.classList.remove('hidden'); window.__detail=d; showDetailTab('chart'); }
+    if(session) saveHistory({ca,sym:d.symbol||'',name:d.name||'',score:d.score,level:d.level,price:d.price,ts:Date.now()});
+    addChatHTML('Sifty',`<b>$${esc(d.symbol||ca.slice(0,6))} — SIFT ${d.score}/100 ${esc(d.level)}</b><br><span class="text-zinc-400 text-xs">${esc(d.summary||d.insight||'')}</span><br><button onclick="openJupiter('${ca}')" class="gold font-bold px-3 py-1.5 rounded-full text-xs mt-2">Buy on Jupiter</button>`);
+  }catch(e){ addChat('Sifty','Scan gagal. Coba lagi, CA-nya pastikan bener.'); }
+  finally{ $('scanLoading').classList.add('hidden'); $('scanBtn').disabled=false; }
+}
+function showDetailTab(tab){
+  document.querySelectorAll('#detailTabBtns .detail-tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+  const d=window.__detail; const p=$('detailPanel'); if(!d||!p) return;
+  if(tab==='chart'){ p.innerHTML=`<iframe src="https://dexscreener.com/solana/${currentCoin}?embed=1&theme=dark" style="width:100%;height:320px;border:0;border-radius:12px;" loading="lazy"></iframe>`; }
+  else if(tab==='holders'){ p.innerHTML=`<div class="detail-row"><span class="text-zinc-400 w-32">Holders</span><b>${d.holders!=null?d.holders.toLocaleString():'—'}</b></div><div class="detail-row"><span class="text-zinc-400 w-32">Top 10</span><b>${d.top10Pct!=null?d.top10Pct+'%':'—'}</b></div><div class="text-xs text-zinc-500 mt-2">Kalo top holder megang gede banget, rawan dump.</div>`; }
+  else if(tab==='lp'){ p.innerHTML=`<div class="detail-row"><span class="text-zinc-400 w-32">Liquidity</span><b>${fmt(d.liquidity)}</b></div><div class="detail-row"><span class="text-zinc-400 w-32">LP Locked</span><b>${d.lpLockedPct!=null?d.lpLockedPct+'%':'—'}</b></div><div class="detail-row"><span class="text-zinc-400 w-32">LP Burned</span><b>${d.lpBurned?'Yes':'No'}</b></div>`; }
+  else if(tab==='mint'){ p.innerHTML=`<div class="detail-row"><span class="text-zinc-400 w-32">Mint Authority</span><b>${d.mintRevoked?'Revoked ✅':'Active ⚠️'}</b></div><div class="detail-row"><span class="text-zinc-400 w-32">Freeze Authority</span><b>${d.freezeRevoked?'Revoked ✅':'Active ⚠️'}</b></div>`; }
+  else if(tab==='dev'){ p.innerHTML=`<div class="detail-row"><span class="text-zinc-400 w-32">Dev Holding</span><b>${d.devPct!=null?d.devPct+'%':'—'}</b></div><div class="detail-row"><span class="text-zinc-400 w-32">Dev Wallet</span><span class="break-all text-xs">${esc(d.devWallet||'—')}</span></div>`; }
+}
+
+// ===== TRENDING - SUMBER BARU: token-profiles (gratis, ada nama lengkap) =====
 async function loadTrending(){
-  const list = $('trendList'); if(!list) return;
-  list.innerHTML = `<p class="text-center text-xs text-zinc-500 py-4">Loading trending...</p>`;
+  const list=$('trendList'); if(!list) return;
+  list.innerHTML=`<p class="text-center text-xs text-zinc-500 py-4">Loading trending...</p>`;
   try{
-    const [dexRes, geckoRes] = await Promise.allSettled([
-      fetch('https://api.dexscreener.com/token-boosts/top/v1'),
-      fetch('https://api.geckoterminal.com/api/v2/networks/solana/trending_pools?page=1')
-    ]);
-    let dexCoins = []; let geckoCoins = [];
-    if(dexRes.status==='fulfilled' && dexRes.value.ok){
-      const j = await dexRes.value.json();
-      dexCoins = (Array.isArray(j)?j:[]).filter(c=>c.chainId==='solana' && c.tokenAddress && B58.test(c.tokenAddress)).map(c=>({sym:(c.symbol||'???').toUpperCase().slice(0,10), ca:c.tokenAddress, source:'DEX'})).filter((c,i,a)=>a.findIndex(x=>x.ca===c.ca)===i).slice(0,3);
-    }
-    if(geckoRes.status==='fulfilled' && geckoRes.value.ok){
-      const j = await geckoRes.value.json();
-      for(const p of (j.data||[])){
-        if(geckoCoins.length>=3) break;
-        let ca = ''; try{ ca = p.relationships?.base_token?.data?.id?.replace('solana_','') || ''; }catch(e){}
-        if(!B58.test(ca)) continue;
-        if(dexCoins.some(x=>x.ca===ca) || geckoCoins.some(x=>x.ca===ca)) continue;
-        let sym = (p.attributes?.base_token?.symbol || '').toUpperCase().slice(0,10);
-        if(!sym || sym === '???'){
-          sym = (p.attributes?.name || '???').split('/')[0].trim().toUpperCase().slice(0,10);
-        }
-        geckoCoins.push({sym, ca, source:'GECKO'});
-      }
-    }
-    let combined = [...dexCoins, ...geckoCoins];
-    if(combined.length < 6){ const used = new Set(combined.map(c=>c.ca)); combined = [...combined, ...FALLBACK_TRENDING.filter(f=>!used.has(f.ca)).slice(0, 6-combined.length)]; }
-    if(combined.length) TRENDING = combined.slice(0,6);
-  }catch(e){ TRENDING = [...FALLBACK_TRENDING]; }
-  list.innerHTML = TRENDING.map((c,i)=>{
-    const badge = c.source==='DEX' ? `<span class="text-[9px] px-1.5 py-0.5 rounded bg-yellow-400 text-black font-black">DEX BOOST</span>` : `<span class="text-[9px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-bold border border-emerald-500/30">ORGANIC</span>`;
-    return `<div id="trend-${i}"><div class="trend-row flex items-center gap-3 py-3 px-2 rounded-xl" onclick="toggleTrend(${i})"><img src="https://dd.dexscreener.com/ds-data/tokens/solana/${c.ca}.png" onerror="this.src='logo.png'" class="w-9 h-9 rounded-full object-cover bg-zinc-800" alt=""><div class="flex-1 min-w-0"><div class="flex items-center gap-2 flex-wrap"><b id="trend-sym-${i}">$${c.sym}</b>${badge}<span id="trend-score-${i}" class="text-[11px] px-2 py-0.5 rounded-full font-bold bg-zinc-700 text-zinc-300">SIFT ...</span></div><div class="text-[11px] text-zinc-500 truncate" id="trend-mc-${i}">—</div></div><div class="text-right shrink-0"><div class="text-sm font-bold" id="trend-price-${i}">—</div><div class="text-[11px]" id="trend-chg-${i}">—</div></div><span class="text-zinc-500 text-sm" id="trend-arrow-${i}">›</span></div><div class="trend-panel px-2 pb-4" id="trend-panel-${i}"></div></div>`}).join('');
+    const res=await fetch('https://api.dexscreener.com/token-profiles/latest/v1');
+    const j=await res.json();
+    const coins=(Array.isArray(j)?j:[]).filter(c=>c.chainId==='solana' && c.tokenAddress && B58.test(c.tokenAddress) && c.symbol && c.name).slice(0,6).map(c=>({sym:c.symbol.toUpperCase().slice(0,12),name:c.name,ca:c.tokenAddress,source:'DEX'}));
+    if(coins.length) TRENDING=coins;
+  }catch(e){ TRENDING=[...FALLBACK_TRENDING]; }
+  list.innerHTML=TRENDING.map((c,i)=>{
+    return `<div id="trend-${i}"><div class="trend-row flex items-center gap-3 py-3 px-2 rounded-xl" onclick="toggleTrend(${i})"><img src="https://dd.dexscreener.com/ds-data/tokens/solana/${c.ca}.png" onerror="this.src='logo.png'" class="w-9 h-9 rounded-full object-cover bg-zinc-800" alt=""><div class="flex-1 min-w-0"><div class="flex items-center gap-2 flex-wrap"><b id="trend-sym-${i}">$${esc(c.sym)}</b><span class="text-[9px] px-1.5 py-0.5 rounded bg-yellow-400 text-black font-black">NEW</span><span id="trend-score-${i}" class="text-[11px] px-2 py-0.5 rounded-full font-bold bg-zinc-700 text-zinc-300">SIFT ...</span></div><div class="text-[11px] text-zinc-500 truncate" id="trend-mc-${i}">${esc(c.name||'')}</div></div><div class="text-right shrink-0"><div class="text-sm font-bold" id="trend-price-${i}">—</div><div class="text-[11px]" id="trend-chg-${i}">—</div></div><span class="text-zinc-500 text-sm" id="trend-arrow-${i}">›</span></div><div class="trend-panel px-2 pb-4" id="trend-panel-${i}"></div></div>`}).join('');
   try{
-    const valid = TRENDING.map(c=>c.ca).filter(ca=>B58.test(ca));
+    const valid=TRENDING.map(c=>c.ca).filter(ca=>B58.test(ca));
     if(valid.length){
-      const res = await fetch('https://api.dexscreener.com/latest/dex/tokens/'+valid.join(','));
-      const j = await res.json();
+      const res=await fetch('https://api.dexscreener.com/latest/dex/tokens/'+valid.join(','));
+      const j=await res.json();
       (j.pairs||[]).forEach(p=>{
-        const idx = TRENDING.findIndex(c=>c.ca===p.baseToken.address); if(idx<0) return;
-        const realSym = (p.baseToken.symbol || '').toUpperCase().slice(0,10);
-        if(realSym && realSym !== '???'){
-          TRENDING[idx].sym = realSym;
-          const symEl = $('trend-sym-'+idx);
-          if(symEl) symEl.textContent = '$' + realSym;
-        }
-        const chg = p.priceChange?.h24; const mc = p.marketCap ? 'MC $'+(p.marketCap>=1e9?(p.marketCap/1e9).toFixed(2)+'B':p.marketCap>=1e6?(p.marketCap/1e6).toFixed(2)+'M':Math.round(p.marketCap).toLocaleString()) : '';
-        trendData[idx]={...(trendData[idx]||{}), vol:p.volume?.h24, liq:p.liquidity?.usd};
-        const pe=$('trend-price-'+idx); if(pe && p.priceUsd) pe.textContent='$'+Number(p.priceUsd).toPrecision(4);
-        const ce=$('trend-chg-'+idx); if(ce && chg!=null){ ce.textContent=(chg>0?'▲ ':'▼ ')+Math.abs(chg).toFixed(2)+'%'; ce.className='text-[11px] '+(chg>=0?'text-green-400':'text-red-400'); }
+        const idx=TRENDING.findIndex(c=>c.ca===p.baseToken.address); if(idx<0) return;
+        const chg=p.priceChange?.h24; const mc=p.marketCap?('MC '+fmt(p.marketCap)):(TRENDING[idx].name||'');
+        trendData[idx]={...(trendData[idx]||{}),vol:p.volume?.h24,liq:p.liquidity?.usd};
+        const pe=$('trend-price-'+idx); if(pe&&p.priceUsd) pe.textContent=fmtPrice(p.priceUsd);
+        const ce=$('trend-chg-'+idx); if(ce&&chg!=null){ ce.textContent=(chg>0?'▲ ':'▼ ')+Math.abs(chg).toFixed(2)+'%'; ce.className='text-[11px] '+(chg>=0?'text-green-400':'text-red-400'); }
         const me=$('trend-mc-'+idx); if(me) me.textContent=mc;
       });
     }
   }catch(e){}
   for(let idx=0; idx<TRENDING.length; idx++){
-    const c = TRENDING[idx];
+    const c=TRENDING[idx];
     try{
-      const d = await api({type:'scan', ca:c.ca, trending:true});
-      TRENDING[idx].score = d.score; TRENDING[idx].level = d.level; TRENDING[idx].siftReasons = (d.checks||[]).map(x=>x.label+': '+x.detail).join(' • ');
-      const el = $('trend-score-'+idx); if(el){ el.textContent = 'SIFT '+d.score+'/100'; el.className = 'text-[11px] px-2 py-0.5 rounded-full font-bold ' + (d.level==='LOW'?'bg-green-500/20 text-green-400':d.level==='HIGH'?'bg-red-500/20 text-red-400':'bg-yellow-400/20 text-yellow-300'); }
-    }catch(e){ const el = $('trend-score-'+idx); if(el){ el.textContent='SIFT 55/100'; el.className='text-[11px] px-2 py-0.5 rounded-full font-bold bg-zinc-700 text-zinc-300'; } }
-    await new Promise(r=>setTimeout(r, 400));
+      const d=await api({type:'scan',ca:c.ca,trending:true});
+      TRENDING[idx].score=d.score; TRENDING[idx].level=d.level; TRENDING[idx].siftReasons=(d.checks||[]).map(x=>x.label+': '+x.detail).join(' • ');
+      const el=$('trend-score-'+idx); if(el){ el.textContent='SIFT '+d.score+'/100'; el.className='text-[11px] px-2 py-0.5 rounded-full font-bold '+(d.level==='LOW'?'bg-green-500/20 text-green-400':d.level==='HIGH'?'bg-red-500/20 text-red-400':'bg-yellow-400/20 text-yellow-300'); }
+    }catch(e){ const el=$('trend-score-'+idx); if(el){ el.textContent='SIFT 55/100'; el.className='text-[11px] px-2 py-0.5 rounded-full font-bold bg-zinc-700 text-zinc-300'; } }
+    await new Promise(r=>setTimeout(r,400));
   }
 }
 function toggleTrend(i){
-  const panel = $('trend-panel-'+i); const isOpen = panel.classList.contains('show');
-  document.querySelectorAll('.trend-panel').forEach(p=>p.classList.remove('show')); document.querySelectorAll('.trend-row').forEach(r=>r.classList.remove('open')); document.querySelectorAll('[id^="trend-arrow-"]').forEach(a=>a.textContent='›');
+  const panel=$('trend-panel-'+i); const row=document.querySelector('#trend-'+i+' .trend-row'); const arrow=$('trend-arrow-'+i);
+  const isOpen=panel.classList.contains('show');
+  document.querySelectorAll('.trend-panel').forEach(p=>p.classList.remove('show')); document.querySelectorAll('.trend-row').forEach(r=>r.classList.remove('open'));
   if(isOpen) return;
-  const c = TRENDING[i]; const d = trendData[i]||{};
-  panel.classList.add('show'); document.querySelector('#trend-'+i+' .trend-row').classList.add('open'); $('trend-arrow-'+i).textContent='⌄';
-  const reasons = c.siftReasons || '';
-  const scanBtnHtml = canScanTrending() ? `<button onclick="scanTrend('${c.ca}')" class="flex-1 gold font-bold py-2.5 rounded-lg text-sm">${t('trendScanFull')}</button>` : ``;
-  panel.innerHTML = `<iframe src="https://dexscreener.com/solana/${c.ca}?embed=1&theme=dark&info=0" class="w-full h-[280px] rounded-xl border border-zinc-800 bg-black" loading="lazy"></iframe><div class="grid grid-cols-2 gap-2 mt-3 text-xs"><div class="bg-zinc-900 rounded-lg p-2"><p class="text-zinc-500">Volume 24h</p><b>${d.vol!=null?'$'+Math.round(d.vol).toLocaleString():'—'}</b></div><div class="bg-zinc-900 rounded-lg p-2"><p class="text-zinc-500">Liquidity</p><b>${d.liq!=null?'$'+Math.round(d.liq).toLocaleString():'—'}</b></div></div>${reasons ? `<p class="text-[11px] text-zinc-400 mt-2">SIFT: ${reasons}</p>` : ''}<div class="flex gap-2 mt-3">${scanBtnHtml}<button onclick="openJupiter('${c.ca}')" class="flex-1 bg-zinc-800 font-bold py-2.5 rounded-lg text-sm">${t('trendBuy')}</button></div>`;
+  panel.classList.add('show'); row.classList.add('open'); if(arrow) arrow.textContent='⌄';
+  const c=TRENDING[i]; const s=c.score!=null?`SIFT ${c.score}/100 — ${c.level||''}`:'SIFT ...';
+  panel.innerHTML=`<div class="bg-zinc-900 border border-zinc-800 rounded-xl p-3 text-sm"><b>$${esc(c.sym)} — ${esc(c.name||'')}</b><p class="text-xs text-zinc-400 mt-1">${esc(c.ca.slice(0,6))}...${esc(c.ca.slice(-4))}</p><p class="text-xs text-yellow-300 mt-2 font-bold">${s}</p><p class="text-xs text-zinc-400 mt-1">${esc(c.siftReasons||'Tap Full Scan for details.')}</p><div class="flex gap-2 mt-3"><button onclick="doTrendScan('${c.ca}')" class="gold font-bold px-3 py-2 rounded-full text-xs flex-1">${t('trendScanFull')}</button><button onclick="openJupiter('${c.ca}')" class="bg-white text-black font-bold px-3 py-2 rounded-full text-xs flex-1">${t('trendBuy')}</button></div></div>`;
 }
-function scanTrend(ca){ if(!canScanTrending()) return; $('caInput').value=ca; toggleClearBtn(); window.scrollTo({top:0,behavior:'smooth'}); setTimeout(()=>scanCoin(),300); }
-function setLang(l){ lang = l; $('langEN').className = l==='EN' ? 'gold px-3 py-1 rounded-full font-bold text-xs' : 'px-3 py-1 rounded-full text-zinc-400 text-xs'; $('langID').className = l==='ID' ? 'gold px-3 py-1 rounded-full font-bold text-xs' : 'px-3 py-1 rounded-full text-zinc-400 text-xs'; document.documentElement.lang = l.toLowerCase(); document.querySelectorAll('[data-i]').forEach(e => { const v = t(e.dataset.i); if(v) e.textContent = v; }); document.querySelectorAll('[data-ip]').forEach(e => e.placeholder = t(e.dataset.ip)); $('scanBtn').textContent = t('scanBtn'); $('quick').innerHTML = ''; t('q').forEach(q => { const b=document.createElement('button'); b.className='bg-zinc-800 px-3 py-1.5 rounded-full'; b.textContent=q; b.onclick=()=>{ $('chatInput').value=q; sendChat(); }; $('quick').appendChild(b); }); authText(); updateUI(); }
-function toggleClearBtn(){ $('clearCaBtn').classList.toggle('hidden', !$('caInput').value.trim()); }
-function clearCA(){ $('caInput').value=''; toggleClearBtn(); $('caInput').focus(); lastScan=null; currentCoin=''; lastContext=''; $('coinName').textContent='—'; $('coinPrice').textContent='—'; $('coinChange').textContent=''; $('coinScore').textContent='—'; $('coinScore').className='text-zinc-400'; $('coinMeta').textContent=''; $('dataSourceLabel').textContent=''; $('coinHolders').textContent='—'; $('coinVolume').textContent='—'; $('coinLP').textContent='—'; $('checks').innerHTML=''; $('detailTabs').classList.add('hidden'); $('detailPanel').innerHTML=''; $('insightBox').classList.add('hidden'); $('insightText').textContent=''; $('narrativeBox').classList.add('hidden'); $('emptyHint').classList.remove('hidden'); }
-let activeDetailTab = 'chart';
-function showDetailTab(tab){
-  activeDetailTab = tab; document.querySelectorAll('#detailTabBtns .detail-tab').forEach(b=>b.classList.toggle('active', b.dataset.tab===tab)); const p = $('detailPanel'); if(!lastScan){ p.innerHTML=''; return; }
-  const esc = s => String(s??'').replace(/</g,'&lt;'); const findCheck = (...keys) => (lastScan.checks||[]).filter(c=>keys.some(k=>(c.label+' '+c.detail).toLowerCase().includes(k))); const row = (icon,label,val) => `<div class="detail-row"><span>${icon}</span><span class="text-zinc-400 w-32 shrink-0">${label}</span><b>${esc(val)}</b></div>`; const emptyRow = (msg) => `<p class="text-xs text-zinc-400 py-2">${msg}</p>`;
-  if(tab==='chart'){ p.innerHTML = `<p class="text-xs text-zinc-400 mb-2">Chart • LIVE — DexScreener • ${esc(lastScan.symbol||'')}</p><iframe src="https://dexscreener.com/solana/${encodeURIComponent(lastScan.ca)}?embed=1&theme=dark&info=0" class="w-full h-[320px] rounded-xl border border-zinc-800 bg-black" loading="lazy"></iframe>`; }
-  else if(tab==='holders'){ const top = Array.isArray(lastScan.topHolders) ? lastScan.topHolders : []; const holderChecks = findCheck('holder','top holder','supply','distribution'); let html = row('👥','Total Holders', lastScan.holders ? lastScan.holders.toLocaleString() : '—'); if(top.length){ html += `<p class="text-xs text-zinc-400 mt-3 mb-1">Top 10 Holders (RugCheck):</p>`; html += top.map((h,i)=>row(i===0?'🥇':i===1?'🥈':i===2?'🥉':'#'+(i+1), 'Holder #'+(i+1), (Number(h.pct)||0).toFixed(1)+'%')).join(''); } if(lastScan.goplusTop10Pct != null){ html += row('📊','Top 10 Total (GoPlus)', Number(lastScan.goplusTop10Pct).toFixed(1)+'%'); } if(holderChecks.length) html += holderChecks.map(c=>row(ICON[c.status]||'❔', c.label, c.detail)).join(''); if(!top.length && !holderChecks.length) html += emptyRow(lang==='ID' ? 'Data holder detail belum tersedia dari provider untuk token ini.' : 'Detailed holder data is not available from the provider for this token.'); p.innerHTML = html; }
-  else if(tab==='lp'){ const lpChecks = findCheck('liquidity','lp','lock','burn'); p.innerHTML = row('💧','Liquidity', lastScan.liquidity!=null ? '$'+Math.round(lastScan.liquidity).toLocaleString() : '—') + row('📊','Volume 24h', lastScan.volume24h!=null ? '$'+Math.round(lastScan.volume24h).toLocaleString() : '—') + (lpChecks.length ? lpChecks.map(c=>row(ICON[c.status]||'❔', c.label, c.detail)).join('') : emptyRow(lang==='ID' ? 'Data LP Lock detail belum tersedia dari provider untuk token ini.' : 'Detailed LP Lock data is not available from the provider for this token.')); }
-  else if(tab==='mint'){ const mintChecks = findCheck('mint','freeze','authority','metadata','mutable'); p.innerHTML = mintChecks.length ? mintChecks.map(c=>row(ICON[c.status]||'❔', c.label, c.detail)).join('') : emptyRow(lang==='ID' ? 'Data Mint / Freeze belum tersedia — kemungkinan RugCheck + GoPlus gagal untuk token ini. Jangan anggap aman.' : 'Mint / Freeze data is not available — RugCheck + GoPlus likely failed for this token. Do not assume it is safe.'); }
-  else if(tab==='dev'){ const dev = lastScan.dev || null; const devChecks = findCheck('dev','creator','deployer','owner'); let html = ''; if(dev){ html += row('👨‍💻','Creator', dev.creator || '—'); html += row('📦', lang==='ID' ? 'Total Token Lama' : 'Total Past Tokens', dev.total != null ? String(dev.total) : '—'); if(dev.tokens && dev.tokens.length){ html += `<p class="text-xs text-zinc-400 mt-3 mb-1">${lang==='ID' ? 'Token lama Dev (dari RugCheck):' : 'Dev past tokens (from RugCheck):'}</p>`; html += dev.tokens.map(tk=>row('🪙', tk.symbol || '?', tk.mint ? String(tk.mint).slice(0,6)+'...'+String(tk.mint).slice(-4) : '—')).join(''); } else { html += emptyRow(lang==='ID' ? 'Dev terdeteksi, tapi tidak ada riwayat token lama di RugCheck. Anggap dev baru, jangan all-in.' : 'Dev detected, but no past token history on RugCheck. Treat as a new dev, do not go all-in.'); } } if(devChecks.length) html += devChecks.map(c=>row(ICON[c.status]||'❔', c.label, c.detail)).join(''); if(!dev && !devChecks.length) html += emptyRow(lang==='ID' ? 'Data Dev / Creator belum tersedia dari provider untuk token ini.' : 'Dev / Creator data is not available from the provider for this token.'); p.innerHTML = html; }
+function doTrendScan(ca){ $('caInput').value=ca; scanCoin(); window.scrollTo({top:0,behavior:'smooth'}); }
+
+// ===== AUTH / ACCOUNT =====
+function openLogin(mode){
+  authMode=(mode==='reset'||mode==='newpass')?mode:(mode==='signup'?'signup':'login');
+  const m=$('loginModal'); m.classList.remove('hidden');
+  const isReset=(authMode==='reset'); const isNew=(authMode==='newpass');
+  $('authTitle').textContent=isReset?t('resetT'):isNew?t('newPassT'):authMode==='signup'?t('signupT'):t('loginT');
+  $('googleWrap').style.display=(isReset||isNew)?'none':'block';
+  $('emailWrap').style.display=isNew?'none':'block';
+  $('passWrap').style.display=isReset?'none':'block';
+  $('passLabel').textContent=isNew?t('newPass'):t('pass');
+  $('authSubmit').textContent=isReset?t('sendReset'):isNew?t('savePass'):authMode==='signup'?t('doSignup'):t('doLogin');
+  $('authSwitch').textContent=isReset||isNew?t('backToLogin'):authMode==='signup'?t('toLogin'):t('toSignup');
+  $('forgotBtn').style.display=(isReset||isNew)?'none':'block';
+  $('authMsg').textContent=''; $('authMsg').className='text-xs mt-3 min-h-[1rem]';
 }
-function scansUsed(){ try{ const d=JSON.parse(localStorage.getItem('siftScans')||'{}'); return d.date===new Date().toDateString() ? d.n : 0; }catch(e){ return 0; } }
-function useScan(){ try{ localStorage.setItem('siftScans', JSON.stringify({date:new Date().toDateString(), n:scansUsed()+1})); }catch(e){} updateUI(); }
-function openPricing(){ alert(t('soon')); }
-function updateUI(){ const on = !!session; $('authOut').classList.toggle('hidden', on); $('authIn').classList.toggle('hidden', !on); $('authIn').classList.toggle('flex', on); $('userEmail').textContent = on ? (session.user.email||'') : ''; $('scansLeft').textContent = on ? t('unlimited') : t('left') + Math.max(0, 3 - scansUsed()) + '/3'; }
-function authText(){ const m=authMode; $('authTitle').textContent=t({login:'loginT',signup:'signupT',reset:'resetT',newpass:'newPassT'}[m]); $('authSubmit').textContent=t({login:'doLogin',signup:'doSignup',reset:'sendReset',newpass:'savePass'}[m]); $('emailWrap').classList.toggle('hidden', m==='newpass'); $('passWrap').classList.toggle('hidden', m==='reset'); $('googleWrap').classList.toggle('hidden', !(m==='login'||m==='signup')); $('forgotBtn').classList.toggle('hidden', m!=='login'); $('authSwitch').classList.toggle('hidden', m==='newpass'); $('authSwitch').textContent=t(m==='login'?'toSignup':m==='signup'?'toLogin':'backToLogin'); $('passLabel').textContent=t(m==='newpass'?'newPass':'pass'); $('authPass').autocomplete = m==='login' ? 'current-password' : 'new-password'; }
-function openLogin(mode, note){ authMode = mode || 'login'; authText(); $('authPass').value=''; setMsg(note||''); $('loginModal').classList.remove('hidden'); (authMode==='newpass'?$('authPass'):$('authEmail')).focus(); }
 function closeLogin(){ $('loginModal').classList.add('hidden'); }
-function switchAuth(){ authMode = authMode==='signup' ? 'login' : authMode==='login' ? 'signup' : 'login'; authText(); setMsg(''); }
-function setMsg(m, ok){ const e=$('authMsg'); e.textContent=m; e.className='text-xs mt-3 min-h-[1rem] '+(ok?'text-green-400':'text-red-400'); }
-async function googleLogin(){ if(!sb){ setMsg(t('supaMissing')); return; } const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin}}); if(error) setMsg(error.message); }
+function switchAuth(){ if(authMode==='reset'||authMode==='newpass') openLogin('login'); else openLogin(authMode==='login'?'signup':'login'); }
 async function submitAuth(){
-  if(!sb){ setMsg(t('supaMissing')); return; } const m=authMode, email=$('authEmail').value.trim(), pw=$('authPass').value;
-  if(m!=='newpass' && !email){ setMsg(t('needEmail')); return; } if((m==='signup'||m==='newpass') && pw.length<8){ setMsg(t('pw8')); return; } if(m==='login' && !pw){ setMsg(t('pw8')); return; }
-  $('authSubmit').disabled = true;
-  try{ if(m==='login'){ const {error}=await sb.auth.signInWithPassword({email,password:pw}); if(error) throw error; closeLogin(); } else if(m==='signup'){ const {data,error}=await sb.auth.signUp({email,password:pw}); if(error) throw error; if(data.session) closeLogin(); else setMsg(t('checkEmail'), true); } else if(m==='reset'){ const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin}); if(error) throw error; setMsg(t('resetSent'), true); } else { const {error}=await sb.auth.updateUser({password:pw}); if(error) throw error; history.replaceState(null,'',location.pathname+location.search); setMsg(t('passUpdated'), true); setTimeout(closeLogin,1500); } }catch(e){ setMsg(e.message); } finally{ $('authSubmit').disabled = false; }
+  const msg=$('authMsg'); const email=$('authEmail').value.trim(); const pw=$('authPass').value;
+  if(authMode==='reset'){ if(!sb){ msg.textContent=t('supaMissing'); return; } if(!email){ msg.textContent=t('needEmail'); return; } const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname+'#reset'}); msg.textContent=error?error.message:t('resetSent'); msg.className='text-xs mt-3 min-h-[1rem] '+(error?'text-red-400':'text-green-400'); return; }
+  if(authMode==='newpass'){ if(!sb){ msg.textContent=t('supaMissing'); return; } if(pw.length<8){ msg.textContent=t('pw8'); return; } const {error}=await sb.auth.updateUser({password:pw}); msg.textContent=error?error.message:t('passUpdated'); msg.className='text-xs mt-3 min-h-[1rem] '+(error?'text-red-400':'text-green-400'); if(!error) setTimeout(()=>{ closeLogin(); },1200); return; }
+  if(!sb){ msg.textContent=t('supaMissing'); return; }
+  if(!email){ msg.textContent=t('needEmail'); return; } if(pw.length<8){ msg.textContent=t('pw8'); return; }
+  let res; if(authMode==='signup') res=await sb.auth.signUp({email,password:pw}); else res=await sb.auth.signInWithPassword({email,password:pw});
+  if(res.error){ msg.textContent=res.error.message; msg.className='text-xs mt-3 min-h-[1rem] text-red-400'; return; }
+  if(authMode==='signup' && !res.data.session){ msg.textContent=t('checkEmail'); msg.className='text-xs mt-3 min-h-[1rem] text-green-400'; return; }
+  closeLogin(); await refreshSession();
 }
-async function logout(){ if(sb) await sb.auth.signOut(); }
-async function initAuth(){ if(sb){ sb.auth.onAuthStateChange((ev,sess)=>{ session=sess; updateUI(); if(ev==='PASSWORD_RECOVERY') openLogin('newpass'); }); const {data}=await sb.auth.getSession(); session=data.session; if(/type=recovery/.test(location.hash)) openLogin('newpass'); } updateUI(); }
-const HIST_MAX = 50; const lk = () => 'siftHist:'+session.user.id;
-function localHist(){ try{ return JSON.parse(localStorage.getItem(lk())||'[]'); }catch(e){ return []; } }
-async function saveHistory(d){ if(!session) return; const row = {user_id:session.user.id, ca:d.ca, symbol:String(d.symbol||'').slice(0,24), name:String(d.name||'').slice(0,80), score:d.score, level:d.level, verdict:d.verdict}; if(sb){ try{ const {error}=await sb.from('scan_history').insert(row); if(!error) return; }catch(e){} } try{ const a=localHist(); a.unshift({...row,created_at:new Date().toISOString()}); localStorage.setItem(lk(), JSON.stringify(a.slice(0,HIST_MAX))); }catch(e){} }
-async function loadHistory(){ let remote=[], dbOk=false; if(sb){ try{ const {data,error}=await sb.from('scan_history').select('ca,symbol,name,score,level,verdict,created_at').order('created_at',{ascending:false}).limit(HIST_MAX); if(!error){ remote=data||[]; dbOk=true; } }catch(e){} } const seen = new Set(remote.map(r=>r.ca+'|'+r.created_at)); const localOnly = localHist().filter(r=>!seen.has(r.ca+'|'+r.created_at)); const rows = remote.concat(localOnly).sort((a,b)=> new Date(b.created_at)-new Date(a.created_at)).slice(0,HIST_MAX); return {rows, dbOk}; }
-async function renderHistory(){ const list=$('histList'); list.innerHTML=''; $('histMsg').textContent='…'; const {rows,dbOk}=await loadHistory(); $('histMsg').textContent = dbOk ? '' : t('histLocal'); $('histClear').classList.toggle('hidden', !rows.length); if(!rows.length){ $('histMsg').textContent = t('noHist'); return; } const fmtDate = x => { try{ return new Date(x).toLocaleString(lang==='ID'?'id-ID':'en-US',{dateStyle:'medium',timeStyle:'short'}); }catch(e){ return ''; } }; rows.forEach(r=>{ const row=document.createElement('div'); row.className='bg-zinc-900 rounded-lg p-3 flex justify-between items-center gap-3 text-sm'; const l=document.createElement('div'); l.className='min-w-0'; const top=document.createElement('div'); const sym=document.createElement('b'); sym.textContent='$'+(r.symbol||'?')+' '; const v=document.createElement('span'); v.className='text-xs '+(COLOR[r.level]||''); v.textContent=r.score+'/100 '+r.verdict; top.append(sym,v); const sub=document.createElement('div'); sub.className='text-[11px] text-zinc-500 truncate'; sub.textContent=fmtDate(r.created_at)+' • '+String(r.ca).slice(0,6)+'…'+String(r.ca).slice(-4); l.append(top,sub); const b=document.createElement('button'); b.className='bg-zinc-800 px-3 py-1.5 rounded-full text-xs shrink-0'; b.textContent=t('scanAgain'); b.onclick=()=>{ closeAccount(); $('caInput').value=r.ca; toggleClearBtn(); scanCoin(); }; row.append(l,b); list.appendChild(row); }); }
-async function clearHistory(){ if(!confirm(t('clearConfirm'))) return; if(sb){ try{ await sb.from('scan_history').delete().eq('user_id',session.user.id); }catch(e){} } try{ localStorage.removeItem(lk()); }catch(e){} renderHistory(); }
-function accTab(w){ const h=w==='hist'; $('histPane').classList.toggle('hidden',!h); $('pwPane').classList.toggle('hidden',h); $('tabHist').className='px-3 py-1.5 rounded-full '+(h?'gold font-bold':'bg-zinc-800 text-zinc-300'); $('tabPw').className='px-3 py-1.5 rounded-full '+(h?'bg-zinc-800 text-zinc-300':'gold font-bold'); if(h) renderHistory(); else { $('newPw1').value=''; $('newPw2').value=''; pwMsg(''); } }
-function openAccount(){ if(!session) return openLogin('login'); $('accEmail').textContent=session.user.email||''; $('accModal').classList.remove('hidden'); accTab('hist'); }
+async function googleLogin(){ if(!sb){ $('authMsg').textContent=t('supaMissing'); return; } await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}}); }
+async function logout(){ if(sb) await sb.auth.signOut(); session=null; refreshUI(); }
+async function refreshSession(){ if(!sb) return; const {data}=await sb.auth.getSession(); session=data.session; refreshUI(); }
+function refreshUI(){
+  $('authOut').classList.toggle('hidden',!!session); $('authIn').classList.toggle('hidden',!session);
+  if(session){ $('userEmail').textContent=session.user.email||''; }
+  updateScansLeft();
+}
+function openAccount(){ if(!session) return openLogin('login'); $('accModal').classList.remove('hidden'); $('accEmail').textContent=session.user.email||''; accTab('hist'); renderHistory(); }
 function closeAccount(){ $('accModal').classList.add('hidden'); }
-function pwMsg(m,ok){ const e=$('pwMsg'); e.textContent=m; e.className='text-xs mt-3 min-h-[1rem] '+(ok?'text-green-400':'text-red-400'); }
-async function changePassword(){ const a=$('newPw1').value, b=$('newPw2').value; if(a.length<8){ pwMsg(t('pw8')); return; } if(a!==b){ pwMsg(t('pwMismatch')); return; } if(!sb){ pwMsg(t('supaMissing')); return; } $('pwSave').disabled=true; try{ const {error}=await sb.auth.updateUser({password:a}); if(error) throw error; $('newPw1').value=''; $('newPw2').value=''; pwMsg(t('pwChanged'),true); } catch(e){ pwMsg(e.message); } finally{ $('pwSave').disabled=false; } }
-function maybeAd(){ if(!session) return; const k='siftAds:'+session.user.id; let n=0; try{ n=(+localStorage.getItem(k)||0)+1; localStorage.setItem(k,String(n)); }catch(e){} if(n>0 && n%10===0) showAd(); }
-function showAd(){ const btn=$('adClose'); let left=5; btn.disabled=true; btn.textContent=t('adWait')+left+'s'; $('adModal').classList.remove('hidden'); clearInterval(adTimer); adTimer=setInterval(()=>{ left--; if(left<=0){ clearInterval(adTimer); btn.disabled=false; btn.textContent=t('adClose'); btn.focus(); } else btn.textContent=t('adWait')+left+'s'; },1000); }
-function closeAd(){ $('adModal').classList.add('hidden'); }
-let connectedWallet = null;
-function openWalletModal(){
-  const isMobile = /Android|iPhone|iPad/i.test(navigator.userAgent);
-  $('phantomStatus').textContent = window.solana?.isPhantom ? '✅ Detected' : (isMobile ? '📱 Open from Phantom app' : 'Not installed');
-  $('solflareStatus').textContent = window.solflare?.isSolflare ? '✅ Detected' : (isMobile ? '📱 Open from Solflare app' : 'Not installed');
-  $('backpackStatus').textContent = window.backpack?.isBackpack ? '✅ Detected' : 'Not installed';
-  if(connectedWallet){
-    $('walletAddr').classList.remove('hidden');
-    $('walletAddr').textContent = 'Connected: ' + connectedWallet.slice(0,4) + '...' + connectedWallet.slice(-4);
-    $('disconnectWalletBtn').classList.remove('hidden');
-  } else {
-    $('walletAddr').classList.add('hidden');
-    $('disconnectWalletBtn').classList.add('hidden');
-  }
-  $('walletModal').classList.remove('hidden');
+function accTab(which){ $('histPane').classList.toggle('hidden',which!=='hist'); $('pwPane').classList.toggle('hidden',which!=='pw'); $('tabHist').className=which==='hist'?'px-3 py-1.5 rounded-full gold font-bold':'px-3 py-1.5 rounded-full bg-zinc-800 text-zinc-300'; $('tabPw').className=which==='pw'?'px-3 py-1.5 rounded-full gold font-bold':'px-3 py-1.5 rounded-full bg-zinc-800 text-zinc-300'; }
+async function changePassword(){ const a=$('newPw1').value; const b=$('newPw2').value; const m=$('pwMsg'); if(a.length<8){ m.textContent=t('pw8'); m.className='text-xs mt-3 min-h-[1rem] text-red-400'; return; } if(a!==b){ m.textContent=t('pwMismatch'); m.className='text-xs mt-3 min-h-[1rem] text-red-400'; return; } if(!sb){ m.textContent=t('supaMissing'); return; } const {error}=await sb.auth.updateUser({password:a}); m.textContent=error?error.message:t('pwChanged'); m.className='text-xs mt-3 min-h-[1rem] '+(error?'text-red-400':'text-green-400'); }
+function saveHistory(item){ try{ let h=JSON.parse(localStorage.getItem('sift_hist')||'[]'); h.unshift(item); h=h.slice(0,50); localStorage.setItem('sift_hist',JSON.stringify(h)); }catch(e){} }
+function renderHistory(){ const list=$('histList'); if(!list) return; let h=[]; try{ h=JSON.parse(localStorage.getItem('sift_hist')||'[]'); }catch(e){} if(!h.length){ list.innerHTML=`<p class="text-xs text-zinc-500">${t('noHist')}</p>`; $('histClear').classList.add('hidden'); $('histMsg').textContent=t('histLocal'); return; } $('histClear').classList.remove('hidden'); $('histMsg').textContent=''; list.innerHTML=h.map((x,idx)=>`<div class="flex items-center gap-2 bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-2 text-xs"><b>$${esc(x.sym||x.ca.slice(0,6))}</b><span class="text-zinc-400">${esc(x.level||'')} ${x.score||''}/100</span><button onclick="doTrendScan('${x.ca}')" class="ml-auto gold px-2 py-1 rounded-full font-bold">${t('scanAgain')}</button></div>`).join(''); }
+function clearHistory(){ if(!confirm(t('clearConfirm'))) return; localStorage.removeItem('sift_hist'); renderHistory(); }
+function openPricing(){ addChat('Sifty',t('soon')); }
+
+// ===== WALLET =====
+let walletAddr=null; let walletName='';
+function shortAddr(a){ return a.slice(0,4)+'...'+a.slice(-4); }
+function updateWalletUI(){
+  const btn=$('walletBtn'); const disc=$('disconnectWalletBtn');
+  if(walletAddr){ if(btn) btn.textContent=shortAddr(walletAddr); const wa=$('walletAddr'); if(wa){ wa.classList.remove('hidden'); wa.textContent='Connected: '+walletAddr; } if(disc) disc.classList.remove('hidden'); }
+  else{ if(btn) btn.textContent='Connect Wallet'; const wa=$('walletAddr'); if(wa) wa.classList.add('hidden'); if(disc) disc.classList.add('hidden'); }
 }
+function openWalletModal(){ $('walletModal').classList.remove('hidden'); updateWalletUI(); const ph=$('phantomStatus'); if(ph) ph.textContent=window.solana?.isPhantom?'Detected ✅':'Not detected'; const sf=$('solflareStatus'); if(sf) sf.textContent=window.solflare?'Detected ✅':'Not detected'; const bp=$('backpackStatus'); if(bp) bp.textContent=window.backpack?'Detected ✅':'Not detected'; }
 function closeWalletModal(){ $('walletModal').classList.add('hidden'); }
-function setWallet(addr){
-  connectedWallet = addr;
-  const btn = $('walletBtn');
-  if(btn) btn.textContent = addr.slice(0,4) + '...' + addr.slice(-4);
-  closeWalletModal();
-  addChat('Sifty', '✅ Wallet connected: ' + addr.slice(0,4) + '...' + addr.slice(-4));
-}
-async function connectPhantom(){
-  try{
-    if(window.solana?.isPhantom){
-      const r = await window.solana.connect();
-      return setWallet(r.publicKey.toString());
-    }
-    if(/Android|iPhone/i.test(navigator.userAgent)){
-      window.open('https://phantom.app/download', '_blank');
-      alert('Install Phantom, then open siftcoin.fun from the browser INSIDE the Phantom app, then click Connect again.');
-    } else {
-      window.open('https://phantom.app/download', '_blank');
-    }
-  }catch(e){ alert('Phantom: ' + e.message); }
-}
-async function connectSolflare(){
-  try{
-    if(window.solflare?.isSolflare){
-      await window.solflare.connect();
-      return setWallet(window.solflare.publicKey.toString());
-    }
-    window.open('https://solflare.com/download', '_blank');
-  }catch(e){ alert('Solflare: ' + e.message); }
-}
-async function connectBackpack(){
-  try{
-    if(window.backpack?.isBackpack){
-      const r = await window.backpack.connect();
-      return setWallet(r.publicKey.toString());
-    }
-    window.open('https://backpack.app/download', '_blank');
-  }catch(e){ alert('Backpack: ' + e.message); }
-}
-function connectJupiterWallet(){ closeWalletModal(); openJupiter(lastScan && lastScan.ca); }
-async function disconnectWallet(){
-  try{ if(window.solana?.isPhantom) await window.solana.disconnect(); }catch(e){}
-  connectedWallet = null;
-  const btn = $('walletBtn'); if(btn) btn.textContent = 'Connect Wallet';
-  closeWalletModal();
-}
-function openJupiter(mint){ if(!session) return openLogin('login'); if(!window.Jupiter){ alert(t('jupWait')); return; } try{ window.Jupiter.close(); }catch(e){} window.Jupiter.init({ displayMode:'modal', formProps: mint ? {initialInputMint:SOL, initialOutputMint:mint} : {initialInputMint:SOL, initialOutputMint:SOL}, onSuccess:({txid})=>addChat('Sifty', t('swapOk')+'https://solscan.io/tx/'+txid), onSwapError:()=>addChat('Sifty', t('swapErr')) }); }
-document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeLogin(); closeAccount(); closeWalletModal(); } });
-function addChat(who, text){ const div = document.createElement('div'); div.className='chat-bubble p-3 rounded-xl text-sm flex gap-2'; const img = document.createElement('img'); img.src='logo.png'; img.alt=''; img.className='w-6 h-6 rounded-full shrink-0'; const span = document.createElement('span'); const b=document.createElement('b'); b.textContent=who+': '; const body = document.createElement('span'); body.textContent = text; span.append(b, body); div.append(img, span); $('chatBox').appendChild(div); $('chatBox').scrollTop = $('chatBox').scrollHeight; return body; }
-async function api(payload){ const headers = {'Content-Type':'application/json'}; if(session) headers.Authorization = 'Bearer '+session.access_token; const r = await fetch('/api/chat',{method:'POST',headers,body:JSON.stringify({...payload,lang})}); let d = null; try{ d = await r.json(); }catch(e){} if(d && d.needLogin) openLogin('login', d.reply); if(!r.ok || !d) throw new Error((d && d.reply) || ('Server '+r.status)); return d; }
-const ICON = {ok:'✅',warn:'⚠️',bad:'❌',unknown:'❔'}; const COLOR = {LOW:'text-green-400',MEDIUM:'text-yellow-400',HIGH:'text-red-400'}; const fmt = n => (n==null||isNaN(n)) ? '—' : '$'+Math.round(n).toLocaleString();
-async function scanCoin(){
-  const ca = $('caInput').value.trim(); if(!B58.test(ca)){ addChat('Sifty','❌ '+t('badCA')); return; } if(!session && scansUsed() >= 3){ addChat('Sifty','🔒 '+t('limit')); openLogin('signup', t('limit')); return; }
-  const btn=$('scanBtn'); btn.disabled=true; btn.textContent=t('scanning'); $('scanLoading').classList.remove('hidden'); addChat(t('you'),'Scan: '+ca);
-  try{
-    const d = await api({type:'scan',ca}); lastScan = d; if(session){ saveHistory(d); maybeAd(); } else useScan(); $('emptyHint').classList.add('hidden'); currentCoin = d.symbol;
-    $('coinName').textContent = d.symbol + (d.name ? ' • '+d.name : ''); $('coinPrice').textContent = d.price ? '$'+d.price : '—'; const ch = d.priceChange24h; $('coinChange').textContent = (ch==null) ? '' : (ch>0?'+':'')+ch+'% 24h'; $('coinChange').className = ch>0 ? 'text-green-400' : 'text-red-400';
-    $('coinScore').textContent = d.score+'/100 '+d.verdict; $('coinScore').className = 'font-bold '+(COLOR[d.level]||''); $('coinMeta').textContent = 'SIFT score'; $('dataSourceLabel').textContent = d.dataSource ? (lang==='ID' ? 'Data dari: ' : 'Data from: ')+d.dataSource : '';
-    $('coinHolders').textContent = d.holders ? d.holders.toLocaleString() : '—'; $('coinVolume').textContent = fmt(d.volume24h); $('coinLP').textContent = fmt(d.liquidity);
-    $('checks').innerHTML = ''; d.checks.forEach(c => { const row=document.createElement('div'); row.className='flex gap-2'; const i=document.createElement('span'); i.textContent=ICON[c.status]||'❔'; const tx=document.createElement('span'); tx.textContent=c.label+': '+c.detail; row.append(i,tx); $('checks').appendChild(row); });
-    const insight = d.insight || d.narrative || null; if(insight){ $('insightBox').classList.remove('hidden'); $('insightText').textContent = insight; } else { $('insightBox').classList.add('hidden'); $('insightText').textContent=''; }
-    if(d.coinNarrative){ $('narrativeBox').classList.remove('hidden'); $('narrativeTheme').textContent = d.coinNarrative.theme || ''; $('narrativeStory').textContent = d.coinNarrative.story || ''; $('narrativeRisk').textContent = d.coinNarrative.riskNote || ''; $('narrativeExamples').textContent = d.coinNarrative.examples ? (lang==='ID' ? 'Contoh: ' : 'Examples: ')+d.coinNarrative.examples : ''; const hypeEl = $('narrativeHype'); const hype = d.coinNarrative.hype || ''; hypeEl.textContent = hype; hypeEl.className = 'text-[11px] px-2 py-0.5 rounded-full font-bold ' + (hype.includes('PANAS')||hype.includes('HOT') ? 'hype-hot' : hype.includes('HANGAT')||hype.includes('WARM') ? 'hype-warm' : 'hype-cold'); } else { $('narrativeBox').classList.add('hidden'); }
-    $('detailTabs').classList.remove('hidden'); showDetailTab('chart');
-    lastContext = d.symbol+' | '+d.verdict+' '+d.score+'/100 | '+d.checks.map(c=>c.label+':'+c.status).join(', ') + (d.coinNarrative ? ' | Narrative: '+d.coinNarrative.theme+' - '+d.coinNarrative.story : '') + (insight ? ' | Insight: '+insight : '') + (d.dataSource ? ' | Source: '+d.dataSource : '');
-    addChat('Sifty', d.score+'/100 — '+d.verdict+'\n'+d.reason+(d.roast ? '\n\n'+t('roast')+d.roast : ''));
-  }catch(e){ addChat('Sifty','❌ '+e.message); } finally{ btn.disabled=false; btn.textContent=t('scanBtn'); $('scanLoading').classList.add('hidden'); }
-}
-async function sendChat(){ const inp=$('chatInput'); const msg=inp.value.trim(); if(!msg) return; inp.value=''; addChat(t('you'),msg); const slot = addChat('Sifty', t('thinking')); try{ const d = await api({type:'chat',message:msg,history:hist.slice(-6),context:lastContext||currentCoin}); slot.textContent = d.reply; hist.push({role:'user',content:msg},{role:'assistant',content:d.reply}); hist = hist.slice(-12); }catch(e){ slot.textContent = '❌ '+e.message; } }
-$('chatInput').addEventListener('keydown',e=>{ if(e.key==='Enter') sendChat(); });
-$('caInput').addEventListener('keydown',e=>{ if(e.key==='Enter') scanCoin(); });
-$('caInput').addEventListener('input', toggleClearBtn);
-setLang('EN'); addChat('Sifty', t('hello')); initAuth(); loadTrending();
+async function connectPhantom(){ const p=window.solana; if(!p||!p.isPhantom){ window.open('https://phantom.app/','_blank'); return; } try{ const r=await p.connect(); walletAddr=r.publicKey.toString(); walletName='Phantom'; updateWalletUI(); closeWalletModal(); }catch(e){} }
+async function connectSolflare(){ const p=window.solflare; if(!p){ window.open('https://solflare.com/','_blank'); return; } try{ const r=await p.connect(); walletAddr=(r.publicKey||p.publicKey).toString(); walletName='Solflare'; updateWalletUI(); closeWalletModal(); }catch(e){} }
+async function connectBackpack(){ const p=window.backpack; if(!p){ window.open('https://backpack.app/','_blank'); return; } try{ const r=await p.connect(); walletAddr=(r.publicKey||p.publicKey).toString(); walletName='Backpack'; updateWalletUI(); closeWalletModal(); }catch(e){} }
+function connectJupiterWallet(){ closeWalletModal(); openJupiter(''); }
+async function disconnectWallet(){ try{ if(walletName==='Phantom'&&window.solana) await window.solana.disconnect(); if(walletName==='Solflare'&&window.solflare) await window.solflare.disconnect(); }catch(e){} walletAddr=null; walletName=''; updateWalletUI(); }
+function openAd(){ const m=$('adModal'); m.classList.remove('hidden'); let s=5; const btn=$('adClose'); btn.disabled=true; btn.textContent='Please wait '+s+'s'; clearInterval(adTimer); adTimer=setInterval(()=>{ s--; if(s<=0){ clearInterval(adTimer); btn.disabled=false; btn.textContent='Close Ad'; } else btn.textContent='Please wait '+s+'s'; },1000); }
+function closeAd(){ $('adModal').classList.add('hidden'); clearInterval(adTimer); }
+
+// ===== INIT =====
+document.addEventListener('DOMContentLoaded',()=>{
+  setLang('EN'); addChat('Sifty',t('hello')); renderQuick();
+  if(location.hash.includes('reset')||location.hash.includes('type=recovery')) openLogin('newpass');
+  if(sb){ sb.auth.onAuthStateChange(()=>refreshSession()); refreshSession(); } else refreshUI();
+  loadTrending();
+});
 </script>
 </body>
 </html>
