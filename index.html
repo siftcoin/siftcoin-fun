@@ -3,15 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SiftCoin • siftcoin.fun - Sifty AI Safety Scanner</title>
+<title>SiftCoin • siftcoin.fun - Sifty AI Risk Scanner</title>
 <script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://plugin.jup.ag/plugin-v1.js" data-preload defer></script>
 <style>
   body{background:#0a0a0a;color:white;font-family:Inter,system-ui,sans-serif}
   .gold{background:#FFD500;color:black}
   .card{background:#161616;border:1px solid #262626;border-radius:16px}
-  .chat-bubble{background:#1e1e1e;border:1px solid #2a2a2a}
-  .ad-bar{background:linear-gradient(90deg,#4a3a00,#2a2100);border:1px solid #FFD50055}
-  ::-webkit-scrollbar{width:6px}::-webkit-scrollbar-thumb{background:#333;border-radius:10px}
+  .chat-bubble{background:#1e1e1e;border:1px solid #2a2a2a;white-space:pre-wrap;word-break:break-word}
+  button:focus-visible,input:focus-visible{outline:3px solid #FFD500;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -25,24 +26,32 @@
       <button onclick="setLang('EN')" id="langEN" class="gold px-3 py-1 rounded-full font-bold text-xs">EN</button>
       <button onclick="setLang('ID')" id="langID" class="px-3 py-1 rounded-full text-zinc-400 text-xs">ID</button>
     </div>
-    <span class="hidden lg:block text-xs bg-zinc-800 px-3 py-1.5 rounded-full border border-zinc-700">GUEST - Scans Left: 3/3</span>
-    <button onclick="openPricing()" class="hidden sm:flex items-center gap-1 border border-yellow-400/50 px-3 py-2 rounded-full text-xs"><span class="gold px-1.5 py-0.5 rounded text-[10px] font-black">PRO</span> • Remove ads</button>
-    <button onclick="openLogin()" class="bg-white text-black font-bold px-3 md:px-4 py-2 rounded-lg text-sm">Login</button>
-    <button onclick="openLogin()" class="gold font-bold px-3 md:px-4 py-2 rounded-lg text-sm">Sign Up</button>
+    <span id="scansLeft" class="hidden lg:block text-xs bg-zinc-800 px-3 py-1.5 rounded-full border border-zinc-700"></span>
+    <button onclick="openPricing()" id="proBtn" class="hidden sm:flex items-center gap-1 border border-yellow-400/50 px-3 py-2 rounded-full text-xs"><span class="gold px-1.5 py-0.5 rounded text-[10px] font-black">PRO</span> <span data-i="pro"></span></button>
+    <div id="authOut" class="flex gap-2">
+      <button onclick="openLogin('login')" class="bg-white text-black font-bold px-3 md:px-4 py-2 rounded-lg text-sm" data-i="login"></button>
+      <button onclick="openLogin('signup')" class="gold font-bold px-3 md:px-4 py-2 rounded-lg text-sm" data-i="signup"></button>
+    </div>
+    <div id="authIn" class="hidden flex items-center gap-2">
+      <span id="userEmail" class="hidden md:block text-xs text-zinc-400 max-w-[140px] truncate"></span>
+      <button onclick="openAccount()" class="border border-zinc-600 px-3 py-2 rounded-lg text-xs" data-i="account"></button>
+      <button onclick="openJupiter(lastScan && lastScan.ca)" class="gold font-bold px-3 md:px-4 py-2 rounded-lg text-sm" data-i="wallet"></button>
+      <button onclick="logout()" class="border border-zinc-600 px-3 py-2 rounded-lg text-xs" data-i="logout"></button>
+    </div>
   </div>
 </header>
 
 <main class="max-w-6xl mx-auto px-4 pt-6 pb-10">
   <div class="grid md:grid-cols-2 gap-8 items-center">
-    <div class="flex justify-center"><img src="logo.png" class="w-[280px] h-[280px] md:w-[360px] md:h-[360px] rounded-full object-cover shadow-[0_0_80px_#FFD50044] border-4 border-yellow-400/20" alt="SiftCoin Logo"></div>
+    <div class="flex justify-center"><img src="logo.png" class="w-[240px] h-[240px] md:w-[340px] md:h-[340px] rounded-full object-cover shadow-[0_0_80px_#FFD50044] border-4 border-yellow-400/20" alt="SiftCoin Logo"></div>
     <div>
-      <h1 class="text-4xl md:text-5xl font-black leading-tight">SIFTY AI — Your Solana Memecoin Safety Scanner</h1>
-      <p class="text-zinc-400 mt-3">Instantly analyze tokens for risk. Powered by AI. Stay safe before you buy.</p>
+      <h1 class="text-4xl md:text-5xl font-black leading-tight" data-i="h1"></h1>
+      <p class="text-zinc-400 mt-3" data-i="sub"></p>
       <div class="card p-4 mt-5">
-        <b class="flex items-center gap-2"><img src="logo.png" class="w-6 h-6 rounded-full"> SIFTY AI</b>
+        <div class="flex justify-between items-center"><b class="flex items-center gap-2"><img src="logo.png" class="w-6 h-6 rounded-full" alt=""> SIFTY AI</b><span class="text-[11px] bg-zinc-800 text-zinc-300 px-2 py-0.5 rounded-full" data-i="example"></span></div>
         <div class="flex flex-col md:flex-row gap-3 mt-3">
-          <div class="flex-1 bg-zinc-800 rounded-xl p-3 text-sm">I just scanned $PEPE2.0. Is it safe?</div>
-          <div class="flex-1 bg-yellow-400 text-black rounded-xl p-3"><b class="text-sm">SIFT Score 88/100 — SAFE</b><p class="text-xs mt-1">Low honeypot risk • 92% liquidity locked • No suspicious mint • Holder distribution healthy</p></div>
+          <div class="flex-1 bg-zinc-800 rounded-xl p-3 text-sm" data-i="exQ"></div>
+          <div class="flex-1 bg-yellow-400 text-black rounded-xl p-3"><b class="text-sm" data-i="exA"></b><p class="text-xs mt-1" data-i="exB"></p></div>
         </div>
       </div>
     </div>
@@ -51,79 +60,343 @@
   <div class="grid md:grid-cols-3 gap-4 mt-8">
     <div class="md:col-span-2 space-y-4">
       <div class="card p-4">
-        <div class="flex justify-between"><div class="flex gap-3"><div class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center text-xl">🐸</div><div><b id="coinName">PEPE2.0 <span class="text-green-400 text-xs">● LIVE</span></b><p class="text-xs text-zinc-400">PEPE / SOL • <span id="coinPrice">$0.00042</span> <span class="text-green-400">+18.2%</span></p></div></div><div class="text-right"><b class="text-yellow-400" id="coinScore">SIFT 88/100 SAFE ✅</b><p class="text-xs text-zinc-400" id="coinMeta">LP Burned • Dev 4%</p></div></div>
-        <div class="flex gap-2 mt-4 text-xs"><button class="gold px-3 py-1 rounded-full font-bold">1m</button><button class="bg-zinc-800 px-3 py-1 rounded-full">5m</button><button class="bg-zinc-800 px-3 py-1 rounded-full">15m</button><button class="bg-zinc-800 px-3 py-1 rounded-full">1H</button><button class="bg-zinc-800 px-3 py-1 rounded-full">4H</button></div>
-        <div class="h-56 mt-3 bg-zinc-900 rounded-xl flex items-end justify-between p-4 gap-1"><div class="w-full bg-green-500/20 rounded-t" style="height:30%"></div><div class="w-full bg-green-500/40 rounded-t" style="height:45%"></div><div class="w-full bg-green-500/50 rounded-t" style="height:35%"></div><div class="w-full bg-green-500/60 rounded-t" style="height:60%"></div><div class="w-full bg-green-500/70 rounded-t" style="height:50%"></div><div class="w-full bg-green-500 rounded-t" style="height:82%"></div><div class="w-full bg-yellow-400 rounded-t" style="height:95%"></div></div>
-        <div class="grid grid-cols-3 text-center text-xs mt-4"><div><p class="text-zinc-400">Holders</p><b id="coinHolders">12.400 ▲</b></div><div><p class="text-zinc-400">Volume 24h</p><b id="coinVolume">$1.2M</b></div><div><p class="text-zinc-400">Liquidity</p><b class="text-green-400" id="coinLP">$128k Burned</b></div></div>
+        <div class="flex justify-between gap-3">
+          <div><b id="coinName">—</b><p class="text-xs text-zinc-400"><span id="coinPrice">—</span> <span id="coinChange"></span></p></div>
+          <div class="text-right"><b id="coinScore" class="text-zinc-400">—</b><p class="text-xs text-zinc-400" id="coinMeta"></p></div>
+        </div>
+        <p id="emptyHint" class="text-sm text-zinc-400 mt-4" data-i="emptyHint"></p>
+        <div id="checks" class="mt-4 space-y-2 text-sm"></div>
+        <div id="buyBox" class="hidden mt-4 border-t border-zinc-800 pt-4"><div id="buyBtnWrap"></div><p class="text-xs text-zinc-400 mt-2" data-i="buyNote"></p></div>
+        <div class="grid grid-cols-3 text-center text-xs mt-4">
+          <div><p class="text-zinc-400" data-i="holders"></p><b id="coinHolders">—</b></div>
+          <div><p class="text-zinc-400" data-i="vol"></p><b id="coinVolume">—</b></div>
+          <div><p class="text-zinc-400" data-i="liq"></p><b id="coinLP">—</b></div>
+        </div>
       </div>
 
       <div class="card p-4">
-        <b class="flex items-center gap-2"><img src="logo.png" class="w-6 h-6 rounded-full"> Sifty AI - Chat</b>
-        <div id="chatBox" class="mt-3 space-y-3 max-h-72 overflow-y-auto"><div class="chat-bubble p-3 rounded-xl text-sm flex gap-2"><img src="logo.png" class="w-6 h-6 rounded-full shrink-0"><span><b>Sifty:</b> Yo boss! Paste CA above, I will sift it. I check dev, LP, holder, and honeypot. If safe I say safe, if rug I will shout.</span></div></div>
-        <div class="flex gap-2 mt-3 text-xs flex-wrap"><button onclick="askSifty('Why is it safe?')" class="bg-zinc-800 px-3 py-1.5 rounded-full">Why Safe?</button><button onclick="askSifty('When to sell?')" class="bg-zinc-800 px-3 py-1.5 rounded-full">When to Sell?</button><button onclick="askSifty('Who is the dev?')" class="bg-zinc-800 px-3 py-1.5 rounded-full">Who is Dev?</button><button onclick="askSifty('Is it a rug?')" class="bg-zinc-800 px-3 py-1.5 rounded-full">Is it Rug?</button></div>
-        <div class="flex gap-2 mt-2"><input id="chatInput" placeholder="Ask Sifty..." class="flex-1 bg-zinc-900 border border-zinc-700 rounded-full px-4 py-2 text-sm outline-none"><button onclick="sendChat()" class="gold px-4 rounded-full font-bold">➤</button></div>
+        <b class="flex items-center gap-2"><img src="logo.png" class="w-6 h-6 rounded-full" alt=""> Sifty AI - Chat</b>
+        <div id="chatBox" class="mt-3 space-y-3 max-h-72 overflow-y-auto" aria-live="polite"></div>
+        <div class="flex gap-2 mt-3 text-xs flex-wrap" id="quick"></div>
+        <div class="flex gap-2 mt-2"><input id="chatInput" maxlength="500" class="flex-1 bg-zinc-900 border border-zinc-700 rounded-full px-4 py-2 text-sm outline-none" data-ip="chatPh" aria-label="Chat"><button onclick="sendChat()" class="gold px-4 rounded-full font-bold" aria-label="Send">➤</button></div>
       </div>
     </div>
 
     <div class="space-y-4">
-      <div class="card p-5"><b class="text-lg">🔍 Quick Scanner</b><input id="caInput" placeholder="Enter token address..." class="w-full bg-zinc-800 rounded-lg px-4 py-3 text-sm mt-4 outline-none"><button onclick="scanCoin()" class="w-full gold font-bold py-3 rounded-lg mt-3" id="txtScanBtn">Scan Now →</button><p class="text-xs text-zinc-400 mt-3">Scan any Solana token instantly</p>
-        <div id="collabResult" class="hidden mt-4 bg-zinc-900 border border-yellow-400/30 rounded-xl p-3 text-xs space-y-2"><p><b class="text-yellow-400">🤖 Deepseek (Sift Cepet):</b> <span id="deepText">-</span></p><p><b class="text-purple-300">🌙 Luna (Verifier):</b> <span id="lunaText">-</span></p><p><b class="text-green-300">💡 Luna Deep Note:</b> <span id="deepNote">-</span></p><p><b class="text-zinc-400">🔧 Koreksi Luna:</b> <span id="correctionText">-</span></p></div>
-        <p id="scanLoading" class="hidden text-xs text-yellow-300 mt-3 text-center">🧠 Deepseek lagi sift... Luna lagi verifikasi... 2 otak lagi kerja...</p>
-        <div class="flex gap-2 mt-3 flex-wrap text-xs"><button onclick="fillCA('DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPBw')" class="bg-zinc-800 px-3 py-1 rounded-full">BONK</button><button onclick="fillCA('7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2')" class="bg-zinc-800 px-3 py-1 rounded-full">POPCAT</button><button onclick="fillCA('EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zc')" class="bg-zinc-800 px-3 py-1 rounded-full">WIF</button></div>
+      <div class="card p-5"><b class="text-lg" data-i="scanTitle"></b>
+        <input id="caInput" class="w-full bg-zinc-800 rounded-lg px-4 py-3 text-sm mt-4 outline-none" data-ip="caPh" aria-label="Token address" autocomplete="off" spellcheck="false">
+        <button onclick="scanCoin()" class="w-full gold font-bold py-3 rounded-lg mt-3" id="scanBtn"></button>
+        <p class="text-xs text-zinc-400 mt-3" data-i="scanHint"></p>
+        <p id="scanLoading" class="hidden text-xs text-yellow-300 mt-3 text-center" data-i="loading"></p>
+        <div class="flex gap-2 mt-3 flex-wrap text-xs" id="samples"></div>
       </div>
-      <div class="card p-5"><b class="text-lg">🥧 Tokenomics</b><ul class="text-sm space-y-2 mt-4 text-zinc-300"><li>• Total Supply: 1,000,000,000 SIFT</li><li>• Tax: 0% Buy / 0% Sell</li><li>• Liquidity: Burned 🔒</li><li>• Holders: 12,547</li></ul></div>
+      <div class="card p-5"><b class="text-lg">$SIFT Tokenomics</b><ul class="text-sm space-y-2 mt-4 text-zinc-300"><li>• Total Supply: <span class="text-zinc-500">[TBD]</span></li><li>• Tax: <span class="text-zinc-500">[TBD]</span></li><li>• Liquidity: <span class="text-zinc-500">[TBD]</span></li><li>• Holders: <span class="text-zinc-500">[TBD]</span></li></ul></div>
     </div>
   </div>
 </main>
 
+<div id="loginModal" class="hidden fixed inset-0 z-[100] bg-black/80 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <div class="card p-6 w-full max-w-sm">
+    <div class="flex justify-between items-center"><b id="authTitle" class="text-lg"></b><button onclick="closeLogin()" class="text-zinc-400 text-xl px-2" aria-label="Close">✕</button></div>
+    <div id="googleWrap">
+      <button onclick="googleLogin()" class="w-full bg-white text-black font-bold py-3 rounded-lg mt-4 flex items-center justify-center gap-2"><span class="font-black text-base">G</span><span data-i="google"></span></button>
+      <p class="text-center text-xs text-zinc-500 mt-3" data-i="or"></p>
+    </div>
+    <label id="emailWrap" class="block text-sm mt-4"><span data-i="email"></span><input id="authEmail" type="email" autocomplete="email" class="w-full bg-zinc-800 rounded-lg px-4 py-3 text-sm mt-1 outline-none"></label>
+    <label id="passWrap" class="block text-sm mt-3"><span id="passLabel"></span><input id="authPass" type="password" autocomplete="current-password" class="w-full bg-zinc-800 rounded-lg px-4 py-3 text-sm mt-1 outline-none"></label>
+    <button id="forgotBtn" onclick="openLogin('reset')" class="text-xs text-zinc-400 underline mt-2" data-i="forgot"></button>
+    <p id="authMsg" class="text-xs mt-3 min-h-[1rem]" role="status"></p>
+    <button id="authSubmit" onclick="submitAuth()" class="w-full gold font-bold py-3 rounded-lg mt-2"></button>
+    <button id="authSwitch" onclick="switchAuth()" class="w-full text-xs text-zinc-400 mt-3 underline"></button>
+  </div>
+</div>
+<div id="accModal" class="hidden fixed inset-0 z-[100] bg-black/80 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="accTitle">
+  <div class="card p-6 w-full max-w-md">
+    <div class="flex justify-between items-center"><b id="accTitle" class="text-lg" data-i="account"></b><button onclick="closeAccount()" class="text-zinc-400 text-xl px-2" aria-label="Close">✕</button></div>
+    <p id="accEmail" class="text-xs text-zinc-400 mt-1"></p>
+    <div class="flex gap-2 mt-4 text-sm"><button id="tabHist" onclick="accTab('hist')" class="px-3 py-1.5 rounded-full" data-i="tabHist"></button><button id="tabPw" onclick="accTab('pw')" class="px-3 py-1.5 rounded-full" data-i="tabPw"></button></div>
+    <div id="histPane" class="mt-4">
+      <div id="histList" class="space-y-2 max-h-72 overflow-y-auto"></div>
+      <p id="histMsg" class="text-xs text-zinc-400 mt-2"></p>
+      <button id="histClear" onclick="clearHistory()" class="text-xs underline text-zinc-400 mt-3" data-i="clearHist"></button>
+    </div>
+    <div id="pwPane" class="hidden mt-4">
+      <label class="block text-sm"><span data-i="pwNew"></span><input id="newPw1" type="password" autocomplete="new-password" class="w-full bg-zinc-800 rounded-lg px-4 py-3 text-sm mt-1 outline-none"></label>
+      <label class="block text-sm mt-3"><span data-i="pwConfirm"></span><input id="newPw2" type="password" autocomplete="new-password" class="w-full bg-zinc-800 rounded-lg px-4 py-3 text-sm mt-1 outline-none"></label>
+      <p id="pwMsg" class="text-xs mt-3 min-h-[1rem]" role="status"></p>
+      <button id="pwSave" onclick="changePassword()" class="w-full gold font-bold py-3 rounded-lg mt-2" data-i="savePass"></button>
+    </div>
+  </div>
+</div>
+<div id="adModal" class="hidden fixed inset-0 z-[110] bg-black/90 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Advertisement">
+  <div class="card p-5 w-full max-w-md text-center">
+    <p class="text-[11px] text-zinc-400 tracking-widest" data-i="adLabel"></p>
+    <!-- PASTE YOUR AD NETWORK CODE INSIDE #adSlot -->
+    <div id="adSlot" class="my-4 min-h-[250px] bg-zinc-900 rounded-xl flex items-center justify-center text-zinc-500 text-sm p-4">Ad space (300×250)</div>
+    <button id="adClose" onclick="closeAd()" disabled class="w-full gold font-bold py-3 rounded-lg disabled:opacity-40"></button>
+  </div>
+</div>
+
 <script>
-let curLang = 'EN';
-let currentCoin = 'PEPE2.0';
-let currentCA = '';
-function setLang(l){ curLang = l; document.getElementById('langEN').className = l==='EN' ? 'gold px-3 py-1 rounded-full font-bold text-xs' : 'px-3 py-1 rounded-full text-zinc-400 text-xs'; document.getElementById('langID').className = l==='ID' ? 'gold px-3 py-1 rounded-full font-bold text-xs' : 'px-3 py-1 rounded-full text-zinc-400 text-xs'; }
-function fillCA(ca){ document.getElementById('caInput').value = ca; scanCoin(); }
-function openPricing(){ alert(curLang==='ID' ? 'PRO coming soon boz!' : 'PRO coming soon boss!'); }
-function openLogin(){ alert('Login coming soon!'); }
-function addChat(who, text){ const box=document.getElementById('chatBox'); const div=document.createElement('div'); div.className='chat-bubble p-3 rounded-xl text-sm flex gap-2'; div.innerHTML='<img src="logo.png" class="w-6 h-6 rounded-full shrink-0"><span><b>'+who+':</b> '+text+'</span>'; box.appendChild(div); box.scrollTop=box.scrollHeight; }
+const $ = id => document.getElementById(id);
+const B58 = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
+const TXT = {
+  EN:{pro:"• Remove ads",login:"Login",signup:"Sign Up",h1:"SIFTY AI — Your Solana Memecoin Risk Scanner",sub:"Paste a token address. Sifty checks on-chain risk signals and explains them in plain words. Not financial advice.",example:"EXAMPLE ONLY",exQ:"I just scanned a new coin. Is it risky?",exA:"Example: Score 82/100 — LOW RISK",exB:"Mint authority revoked • LP mostly locked • No big warnings. Low risk is not a guarantee.",emptyHint:"Scan a token to see real data here.",holders:"Holders",vol:"Volume 24h",liq:"Liquidity",scanTitle:"🔍 Quick Scanner",caPh:"Enter token address...",scanBtn:"Scan Now →",scanning:"Scanning...",scanHint:"Scan any Solana token",loading:"🧠 Sifty is sniffing the trail...",chatPh:"Ask Sifty...",hello:"Hi! Paste a token address and I will sniff out the warning signs. I can't guarantee any coin is safe, so always do your own research.",you:"You",badCA:"That doesn't look like a valid Solana address.",limit:"Free scans used up. Log in for unlimited scans.",left:"GUEST - Scans left: ",soon:"Coming soon!",thinking:"⏳ Thinking...",wallet:"Connect Wallet",google:"Continue with Google",account:"Account",tabHist:"Scan history",tabPw:"Password",noHist:"No scans yet. Your scans will appear here.",scanAgain:"Scan again",clearHist:"Clear history",clearConfirm:"Delete all your scan history?",pwNew:"New password",pwConfirm:"Confirm new password",pwMismatch:"Passwords do not match.",pwChanged:"Password changed.",histLocal:"History is saved on this device only (database not set up).",or:"or",forgot:"Forgot password?",resetT:"Reset password",sendReset:"Send reset link",resetSent:"If that email has an account, a reset link is on its way.",newPassT:"Set a new password",newPass:"New password",savePass:"Save password",passUpdated:"Password updated. You are logged in.",backToLogin:"Back to log in",needEmail:"Enter your email.",logout:"Log out",unlimited:"Unlimited scans",email:"Email",pass:"Password",loginT:"Log in",signupT:"Create account",doLogin:"Log in",doSignup:"Sign up",toSignup:"No account? Sign up",toLogin:"Have an account? Log in",checkEmail:"Check your email to confirm your account, then log in.",pw8:"Password must be at least 8 characters.",supaMissing:"Login is not configured yet.",buy:"Connect Wallet & Buy ",loginToBuy:"Log in to buy",noBuy:"Buying is disabled: this token is flagged as rugged.",riskConfirm:"This token is HIGH RISK. You can lose everything. Continue to the swap?",buyNote:"Swaps run on Jupiter. Check the address and only use money you can afford to lose.",jupWait:"Swap is still loading. Try again in a moment.",adLabel:"ADVERTISEMENT",adWait:"Close in ",adClose:"Close",swapOk:"✅ Swap sent: ",swapErr:"❌ Swap failed or was cancelled.",roast:"🔥 ",q:["Why this score?","What should I check next?","Who holds the supply?","Is it a rug?"]},
+  ID:{pro:"• Hapus iklan",login:"Masuk",signup:"Daftar",h1:"SIFTY AI — Pemindai Risiko Memecoin Solana",sub:"Tempel alamat token. Sifty memeriksa sinyal risiko on-chain dan menjelaskannya dengan bahasa sederhana. Bukan saran investasi.",example:"CONTOH SAJA",exQ:"Aku baru scan koin baru. Berisiko gak?",exA:"Contoh: Skor 82/100 — RISIKO RENDAH",exB:"Mint authority dicabut • LP sebagian besar terkunci • Tidak ada peringatan besar. Risiko rendah bukan jaminan.",emptyHint:"Scan token untuk melihat data asli di sini.",holders:"Pemegang",vol:"Volume 24j",liq:"Likuiditas",scanTitle:"🔍 Scan Cepat",caPh:"Masukkan alamat token...",scanBtn:"Scan Sekarang →",scanning:"Memindai...",scanHint:"Scan token Solana apa pun",loading:"🧠 Sifty lagi mengendus jejak...",chatPh:"Tanya Sifty...",hello:"Halo! Tempel alamat token dan aku endus tanda bahayanya. Aku tidak bisa menjamin koin mana pun aman, jadi tetap riset sendiri ya.",you:"Kamu",badCA:"Itu bukan alamat Solana yang valid.",limit:"Scan gratis habis. Login untuk scan tanpa batas.",left:"TAMU - Sisa scan: ",soon:"Segera hadir!",thinking:"⏳ Mikir dulu...",wallet:"Hubungkan Wallet",google:"Lanjut dengan Google",account:"Akun",tabHist:"Riwayat scan",tabPw:"Kata sandi",noHist:"Belum ada scan. Scan kamu akan muncul di sini.",scanAgain:"Scan lagi",clearHist:"Hapus riwayat",clearConfirm:"Hapus semua riwayat scan?",pwNew:"Kata sandi baru",pwConfirm:"Ulangi kata sandi baru",pwMismatch:"Kata sandi tidak cocok.",pwChanged:"Kata sandi diubah.",histLocal:"Riwayat hanya tersimpan di perangkat ini (database belum disiapkan).",or:"atau",forgot:"Lupa kata sandi?",resetT:"Atur ulang kata sandi",sendReset:"Kirim tautan reset",resetSent:"Jika email itu punya akun, tautan reset sedang dikirim.",newPassT:"Buat kata sandi baru",newPass:"Kata sandi baru",savePass:"Simpan kata sandi",passUpdated:"Kata sandi diperbarui. Kamu sudah masuk.",backToLogin:"Kembali ke login",needEmail:"Masukkan emailmu.",logout:"Keluar",unlimited:"Scan tanpa batas",email:"Email",pass:"Kata sandi",loginT:"Masuk",signupT:"Buat akun",doLogin:"Masuk",doSignup:"Daftar",toSignup:"Belum punya akun? Daftar",toLogin:"Sudah punya akun? Masuk",checkEmail:"Cek emailmu untuk konfirmasi akun, lalu masuk.",pw8:"Kata sandi minimal 8 karakter.",supaMissing:"Login belum dikonfigurasi.",buy:"Hubungkan Wallet & Beli ",loginToBuy:"Masuk untuk membeli",noBuy:"Pembelian dinonaktifkan: token ini ditandai rugged.",riskConfirm:"Token ini RISIKO TINGGI. Kamu bisa kehilangan semuanya. Lanjut ke swap?",buyNote:"Swap berjalan di Jupiter. Periksa alamatnya dan gunakan hanya dana yang siap hilang.",jupWait:"Swap masih dimuat. Coba lagi sebentar.",adLabel:"IKLAN",adWait:"Tutup dalam ",adClose:"Tutup",swapOk:"✅ Swap terkirim: ",swapErr:"❌ Swap gagal atau dibatalkan.",roast:"🔥 ",q:["Kenapa skornya segini?","Apa yang perlu dicek lagi?","Siapa pemegang suplai?","Ini rug gak?"]}
+};
+// ===== CONFIG: public values from Supabase > Project Settings > API =====
+const SUPABASE_URL = 'YOUR_SUPABASE_URL', SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+const SOL = 'So11111111111111111111111111111111111111112';
+const sb = (window.supabase && !SUPABASE_URL.startsWith('YOUR_')) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+let session = null, authMode = 'login', lastScan = null, adTimer = null;
+let lang = 'EN', currentCoin = '', lastContext = '', hist = [];
+const t = k => TXT[lang][k];
+
+function setLang(l){
+  lang = l;
+  $('langEN').className = l==='EN' ? 'gold px-3 py-1 rounded-full font-bold text-xs' : 'px-3 py-1 rounded-full text-zinc-400 text-xs';
+  $('langID').className = l==='ID' ? 'gold px-3 py-1 rounded-full font-bold text-xs' : 'px-3 py-1 rounded-full text-zinc-400 text-xs';
+  document.documentElement.lang = l.toLowerCase();
+  document.querySelectorAll('[data-i]').forEach(e => e.textContent = t(e.dataset.i));
+  document.querySelectorAll('[data-ip]').forEach(e => e.placeholder = t(e.dataset.ip));
+  $('scanBtn').textContent = t('scanBtn');
+  $('quick').innerHTML = '';
+  t('q').forEach(q => { const b=document.createElement('button'); b.className='bg-zinc-800 px-3 py-1.5 rounded-full'; b.textContent=q; b.onclick=()=>{ $('chatInput').value=q; sendChat(); }; $('quick').appendChild(b); });
+  authText(); updateUI();
+}
+
+// Full addresses; double-check them on dexscreener.com before relying on them.
+const SAMPLES = {BONK:'DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263',POPCAT:'7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr',WIF:'EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm'};
+Object.entries(SAMPLES).forEach(([n,ca]) => { const b=document.createElement('button'); b.className='bg-zinc-800 px-3 py-1 rounded-full'; b.textContent=n; b.onclick=()=>{ $('caInput').value=ca; scanCoin(); }; $('samples').appendChild(b); });
+
+// Guest scan counter (browser only; the server also limits guests per IP)
+function scansUsed(){ try{ const d=JSON.parse(localStorage.getItem('siftScans')||'{}'); return d.date===new Date().toDateString() ? d.n : 0; }catch(e){ return 0; } }
+function useScan(){ try{ localStorage.setItem('siftScans', JSON.stringify({date:new Date().toDateString(), n:scansUsed()+1})); }catch(e){} updateUI(); }
+function openPricing(){ alert(t('soon')); }
+
+// ===== Auth =====
+function updateUI(){
+  const on = !!session;
+  $('authOut').classList.toggle('hidden', on); $('authIn').classList.toggle('hidden', !on);
+  $('authIn').classList.toggle('flex', on);
+  $('userEmail').textContent = on ? (session.user.email||'') : '';
+  $('scansLeft').textContent = on ? t('unlimited') : t('left') + Math.max(0, 3 - scansUsed()) + '/3';
+  renderBuy();
+}
+function authText(){
+  const m=authMode;
+  $('authTitle').textContent=t({login:'loginT',signup:'signupT',reset:'resetT',newpass:'newPassT'}[m]);
+  $('authSubmit').textContent=t({login:'doLogin',signup:'doSignup',reset:'sendReset',newpass:'savePass'}[m]);
+  $('emailWrap').classList.toggle('hidden', m==='newpass');
+  $('passWrap').classList.toggle('hidden', m==='reset');
+  $('googleWrap').classList.toggle('hidden', !(m==='login'||m==='signup'));
+  $('forgotBtn').classList.toggle('hidden', m!=='login');
+  $('authSwitch').classList.toggle('hidden', m==='newpass');
+  $('authSwitch').textContent=t(m==='login'?'toSignup':m==='signup'?'toLogin':'backToLogin');
+  $('passLabel').textContent=t(m==='newpass'?'newPass':'pass');
+  $('authPass').autocomplete = m==='login' ? 'current-password' : 'new-password';
+}
+function openLogin(mode, note){ authMode = mode || 'login'; authText(); $('authPass').value=''; setMsg(note||''); $('loginModal').classList.remove('hidden'); (authMode==='newpass'?$('authPass'):$('authEmail')).focus(); }
+function closeLogin(){ $('loginModal').classList.add('hidden'); }
+function switchAuth(){ authMode = authMode==='signup' ? 'login' : authMode==='login' ? 'signup' : 'login'; authText(); setMsg(''); }
+function setMsg(m, ok){ const e=$('authMsg'); e.textContent=m; e.className='text-xs mt-3 min-h-[1rem] '+(ok?'text-green-400':'text-red-400'); }
+async function googleLogin(){
+  if(!sb){ setMsg(t('supaMissing')); return; }
+  const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin}});
+  if(error) setMsg(error.message);
+}
+async function submitAuth(){
+  if(!sb){ setMsg(t('supaMissing')); return; }
+  const m=authMode, email=$('authEmail').value.trim(), pw=$('authPass').value;
+  if(m!=='newpass' && !email){ setMsg(t('needEmail')); return; }
+  if((m==='signup'||m==='newpass') && pw.length<8){ setMsg(t('pw8')); return; }
+  if(m==='login' && !pw){ setMsg(t('pw8')); return; }
+  $('authSubmit').disabled = true;
+  try{
+    if(m==='login'){ const {error}=await sb.auth.signInWithPassword({email,password:pw}); if(error) throw error; closeLogin(); }
+    else if(m==='signup'){ const {data,error}=await sb.auth.signUp({email,password:pw}); if(error) throw error; if(data.session) closeLogin(); else setMsg(t('checkEmail'), true); }
+    else if(m==='reset'){ const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin}); if(error) throw error; setMsg(t('resetSent'), true); }
+    else { const {error}=await sb.auth.updateUser({password:pw}); if(error) throw error; history.replaceState(null,'',location.pathname+location.search); setMsg(t('passUpdated'), true); setTimeout(closeLogin,1500); }
+  }catch(e){ setMsg(e.message); }
+  finally{ $('authSubmit').disabled = false; }
+}
+async function logout(){ if(sb) await sb.auth.signOut(); }
+async function initAuth(){
+  if(sb){
+    sb.auth.onAuthStateChange((ev,sess)=>{ session=sess; updateUI(); if(ev==='PASSWORD_RECOVERY') openLogin('newpass'); });
+    const {data}=await sb.auth.getSession(); session=data.session;
+    if(/type=recovery/.test(location.hash)) openLogin('newpass');
+  }
+  updateUI();
+}
+
+// ===== Account: scan history + change password =====
+const HIST_MAX = 50;
+const lk = () => 'siftHist:'+session.user.id;
+function localHist(){ try{ return JSON.parse(localStorage.getItem(lk())||'[]'); }catch(e){ return []; } }
+async function saveHistory(d){
+  if(!session) return;
+  const row = {user_id:session.user.id, ca:d.ca, symbol:String(d.symbol||'').slice(0,24), name:String(d.name||'').slice(0,80), score:d.score, level:d.level, verdict:d.verdict};
+  if(sb){ try{ const {error}=await sb.from('scan_history').insert(row); if(!error) return; }catch(e){} }
+  try{ const a=localHist(); a.unshift({...row,created_at:new Date().toISOString()}); localStorage.setItem(lk(), JSON.stringify(a.slice(0,HIST_MAX))); }catch(e){}
+}
+async function loadHistory(){
+  let remote=[], dbOk=false;
+  if(sb){ try{ const {data,error}=await sb.from('scan_history').select('ca,symbol,name,score,level,verdict,created_at').order('created_at',{ascending:false}).limit(HIST_MAX); if(!error){ remote=data||[]; dbOk=true; } }catch(e){} }
+  const rows = remote.concat(localHist()).sort((a,b)=> new Date(b.created_at)-new Date(a.created_at)).slice(0,HIST_MAX);
+  return {rows, dbOk};
+}
+async function renderHistory(){
+  const list=$('histList'); list.innerHTML=''; $('histMsg').textContent='…';
+  const {rows,dbOk}=await loadHistory();
+  $('histMsg').textContent = dbOk ? '' : t('histLocal');
+  $('histClear').classList.toggle('hidden', !rows.length);
+  if(!rows.length){ $('histMsg').textContent = t('noHist'); return; }
+  const fmtDate = x => { try{ return new Date(x).toLocaleString(lang==='ID'?'id-ID':'en-US',{dateStyle:'medium',timeStyle:'short'}); }catch(e){ return ''; } };
+  rows.forEach(r=>{
+    const row=document.createElement('div'); row.className='bg-zinc-900 rounded-lg p-3 flex justify-between items-center gap-3 text-sm';
+    const l=document.createElement('div'); l.className='min-w-0';
+    const top=document.createElement('div'); const sym=document.createElement('b'); sym.textContent='$'+(r.symbol||'?')+' ';
+    const v=document.createElement('span'); v.className='text-xs '+(COLOR[r.level]||''); v.textContent=r.score+'/100 '+r.verdict; top.append(sym,v);
+    const sub=document.createElement('div'); sub.className='text-[11px] text-zinc-500 truncate'; sub.textContent=fmtDate(r.created_at)+' • '+String(r.ca).slice(0,6)+'…'+String(r.ca).slice(-4);
+    l.append(top,sub);
+    const b=document.createElement('button'); b.className='bg-zinc-800 px-3 py-1.5 rounded-full text-xs shrink-0'; b.textContent=t('scanAgain');
+    b.onclick=()=>{ closeAccount(); $('caInput').value=r.ca; scanCoin(); };
+    row.append(l,b); list.appendChild(row);
+  });
+}
+async function clearHistory(){
+  if(!confirm(t('clearConfirm'))) return;
+  if(sb){ try{ await sb.from('scan_history').delete().eq('user_id',session.user.id); }catch(e){} }
+  try{ localStorage.removeItem(lk()); }catch(e){}
+  renderHistory();
+}
+function accTab(w){
+  const h=w==='hist';
+  $('histPane').classList.toggle('hidden',!h); $('pwPane').classList.toggle('hidden',h);
+  $('tabHist').className='px-3 py-1.5 rounded-full '+(h?'gold font-bold':'bg-zinc-800 text-zinc-300');
+  $('tabPw').className='px-3 py-1.5 rounded-full '+(h?'bg-zinc-800 text-zinc-300':'gold font-bold');
+  if(h) renderHistory(); else { $('newPw1').value=''; $('newPw2').value=''; pwMsg(''); }
+}
+function openAccount(){ if(!session) return openLogin('login'); $('accEmail').textContent=session.user.email||''; $('accModal').classList.remove('hidden'); accTab('hist'); }
+function closeAccount(){ $('accModal').classList.add('hidden'); }
+function pwMsg(m,ok){ const e=$('pwMsg'); e.textContent=m; e.className='text-xs mt-3 min-h-[1rem] '+(ok?'text-green-400':'text-red-400'); }
+async function changePassword(){
+  const a=$('newPw1').value, b=$('newPw2').value;
+  if(a.length<8){ pwMsg(t('pw8')); return; }
+  if(a!==b){ pwMsg(t('pwMismatch')); return; }
+  if(!sb){ pwMsg(t('supaMissing')); return; }
+  $('pwSave').disabled=true;
+  try{ const {error}=await sb.auth.updateUser({password:a}); if(error) throw error; $('newPw1').value=''; $('newPw2').value=''; pwMsg(t('pwChanged'),true); }
+  catch(e){ pwMsg(e.message); }
+  finally{ $('pwSave').disabled=false; }
+}
+
+// ===== Ads: one interstitial every 10 scans for logged-in users =====
+function maybeAd(){
+  if(!session) return;
+  const k='siftAds:'+session.user.id; let n=0;
+  try{ n=(+localStorage.getItem(k)||0)+1; localStorage.setItem(k,String(n)); }catch(e){}
+  if(n>0 && n%10===0) showAd();
+}
+function showAd(){
+  const btn=$('adClose'); let left=5; btn.disabled=true; btn.textContent=t('adWait')+left+'s';
+  $('adModal').classList.remove('hidden'); clearInterval(adTimer);
+  adTimer=setInterval(()=>{ left--; if(left<=0){ clearInterval(adTimer); btn.disabled=false; btn.textContent=t('adClose'); btn.focus(); } else btn.textContent=t('adWait')+left+'s'; },1000);
+}
+function closeAd(){ $('adModal').classList.add('hidden'); }
+
+// ===== Wallet + buy (Jupiter Plugin handles wallet connection and the swap) =====
+function renderBuy(){
+  const box=$('buyBox'), wrap=$('buyBtnWrap'); if(!lastScan){ box.classList.add('hidden'); return; }
+  box.classList.remove('hidden'); wrap.innerHTML='';
+  const b=document.createElement('button'); b.className='w-full gold font-bold py-3 rounded-lg';
+  if(!session){ b.textContent=t('loginToBuy'); b.onclick=()=>openLogin('login'); }
+  else if(lastScan.rugged){ b.className='w-full bg-zinc-800 text-zinc-400 py-3 rounded-lg'; b.disabled=true; b.textContent=t('noBuy'); }
+  else { b.textContent=t('buy')+'$'+lastScan.symbol; b.onclick=buyCoin; }
+  wrap.appendChild(b);
+}
+function buyCoin(){
+  if(!lastScan) return;
+  if(lastScan.level==='HIGH' && !confirm(t('riskConfirm'))) return;
+  openJupiter(lastScan.ca);
+}
+function openJupiter(mint){
+  if(!session) return openLogin('login');
+  if(!window.Jupiter){ alert(t('jupWait')); return; }
+  try{ window.Jupiter.close(); }catch(e){}
+  window.Jupiter.init({
+    displayMode:'modal',
+    formProps: mint ? {initialInputMint:SOL, initialOutputMint:mint} : {},
+    onSuccess:({txid})=>addChat('Sifty', t('swapOk')+'https://solscan.io/tx/'+txid),
+    onSwapError:()=>addChat('Sifty', t('swapErr'))
+  });
+}
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeLogin(); closeAccount(); } });
+
+function addChat(who, text){
+  const div = document.createElement('div'); div.className='chat-bubble p-3 rounded-xl text-sm flex gap-2';
+  const img = document.createElement('img'); img.src='logo.png'; img.alt=''; img.className='w-6 h-6 rounded-full shrink-0';
+  const span = document.createElement('span'); const b=document.createElement('b'); b.textContent=who+': ';
+  const body = document.createElement('span'); body.textContent = text; span.append(b, body);
+  div.append(img, span); $('chatBox').appendChild(div); $('chatBox').scrollTop = $('chatBox').scrollHeight;
+  return body;
+}
+
+async function api(payload){
+  const headers = {'Content-Type':'application/json'};
+  if(session) headers.Authorization = 'Bearer '+session.access_token;
+  const r = await fetch('/api/chat',{method:'POST',headers,body:JSON.stringify({...payload,lang})});
+  let d = null; try{ d = await r.json(); }catch(e){}
+  if(d && d.needLogin) openLogin('login', d.reply);
+  if(!r.ok || !d) throw new Error((d && d.reply) || ('Server '+r.status));
+  return d;
+}
+
+const ICON = {ok:'✅',warn:'⚠️',bad:'❌',unknown:'❔'};
+const COLOR = {LOW:'text-green-400',MEDIUM:'text-yellow-400',HIGH:'text-red-400'};
+const fmt = n => (n==null||isNaN(n)) ? '—' : '$'+Math.round(n).toLocaleString();
+
 async function scanCoin(){
-  const ca=document.getElementById('caInput').value.trim();
-  if(!ca){ alert(curLang==='ID' ? 'Paste CA dulu boz!' : 'Paste CA first boss!'); return; }
-  currentCA=ca;
-  const loading=document.getElementById('scanLoading'); const btn=document.getElementById('txtScanBtn');
-  loading.classList.remove('hidden'); btn.textContent='Scanning...';
-  addChat('You','Scan this CA: '+ca);
+  const ca = $('caInput').value.trim();
+  if(!B58.test(ca)){ addChat('Sifty','❌ '+t('badCA')); return; }
+  if(!session && scansUsed() >= 3){ addChat('Sifty','🔒 '+t('limit')); openLogin('signup', t('limit')); return; }
+  const btn=$('scanBtn'); btn.disabled=true; btn.textContent=t('scanning'); $('scanLoading').classList.remove('hidden');
+  addChat(t('you'),'Scan: '+ca);
   try{
-    const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'scan',ca:ca,lang:curLang})});
-    const data=await r.json();
-    loading.classList.add('hidden'); btn.textContent='Scan Now →';
-    if(!r.ok) throw new Error(data.reply || 'Server error');
-    document.getElementById('collabResult').classList.remove('hidden');
-    document.getElementById('deepText').textContent=(data.deepseek ? data.deepseek.score+'/100 - '+data.deepseek.verdict+' - '+(data.deepseek.quickNote||'') : '-');
-    document.getElementById('lunaText').textContent=(data.score||'-')+'/100 - '+(data.verdict||'-')+' - '+(data.reason||'');
-    document.getElementById('deepNote').textContent=data.deepNote||'-';
-    document.getElementById('correctionText').textContent=data.correction||'-';
-    document.getElementById('coinName').innerHTML=(data.dex?.symbol||'TOKEN')+' <span class="text-green-400 text-xs">● LIVE</span>';
-    document.getElementById('coinScore').textContent='SIFT '+(data.score||0)+'/100 '+(data.verdict||'');
-    if(data.dex?.price) document.getElementById('coinPrice').textContent='$'+data.dex.price;
-    if(data.dex?.volume24h) document.getElementById('coinVolume').textContent='$'+Math.round(data.dex.volume24h).toLocaleString();
-    if(data.dex?.liquidity) document.getElementById('coinLP').textContent='$'+Math.round(data.dex.liquidity).toLocaleString()+' - '+(data.lpStatus||'');
-    if(data.rug?.totalHolders) document.getElementById('coinHolders').textContent=data.rug.totalHolders.toLocaleString();
-    addChat('Sifty','🌙 LUNA FINAL: '+(data.score||'')+'/100 - '+(data.verdict||'')+'<br>'+(data.reason||'')+'<br><br>🔥 ROAST: '+(data.roast||''));
-  }catch(e){ loading.classList.add('hidden'); btn.textContent='Scan Now →'; addChat('Sifty','❌ Error: '+e.message); }
+    const d = await api({type:'scan',ca});
+    lastScan = d; if(session){ saveHistory(d); maybeAd(); } else useScan();
+    $('emptyHint').classList.add('hidden');
+    currentCoin = d.symbol;
+    $('coinName').textContent = d.symbol + (d.name ? ' • '+d.name : '');
+    $('coinPrice').textContent = d.price ? '$'+d.price : '—';
+    const ch = d.priceChange24h; $('coinChange').textContent = (ch==null) ? '' : (ch>0?'+':'')+ch+'% 24h';
+    $('coinChange').className = ch>0 ? 'text-green-400' : 'text-red-400';
+    $('coinScore').textContent = d.score+'/100 '+d.verdict; $('coinScore').className = 'font-bold '+(COLOR[d.level]||'');
+    $('coinMeta').textContent = 'SIFT score';
+    $('coinHolders').textContent = d.holders ? d.holders.toLocaleString() : '—';
+    $('coinVolume').textContent = fmt(d.volume24h); $('coinLP').textContent = fmt(d.liquidity);
+    $('checks').innerHTML = '';
+    d.checks.forEach(c => { const row=document.createElement('div'); row.className='flex gap-2'; const i=document.createElement('span'); i.textContent=ICON[c.status]||'❔'; const tx=document.createElement('span'); tx.textContent=c.label+': '+c.detail; row.append(i,tx); $('checks').appendChild(row); });
+    renderBuy();
+    lastContext = d.symbol+' | '+d.verdict+' '+d.score+'/100 | '+d.checks.map(c=>c.label+':'+c.status).join(', ');
+    addChat('Sifty', d.score+'/100 — '+d.verdict+'\n'+d.reason+(d.roast ? '\n\n'+t('roast')+d.roast : ''));
+  }catch(e){ addChat('Sifty','❌ '+e.message); }
+  finally{ btn.disabled=false; btn.textContent=t('scanBtn'); $('scanLoading').classList.add('hidden'); }
 }
+
 async function sendChat(){
-  const inp=document.getElementById('chatInput'); const msg=inp.value.trim(); if(!msg) return; inp.value='';
-  addChat('You',msg); addChat('Sifty','⏳ Mikir dulu boz...');
+  const inp=$('chatInput'); const msg=inp.value.trim(); if(!msg) return; inp.value='';
+  addChat(t('you'),msg); const slot = addChat('Sifty', t('thinking'));
   try{
-    const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'chat',message:msg,coin:currentCoin,ca:currentCA,lang:curLang})});
-    const data=await r.json();
-    const bubbles=document.querySelectorAll('#chatBox .chat-bubble');
-    bubbles[bubbles.length-1].querySelector('span').innerHTML='<b>Sifty:</b> '+(data.reply||'Gak ada jawaban');
-  }catch(e){ addChat('Sifty','❌ Error: '+e.message); }
+    const d = await api({type:'chat',message:msg,history:hist.slice(-6),context:lastContext||currentCoin});
+    slot.textContent = d.reply;
+    hist.push({role:'user',content:msg},{role:'assistant',content:d.reply}); hist = hist.slice(-12);
+  }catch(e){ slot.textContent = '❌ '+e.message; }
 }
-function askSifty(q){ document.getElementById('chatInput').value=q; sendChat(); }
-document.getElementById('chatInput')?.addEventListener('keydown',e=>{if(e.key==='Enter') sendChat();});
-document.getElementById('caInput')?.addEventListener('keydown',e=>{if(e.key==='Enter') scanCoin();});
+$('chatInput').addEventListener('keydown',e=>{ if(e.key==='Enter') sendChat(); });
+$('caInput').addEventListener('keydown',e=>{ if(e.key==='Enter') scanCoin(); });
+setLang('EN'); addChat('Sifty', t('hello')); initAuth();
 </script>
 </body>
 </html>
