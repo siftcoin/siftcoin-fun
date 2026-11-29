@@ -12,6 +12,12 @@ create table if not exists public.scan_history (
 );
 create index if not exists scan_history_user_idx on public.scan_history (user_id, created_at desc);
 alter table public.scan_history enable row level security;
+
+-- Biar bisa di-Run ulang tanpa error "policy already exists"
+drop policy if exists "read own history" on public.scan_history;
+drop policy if exists "insert own history" on public.scan_history;
+drop policy if exists "delete own history" on public.scan_history;
+
 create policy "read own history"   on public.scan_history for select using (auth.uid() = user_id);
 create policy "insert own history" on public.scan_history for insert with check (auth.uid() = user_id);
 create policy "delete own history" on public.scan_history for delete using (auth.uid() = user_id);
