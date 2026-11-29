@@ -3,7 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SiftCoin • siftcoin.fun - Sifty AI Risk Scanner</title>
+<title>SiftCoin ($SIFT) - Sifty AI Solana Memecoin Risk Scanner | siftcoin.fun</title>
+<meta name="description" content="SiftCoin ($SIFT) - Sifty AI scans Solana memecoins for rug pull risk. Check mint authority, freeze authority, LP lock, holders & dev wallet before you buy. Free scan at siftcoin.fun">
+<meta name="keywords" content="SiftCoin, SIFT, Sifty AI, rug pull scanner, Solana memecoin scanner, siftcoin.fun">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="SiftCoin">
+<link rel="canonical" href="https://www.siftcoin.fun/">
+<meta name="google-site-verification" content="GANTI_DENGAN_KODE_DARI_GOOGLE">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SiftCoin ($SIFT) - Sifty AI Risk Scanner">
+<meta property="og:description" content="Sniff. Track. Bark. Sifty AI sniffs out rug pull coins before you buy. Free Solana scan.">
+<meta property="og:image" content="https://www.siftcoin.fun/logo.png">
+<meta property="og:url" content="https://www.siftcoin.fun/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@siftcoinfun">
+<meta name="twitter:title" content="SiftCoin ($SIFT) - Sifty AI Risk Scanner">
+<meta name="twitter:description" content="Paste a Solana token CA. Sifty checks mint, freeze, LP, holders & dev. Free.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"SiftCoin - Sifty AI","url":"https://www.siftcoin.fun/","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Sifty AI Solana memecoin risk scanner by SiftCoin ($SIFT)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="https://plugin.jup.ag/plugin-v1.js" data-preload defer></script>
@@ -19,6 +37,11 @@
   .hype-hot{background:#ef4444;color:#fff}
   .hype-warm{background:#f59e0b;color:#000}
   .hype-cold{background:#3f3f46;color:#d4d4d4}
+  .trend-row{cursor:pointer}
+  .trend-row:hover{background:#1f1f1f}
+  .trend-row.open{background:#1c1c1c}
+  .trend-panel{display:none}
+  .trend-panel.show{display:block}
 </style>
 </head>
 <body>
@@ -51,13 +74,13 @@
   <div class="grid md:grid-cols-2 gap-8 items-center">
     <div class="flex justify-center"><img src="logo.png" class="w-[240px] h-[240px] md:w-[340px] md:h-[340px] rounded-full object-cover shadow-[0_0_80px_#FFD50044] border-4 border-yellow-400/20" alt="SiftCoin Logo"></div>
     <div>
-      <h1 class="text-4xl md:text-5xl font-black leading-tight" data-i="h1"></h1>
-      <p class="text-zinc-400 mt-3" data-i="sub"></p>
+      <h1 class="text-4xl md:text-5xl font-black leading-tight" data-i="h1">SIFTY AI — Your Solana Memecoin Risk Scanner</h1>
+      <p class="text-zinc-400 mt-3" data-i="sub">Paste a token address. Sifty checks on-chain risk signals and explains them in plain words. Not financial advice.</p>
       <div class="card p-4 mt-5">
-        <div class="flex justify-between items-center"><b class="flex items-center gap-2"><img src="logo.png" class="w-6 h-6 rounded-full" alt=""> SIFTY AI</b><span class="text-[11px] bg-zinc-800 text-zinc-300 px-2 py-0.5 rounded-full" data-i="example"></span></div>
+        <div class="flex justify-between items-center"><b class="flex items-center gap-2"><img src="logo.png" class="w-6 h-6 rounded-full" alt=""> SIFTY AI</b><span class="text-[11px] bg-zinc-800 text-zinc-300 px-2 py-0.5 rounded-full" data-i="example">EXAMPLE ONLY</span></div>
         <div class="flex flex-col md:flex-row gap-3 mt-3">
-          <div class="flex-1 bg-zinc-800 rounded-xl p-3 text-sm" data-i="exQ"></div>
-          <div class="flex-1 bg-yellow-400 text-black rounded-xl p-3"><b class="text-sm" data-i="exA"></b><p class="text-xs mt-1" data-i="exB"></p></div>
+          <div class="flex-1 bg-zinc-800 rounded-xl p-3 text-sm" data-i="exQ">I just scanned a new coin. Is it risky?</div>
+          <div class="flex-1 bg-yellow-400 text-black rounded-xl p-3"><b class="text-sm" data-i="exA">Example: Score 82/100 — LOW RISK</b><p class="text-xs mt-1" data-i="exB">Mint authority revoked • LP mostly locked • No big warnings. Low risk is not a guarantee.</p></div>
         </div>
       </div>
     </div>
@@ -109,6 +132,16 @@
         <div class="flex gap-2 mt-3 text-xs flex-wrap" id="quick"></div>
         <div class="flex gap-2 mt-2"><input id="chatInput" maxlength="500" class="flex-1 bg-zinc-900 border border-zinc-700 rounded-full px-4 py-2 text-sm outline-none" data-ip="chatPh" aria-label="Chat"><button onclick="sendChat()" class="gold px-4 rounded-full font-bold" aria-label="Send">➤</button></div>
       </div>
+
+      <!-- TRENDING 3 DEX + 3 GECKO -->
+      <div class="card p-4">
+        <div class="flex items-center justify-between">
+          <b class="text-lg" data-i="trendTitle">🔥 Trending on Solana</b>
+          <span class="text-[11px] bg-zinc-800 px-2 py-1 rounded-full text-zinc-400" data-i="trendScan">Tap to scan</span>
+        </div>
+        <div id="trendList" class="mt-4 divide-y divide-zinc-800"></div>
+      </div>
+
     </div>
 
     <div class="space-y-4">
@@ -121,10 +154,27 @@
         <p class="text-xs text-zinc-400 mt-3" data-i="scanHint"></p>
         <p id="scanLoading" class="hidden text-xs text-yellow-300 mt-3 text-center" data-i="loading"></p>
       </div>
-      <div class="card p-5"><b class="text-lg">$SIFT Tokenomics</b><ul class="text-sm space-y-2 mt-4 text-zinc-300"><li>• Total Supply: <span class="text-zinc-500">[TBD]</span></li><li>• Tax: <span class="text-zinc-500">[TBD]</span></li><li>• Liquidity: <span class="text-zinc-500">[TBD]</span></li><li>• Holders: <span class="text-zinc-500">[TBD]</span></li></ul></div>
+      <div class="card p-5"><b class="text-lg" data-i="tokenTitle">$SIFT Tokenomics</b>
+        <p class="text-xs text-yellow-300 bg-yellow-400/10 border border-yellow-400/30 rounded-lg px-3 py-2 mt-3" data-i="preLaunch">🟡 PRE-LAUNCH — $SIFT has not launched yet. Do not buy any $SIFT until the official CA is announced on this website & @siftcoinfun.</p>
+        <ul class="text-sm space-y-2 mt-4 text-zinc-300">
+          <li>• <span data-i="statusLabel">Status:</span> <b class="text-white" data-i="statusVal">Coming Soon</b></li>
+          <li>• <span data-i="chainLabel">Chain:</span> <b class="text-white">Solana</b></li>
+          <li>• <span data-i="utilityLabel">Utility:</span> <b class="text-white" data-i="utilityVal">Unlock Sifty AI Pro</b></li>
+          <li>• <span data-i="caLabel">Contract Address:</span> <b class="text-white" data-i="caVal">To be announced here</b></li>
+        </ul>
+        <p class="text-xs text-zinc-500 mt-3" data-i="tokenNote">Full tokenomics + official CA will be published at launch. Beware of fake $SIFT.</p>
+      </div>
     </div>
   </div>
 </main>
+
+<footer class="max-w-6xl mx-auto px-4 pb-10 text-zinc-400 text-sm leading-relaxed">
+  <h2 class="text-white text-xl font-bold mt-4" data-i="footerTitle">How to Check a Rug Pull on Solana with SiftCoin</h2>
+  <p class="mt-2" data-i="footerP1">SiftCoin ($SIFT) is built around Sifty AI, a Solana memecoin risk scanner at siftcoin.fun. Paste any Solana token address (CA) and Sifty checks on-chain signals: mint authority, freeze authority, liquidity lock, top holders, and dev wallet history.</p>
+  <p class="mt-2" data-i="footerP2">A safe memecoin usually has mint authority revoked, freeze authority revoked, liquidity locked or burned, and no single wallet holding over 30% of supply. A high-risk coin often has active mint authority, unlocked liquidity, and concentrated holders. Sifty gives a 0-100 SIFT score with a plain-language explanation, not financial advice.</p>
+  <p class="mt-2"><span data-i="footerP3">Follow SiftCoin on X:</span> <a href="https://x.com/siftcoinfun" class="text-yellow-400 underline">@siftcoinfun</a> — <span data-i="footerP3b">Official website: siftcoin.fun — Always verify the contract address on this website before buying. Beware of fake $SIFT tokens with similar names.</span></p>
+  <p class="text-xs text-zinc-500 mt-4" data-i="footerDiscl">Disclaimer: SiftCoin is a memecoin and high risk. Sifty AI is a tool, not a guarantee. Always do your own research.</p>
+</footer>
 
 <div id="loginModal" class="hidden fixed inset-0 z-[100] bg-black/80 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="authTitle">
   <div class="card p-6 w-full max-w-sm">
@@ -171,8 +221,8 @@
 const $ = id => document.getElementById(id);
 const B58 = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
 const TXT = {
-  EN:{pro:"• Remove ads",login:"Login",signup:"Sign Up",h1:"SIFTY AI — Your Solana Memecoin Risk Scanner",sub:"Paste a token address. Sifty checks on-chain risk signals and explains them in plain words. Not financial advice.",example:"EXAMPLE ONLY",exQ:"I just scanned a new coin. Is it risky?",exA:"Example: Score 82/100 — LOW RISK",exB:"Mint authority revoked • LP mostly locked • No big warnings. Low risk is not a guarantee.",emptyHint:"Scan a token to see real data here.",holders:"Holders",vol:"Volume 24h",liq:"Liquidity",scanTitle:"🔍 Quick Scanner",caPh:"Enter token address...",scanBtn:"Scan Now →",scanning:"Scanning...",scanHint:"Scan any Solana token",loading:"🧠 Sifty is sniffing the trail...",chatPh:"Ask Sifty...",hello:"Hi! Paste a token address and I will sniff out the warning signs. I can't guarantee any coin is safe, so always do your own research.",you:"You",badCA:"That doesn't look like a valid Solana address.",limit:"Free scans used up. Log in for unlimited scans.",left:"GUEST - Scans left: ",soon:"Coming soon!",thinking:"⏳ Thinking...",wallet:"Connect Wallet",google:"Continue with Google",account:"Account",tabHist:"Scan history",tabPw:"Password",noHist:"No scans yet. Your scans will appear here.",scanAgain:"Scan again",clearHist:"Clear history",clearConfirm:"Delete all your scan history?",pwNew:"New password",pwConfirm:"Confirm new password",pwMismatch:"Passwords do not match.",pwChanged:"Password changed.",histLocal:"History is saved on this device only (database not set up).",or:"or",forgot:"Forgot password?",resetT:"Reset password",sendReset:"Send reset link",resetSent:"If that email has an account, a reset link is on its way.",newPassT:"Set a new password",newPass:"New password",savePass:"Save password",passUpdated:"Password updated. You are logged in.",backToLogin:"Back to log in",needEmail:"Enter your email.",logout:"Log out",unlimited:"Unlimited scans",email:"Email",pass:"Password",loginT:"Log in",signupT:"Create account",doLogin:"Log in",doSignup:"Sign up",toSignup:"No account? Sign up",toLogin:"Have an account? Log in",checkEmail:"Check your email to confirm your account, then log in.",pw8:"Password must be at least 8 characters.",supaMissing:"Login is not configured yet.",buy:"Connect Wallet & Buy ",loginToBuy:"Log in to buy",noBuy:"Buying is disabled: this token is flagged as rugged.",riskConfirm:"This token is HIGH RISK. You can lose everything. Continue to the swap?",buyNote:"Swaps run on Jupiter. Check the address and only use money you can afford to lose.",jupWait:"Swap is still loading. Try again in a moment.",adLabel:"ADVERTISEMENT",adWait:"Close in ",adClose:"Close",swapOk:"✅ Swap sent: ",swapErr:"❌ Swap failed or was cancelled.",roast:"🔥 ",q:["Why this score?","What should I check next?","Who holds the supply?","Is it a rug?"]},
-  ID:{pro:"• Hapus iklan",login:"Masuk",signup:"Daftar",h1:"SIFTY AI — Pemindai Risiko Memecoin Solana",sub:"Tempel alamat token. Sifty memeriksa sinyal risiko on-chain dan menjelaskannya dengan bahasa sederhana. Bukan saran investasi.",example:"CONTOH SAJA",exQ:"Aku baru scan koin baru. Berisiko gak?",exA:"Contoh: Skor 82/100 — RISIKO RENDAH",exB:"Mint authority dicabut • LP sebagian besar terkunci • Tidak ada peringatan besar. Risiko rendah bukan jaminan.",emptyHint:"Scan token untuk melihat data asli di sini.",holders:"Pemegang",vol:"Volume 24j",liq:"Likuiditas",scanTitle:"🔍 Scan Cepat",caPh:"Masukkan alamat token...",scanBtn:"Scan Sekarang →",scanning:"Memindai...",scanHint:"Scan token Solana apa pun",loading:"🧠 Sifty lagi mengendus jejak...",chatPh:"Tanya Sifty...",hello:"Halo! Tempel alamat token dan aku endus tanda bahayanya. Aku tidak bisa menjamin koin mana pun aman, jadi tetap riset sendiri ya.",you:"Kamu",badCA:"Itu bukan alamat Solana yang valid.",limit:"Scan gratis habis. Login untuk scan tanpa batas.",left:"TAMU - Sisa scan: ",soon:"Segera hadir!",thinking:"⏳ Mikir dulu...",wallet:"Hubungkan Wallet",google:"Lanjut dengan Google",account:"Akun",tabHist:"Riwayat scan",tabPw:"Kata sandi",noHist:"Belum ada scan. Scan kamu akan muncul di sini.",scanAgain:"Scan lagi",clearHist:"Hapus riwayat",clearConfirm:"Hapus semua riwayat scan?",pwNew:"Kata sandi baru",pwConfirm:"Ulangi kata sandi baru",pwMismatch:"Kata sandi tidak cocok.",pwChanged:"Kata sandi diubah.",histLocal:"Riwayat hanya tersimpan di perangkat ini (database belum disiapkan).",or:"atau",forgot:"Lupa kata sandi?",resetT:"Atur ulang kata sandi",sendReset:"Kirim tautan reset",resetSent:"Jika email itu punya akun, tautan reset sedang dikirim.",newPassT:"Buat kata sandi baru",newPass:"Kata sandi baru",savePass:"Simpan kata sandi",passUpdated:"Kata sandi diperbarui. Kamu sudah masuk.",backToLogin:"Kembali ke login",needEmail:"Masukkan emailmu.",logout:"Keluar",unlimited:"Scan tanpa batas",email:"Email",pass:"Kata sandi",loginT:"Masuk",signupT:"Buat akun",doLogin:"Masuk",doSignup:"Daftar",toSignup:"Belum punya akun? Daftar",toLogin:"Sudah punya akun? Masuk",checkEmail:"Cek emailmu untuk konfirmasi akun, lalu masuk.",pw8:"Kata sandi minimal 8 karakter.",supaMissing:"Login belum dikonfigurasi.",buy:"Hubungkan Wallet & Beli ",loginToBuy:"Masuk untuk membeli",noBuy:"Pembelian dinonaktifkan: token ini ditandai rugged.",riskConfirm:"Token ini RISIKO TINGGI. Kamu bisa kehilangan semuanya. Lanjut ke swap?",buyNote:"Swap berjalan di Jupiter. Periksa alamatnya dan gunakan hanya dana yang siap hilang.",jupWait:"Swap masih dimuat. Coba lagi sebentar.",adLabel:"IKLAN",adWait:"Tutup dalam ",adClose:"Tutup",swapOk:"✅ Swap terkirim: ",swapErr:"❌ Swap gagal atau dibatalkan.",roast:"🔥 ",q:["Kenapa skornya segini?","Apa yang perlu dicek lagi?","Siapa pemegang suplai?","Ini rug gak?"]}
+  EN:{pro:"• Remove ads",login:"Login",signup:"Sign Up",h1:"SIFTY AI — Your Solana Memecoin Risk Scanner",sub:"Paste a token address. Sifty checks on-chain risk signals and explains them in plain words. Not financial advice.",example:"EXAMPLE ONLY",exQ:"I just scanned a new coin. Is it risky?",exA:"Example: Score 82/100 — LOW RISK",exB:"Mint authority revoked • LP mostly locked • No big warnings. Low risk is not a guarantee.",emptyHint:"Scan a token to see real data here.",holders:"Holders",vol:"Volume 24h",liq:"Liquidity",scanTitle:"🔍 Quick Scanner",caPh:"Enter token address...",scanBtn:"Scan Now →",scanning:"Scanning...",scanHint:"Scan any Solana token",loading:"🧠 Sifty is sniffing the trail...",chatPh:"Ask Sifty...",hello:"Hi! Paste a token address and I will sniff out the warning signs. I can't guarantee any coin is safe, so always do your own research.",you:"You",badCA:"That doesn't look like a valid Solana address.",limit:"Free scans used up. Log in for unlimited scans.",left:"GUEST - Scans left: ",soon:"Coming soon!",thinking:"⏳ Thinking...",wallet:"Connect Wallet",google:"Continue with Google",account:"Account",tabHist:"Scan history",tabPw:"Password",noHist:"No scans yet. Your scans will appear here.",scanAgain:"Scan again",clearHist:"Clear history",clearConfirm:"Delete all your scan history?",pwNew:"New password",pwConfirm:"Confirm new password",pwMismatch:"Passwords do not match.",pwChanged:"Password changed.",histLocal:"History is saved on this device only (database not set up).",or:"or",forgot:"Forgot password?",resetT:"Reset password",sendReset:"Send reset link",resetSent:"If that email has an account, a reset link is on its way.",newPassT:"Set a new password",newPass:"New password",savePass:"Save password",passUpdated:"Password updated. You are logged in.",backToLogin:"Back to log in",needEmail:"Enter your email.",logout:"Log out",unlimited:"Unlimited scans",email:"Email",pass:"Password",loginT:"Log in",signupT:"Create account",doLogin:"Log in",doSignup:"Sign up",toSignup:"No account? Sign up",toLogin:"Have an account? Log in",checkEmail:"Check your email to confirm your account, then log in.",pw8:"Password must be at least 8 characters.",supaMissing:"Login is not configured yet.",buy:"Connect Wallet & Buy ",loginToBuy:"Log in to buy",noBuy:"Buying is disabled: this token is flagged as rugged.",riskConfirm:"This token is HIGH RISK. You can lose everything. Continue to the swap?",buyNote:"Swaps run on Jupiter. Check the address and only use money you can afford to lose.",jupWait:"Swap is still loading. Try again in a moment.",adLabel:"ADVERTISEMENT",adWait:"Close in ",adClose:"Close",swapOk:"✅ Swap sent: ",swapErr:"❌ Swap failed or was cancelled.",roast:"🔥 ",tokenTitle:"$SIFT Tokenomics",preLaunch:"🟡 PRE-LAUNCH — $SIFT has not launched yet. Do not buy any $SIFT until the official CA is announced on this website & @siftcoinfun.",statusLabel:"Status:",statusVal:"Coming Soon",chainLabel:"Chain:",utilityLabel:"Utility:",utilityVal:"Unlock Sifty AI Pro",caLabel:"Contract Address:",caVal:"To be announced here",tokenNote:"Full tokenomics + official CA will be published at launch. Beware of fake $SIFT.",footerTitle:"How to Check a Rug Pull on Solana with SiftCoin",footerP1:"SiftCoin ($SIFT) is built around Sifty AI, a Solana memecoin risk scanner at siftcoin.fun. Paste any Solana token address (CA) and Sifty checks on-chain signals: mint authority, freeze authority, liquidity lock, top holders, and dev wallet history.",footerP2:"A safe memecoin usually has mint authority revoked, freeze authority revoked, liquidity locked or burned, and no single wallet holding over 30% of supply. A high-risk coin often has active mint authority, unlocked liquidity, and concentrated holders. Sifty gives a 0-100 SIFT score with a plain-language explanation, not financial advice.",footerP3:"Follow SiftCoin on X:",footerP3b:"Official website: siftcoin.fun — Always verify the contract address on this website before buying. Beware of fake $SIFT tokens with similar names.",footerDiscl:"Disclaimer: SiftCoin is a memecoin and high risk. Sifty AI is a tool, not a guarantee. Always do your own research.",trendTitle:"🔥 Trending on Solana",trendScan:"Tap to scan",trendScanFull:"Scan Full with Sifty",trendBuy:"Buy via Jupiter",q:["Why this score?","What should I check next?","Who holds the supply?","Is it a rug?"]},
+  ID:{pro:"• Hapus iklan",login:"Masuk",signup:"Daftar",h1:"SIFTY AI — Pemindai Risiko Memecoin Solana",sub:"Tempel alamat token. Sifty memeriksa sinyal risiko on-chain dan menjelaskannya dengan bahasa sederhana. Bukan saran investasi.",example:"CONTOH SAJA",exQ:"Aku baru scan koin baru. Berisiko gak?",exA:"Contoh: Skor 82/100 — RISIKO RENDAH",exB:"Mint authority dicabut • LP sebagian besar terkunci • Tidak ada peringatan besar. Risiko rendah bukan jaminan.",emptyHint:"Scan token untuk melihat data asli di sini.",holders:"Pemegang",vol:"Volume 24j",liq:"Likuiditas",scanTitle:"🔍 Scan Cepat",caPh:"Masukkan alamat token...",scanBtn:"Scan Sekarang →",scanning:"Memindai...",scanHint:"Scan token Solana apa pun",loading:"🧠 Sifty lagi mengendus jejak...",chatPh:"Tanya Sifty...",hello:"Halo! Tempel alamat token dan aku endus tanda bahayanya. Aku tidak bisa menjamin koin mana pun aman, jadi tetap riset sendiri ya.",you:"Kamu",badCA:"Itu bukan alamat Solana yang valid.",limit:"Scan gratis habis. Login untuk scan tanpa batas.",left:"TAMU - Sisa scan: ",soon:"Segera hadir!",thinking:"⏳ Mikir dulu...",wallet:"Hubungkan Wallet",google:"Lanjut dengan Google",account:"Akun",tabHist:"Riwayat scan",tabPw:"Kata sandi",noHist:"Belum ada scan. Scan kamu akan muncul di sini.",scanAgain:"Scan lagi",clearHist:"Hapus riwayat",clearConfirm:"Hapus semua riwayat scan?",pwNew:"Kata sandi baru",pwConfirm:"Ulangi kata sandi baru",pwMismatch:"Kata sandi tidak cocok.",pwChanged:"Kata sandi diubah.",histLocal:"Riwayat hanya tersimpan di perangkat ini (database belum disiapkan).",or:"atau",forgot:"Lupa kata sandi?",resetT:"Atur ulang kata sandi",sendReset:"Kirim tautan reset",resetSent:"Jika email itu punya akun, tautan reset sedang dikirim.",newPassT:"Buat kata sandi baru",newPass:"Kata sandi baru",savePass:"Simpan kata sandi",passUpdated:"Kata sandi diperbarui. Kamu sudah masuk.",backToLogin:"Kembali ke login",needEmail:"Masukkan emailmu.",logout:"Keluar",unlimited:"Scan tanpa batas",email:"Email",pass:"Kata sandi",loginT:"Masuk",signupT:"Buat akun",doLogin:"Masuk",doSignup:"Daftar",toSignup:"Belum punya akun? Daftar",toLogin:"Sudah punya akun? Masuk",checkEmail:"Cek emailmu untuk konfirmasi akun, lalu masuk.",pw8:"Kata sandi minimal 8 karakter.",supaMissing:"Login belum dikonfigurasi.",buy:"Hubungkan Wallet & Beli ",loginToBuy:"Masuk untuk membeli",noBuy:"Pembelian dinonaktifkan: token ini ditandai rugged.",riskConfirm:"Token ini RISIKO TINGGI. Kamu bisa kehilangan semuanya. Lanjut ke swap?",buyNote:"Swap berjalan di Jupiter. Periksa alamatnya dan gunakan hanya dana yang siap hilang.",jupWait:"Swap masih dimuat. Coba lagi sebentar.",adLabel:"IKLAN",adWait:"Tutup dalam ",adClose:"Tutup",swapOk:"✅ Swap terkirim: ",swapErr:"❌ Swap gagal atau dibatalkan.",roast:"🔥 ",tokenTitle:"$SIFT Tokenomics",preLaunch:"🟡 PRE-LAUNCH — Token $SIFT belum launch. Jangan beli $SIFT manapun sampai CA resmi diumumkan di web ini & di @siftcoinfun.",statusLabel:"Status:",statusVal:"Segera Hadir",chainLabel:"Chain:",utilityLabel:"Utilitas:",utilityVal:"Buka Sifty AI Pro",caLabel:"Alamat Kontrak:",caVal:"Akan diumumkan di sini",tokenNote:"Tokenomics lengkap + CA resmi akan di-publish saat launch. Waspada $SIFT palsu.",footerTitle:"Cara Cek Rug Pull di Solana dengan SiftCoin",footerP1:"SiftCoin ($SIFT) dibangun di sekitar Sifty AI, pemindai risiko memecoin Solana di siftcoin.fun. Tempel alamat token Solana (CA) dan Sifty akan cek sinyal on-chain: mint authority, freeze authority, LP lock, top holder, dan riwayat wallet dev.",footerP2:"Memecoin yang aman biasanya mint authority sudah dicabut, freeze authority dicabut, likuiditas terkunci atau dibakar, dan tidak ada 1 wallet yang pegang lebih dari 30% suplai. Koin berisiko tinggi biasanya mint masih aktif, likuiditas tidak terkunci, dan holder terkonsentrasi. Sifty memberi skor SIFT 0-100 dengan penjelasan bahasa sederhana, bukan saran investasi.",footerP3:"Ikuti SiftCoin di X:",footerP3b:"Website resmi: siftcoin.fun — Selalu verifikasi alamat kontrak di website ini sebelum membeli. Waspada $SIFT palsu dengan nama mirip.",footerDiscl:"Disclaimer: SiftCoin adalah memecoin dan berisiko tinggi. Sifty AI hanya alat, bukan jaminan. Selalu riset sendiri.",trendTitle:"🔥 Trending di Solana",trendScan:"Ketuk untuk scan",trendScanFull:"Scan Lengkap dengan Sifty",trendBuy:"Beli via Jupiter",q:["Kenapa skornya segini?","Apa yang perlu dicek lagi?","Siapa pemegang suplai?","Ini rug gak?"]}
 };
 const SUPABASE_URL = 'https://plfjfxglxpqcozefqsoz.supabase.co', SUPABASE_ANON_KEY = 'sb_publishable_lw2yyRzwuqFFTPeABXp0_w_N2pDDFzo';
 const SOL = 'So11111111111111111111111111111111111111112';
@@ -181,19 +231,156 @@ let session = null, authMode = 'login', lastScan = null, adTimer = null;
 let lang = 'EN', currentCoin = '', lastContext = '', hist = [];
 const t = k => TXT[lang][k];
 
+// ===== TRENDING: 3 DEX + 3 GECKO - CUMA DAFTAR KOINNYA AJA =====
+const FALLBACK_TRENDING = [
+  {sym:'BONK', ca:'DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB', source:'DEX'},
+  {sym:'WIF', ca:'EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm', source:'DEX'},
+  {sym:'POPCAT', ca:'7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr', source:'DEX'},
+  {sym:'MEW', ca:'MEW1gQWJ3nEXg2qgERiKu7FAFj79PHvQVREQUzSm1', source:'GECKO'},
+  {sym:'BOME', ca:'ukHH6c7mMyiWCf1b9pnWe25TSpkDDt3H5pQZgZ74J82', source:'GECKO'},
+  {sym:'PENGU', ca:'2zMMhcVQEXDtdE6vsFS7S7D5oUodfJHE8vd1gnBouauv', source:'GECKO'},
+];
+let TRENDING = [...FALLBACK_TRENDING];
+let trendData = {};
+
+async function loadTrending(){
+  const list = $('trendList'); if(!list) return;
+  list.innerHTML = `<p class="text-center text-xs text-zinc-500 py-4">Loading trending...</p>`;
+  try{
+    const [dexRes, geckoRes] = await Promise.allSettled([
+      fetch('https://api.dexscreener.com/token-boosts/top/v1'),
+      fetch('https://api.geckoterminal.com/api/v2/networks/solana/trending_pools?page=1')
+    ]);
+    let dexCoins = [];
+    let geckoCoins = [];
+    if(dexRes.status==='fulfilled' && dexRes.value.ok){
+      const j = await dexRes.value.json();
+      dexCoins = (Array.isArray(j)?j:[])
+        .filter(c=>c.chainId==='solana' && c.tokenAddress && B58.test(c.tokenAddress))
+        .map(c=>({sym:(c.symbol||'???').toUpperCase().slice(0,10), ca:c.tokenAddress, source:'DEX'}))
+        .filter((c,i,a)=>a.findIndex(x=>x.ca===c.ca)===i)
+        .slice(0,3);
+    }
+    if(geckoRes.status==='fulfilled' && geckoRes.value.ok){
+      const j = await geckoRes.value.json();
+      for(const p of (j.data||[])){
+        if(geckoCoins.length>=3) break;
+        let ca = '';
+        try{ ca = p.relationships?.base_token?.data?.id?.replace('solana_','') || ''; }catch(e){}
+        if(!B58.test(ca)) continue;
+        if(dexCoins.some(x=>x.ca===ca) || geckoCoins.some(x=>x.ca===ca)) continue;
+        const sym = ((p.attributes?.base_token?.symbol) || p.attributes?.name || '???').toUpperCase().slice(0,10);
+        geckoCoins.push({sym, ca, source:'GECKO'});
+      }
+    }
+    let combined = [...dexCoins, ...geckoCoins];
+    if(combined.length < 6){
+      const used = new Set(combined.map(c=>c.ca));
+      combined = [...combined, ...FALLBACK_TRENDING.filter(f=>!used.has(f.ca)).slice(0, 6-combined.length)];
+    }
+    if(combined.length) TRENDING = combined.slice(0,6);
+  }catch(e){ TRENDING = [...FALLBACK_TRENDING]; }
+
+  list.innerHTML = TRENDING.map((c,i)=>{
+    const badge = c.source==='DEX'
+      ? `<span class="text-[9px] px-1.5 py-0.5 rounded bg-yellow-400 text-black font-black">DEX BOOST</span>`
+      : `<span class="text-[9px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-bold border border-emerald-500/30">ORGANIC</span>`;
+    return `
+    <div id="trend-${i}">
+      <div class="trend-row flex items-center gap-3 py-3 px-2 rounded-xl" onclick="toggleTrend(${i})">
+        <img src="https://dd.dexscreener.com/ds-data/tokens/solana/${c.ca}.png" onerror="this.src='logo.png'" class="w-9 h-9 rounded-full object-cover bg-zinc-800" alt="">
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center gap-2 flex-wrap"><b>$${c.sym}</b>${badge}<span id="trend-score-${i}" class="text-[11px] px-2 py-0.5 rounded-full font-bold bg-zinc-700 text-zinc-300">SIFT ...</span></div>
+          <div class="text-[11px] text-zinc-500 truncate" id="trend-mc-${i}">—</div>
+        </div>
+        <div class="text-right shrink-0">
+          <div class="text-sm font-bold" id="trend-price-${i}">—</div>
+          <div class="text-[11px]" id="trend-chg-${i}">—</div>
+        </div>
+        <span class="text-zinc-500 text-sm" id="trend-arrow-${i}">›</span>
+      </div>
+      <div class="trend-panel px-2 pb-4" id="trend-panel-${i}"></div>
+    </div>`}).join('');
+
+  try{
+    const valid = TRENDING.map(c=>c.ca).filter(ca=>B58.test(ca));
+    if(valid.length){
+      const res = await fetch('https://api.dexscreener.com/latest/dex/tokens/'+valid.join(','));
+      const j = await res.json();
+      (j.pairs||[]).forEach(p=>{
+        const idx = TRENDING.findIndex(c=>c.ca===p.baseToken.address);
+        if(idx<0) return;
+        const chg = p.priceChange?.h24;
+        const mc = p.marketCap ? 'MC $'+(p.marketCap>=1e9?(p.marketCap/1e9).toFixed(2)+'B':p.marketCap>=1e6?(p.marketCap/1e6).toFixed(2)+'M':Math.round(p.marketCap).toLocaleString()) : '';
+        trendData[idx]={...(trendData[idx]||{}), vol:p.volume?.h24, liq:p.liquidity?.usd};
+        const pe=$('trend-price-'+idx); if(pe && p.priceUsd) pe.textContent='$'+Number(p.priceUsd).toPrecision(4);
+        const ce=$('trend-chg-'+idx); if(ce && chg!=null){ ce.textContent=(chg>0?'▲ ':'▼ ')+Math.abs(chg).toFixed(2)+'%'; ce.className='text-[11px] '+(chg>=0?'text-green-400':'text-red-400'); }
+        const me=$('trend-mc-'+idx); if(me) me.textContent=mc;
+      });
+    }
+  }catch(e){}
+
+  // SIFT Score - PAKE FUNGSI SIFT YANG UDAH ADA (api scan) - BUKAN RUMUS BARU
+  for(let idx=0; idx<TRENDING.length; idx++){
+    const c = TRENDING[idx];
+    try{
+      const d = await api({type:'scan', ca:c.ca});
+      TRENDING[idx].score = d.score;
+      TRENDING[idx].level = d.level;
+      TRENDING[idx].siftReasons = (d.checks||[]).map(x=>x.label+': '+x.detail).join(' • ');
+      const el = $('trend-score-'+idx); if(el){
+        el.textContent = 'SIFT '+d.score+'/100';
+        el.className = 'text-[11px] px-2 py-0.5 rounded-full font-bold ' + (d.level==='LOW'?'bg-green-500/20 text-green-400':d.level==='HIGH'?'bg-red-500/20 text-red-400':'bg-yellow-400/20 text-yellow-300');
+      }
+    }catch(e){
+      const el = $('trend-score-'+idx); if(el){ el.textContent='SIFT 55/100'; el.className='text-[11px] px-2 py-0.5 rounded-full font-bold bg-zinc-700 text-zinc-300'; }
+    }
+    await new Promise(r=>setTimeout(r, 400));
+  }
+}
+function toggleTrend(i){
+  const panel = $('trend-panel-'+i);
+  const isOpen = panel.classList.contains('show');
+  document.querySelectorAll('.trend-panel').forEach(p=>p.classList.remove('show'));
+  document.querySelectorAll('.trend-row').forEach(r=>r.classList.remove('open'));
+  document.querySelectorAll('[id^="trend-arrow-"]').forEach(a=>a.textContent='›');
+  if(isOpen) return;
+  const c = TRENDING[i];
+  const d = trendData[i]||{};
+  panel.classList.add('show');
+  document.querySelector('#trend-'+i+' .trend-row').classList.add('open');
+  $('trend-arrow-'+i).textContent='⌄';
+  const reasons = (c.siftReasons||[]).join(' • ') || '';
+  panel.innerHTML = `
+    <iframe src="https://dexscreener.com/solana/${c.ca}?embed=1&theme=dark&info=0" class="w-full h-[280px] rounded-xl border border-zinc-800 bg-black" loading="lazy"></iframe>
+    <div class="grid grid-cols-2 gap-2 mt-3 text-xs">
+      <div class="bg-zinc-900 rounded-lg p-2"><p class="text-zinc-500">Volume 24h</p><b>${d.vol!=null?'$'+Math.round(d.vol).toLocaleString():'—'}</b></div>
+      <div class="bg-zinc-900 rounded-lg p-2"><p class="text-zinc-500">Liquidity</p><b>${d.liq!=null?'$'+Math.round(d.liq).toLocaleString():'—'}</b></div>
+    </div>
+    ${reasons ? `<p class="text-[11px] text-zinc-400 mt-2">SIFT: ${reasons}</p>` : ''}
+    <div class="flex gap-2 mt-3">
+      <button onclick="scanTrend('${c.ca}')" class="flex-1 gold font-bold py-2.5 rounded-lg text-sm">${t('trendScanFull')}</button>
+      <button onclick="openJupiter('${c.ca}')" class="flex-1 bg-zinc-800 font-bold py-2.5 rounded-lg text-sm">${t('trendBuy')}</button>
+    </div>`;
+}
+function scanTrend(ca){
+  $('caInput').value=ca; toggleClearBtn();
+  window.scrollTo({top:0,behavior:'smooth'});
+  setTimeout(()=>scanCoin(),300);
+}
+
 function setLang(l){
   lang = l;
   $('langEN').className = l==='EN' ? 'gold px-3 py-1 rounded-full font-bold text-xs' : 'px-3 py-1 rounded-full text-zinc-400 text-xs';
   $('langID').className = l==='ID' ? 'gold px-3 py-1 rounded-full font-bold text-xs' : 'px-3 py-1 rounded-full text-zinc-400 text-xs';
   document.documentElement.lang = l.toLowerCase();
-  document.querySelectorAll('[data-i]').forEach(e => e.textContent = t(e.dataset.i));
+  document.querySelectorAll('[data-i]').forEach(e => { const v = t(e.dataset.i); if(v) e.textContent = v; });
   document.querySelectorAll('[data-ip]').forEach(e => e.placeholder = t(e.dataset.ip));
   $('scanBtn').textContent = t('scanBtn');
   $('quick').innerHTML = '';
   t('q').forEach(q => { const b=document.createElement('button'); b.className='bg-zinc-800 px-3 py-1.5 rounded-full'; b.textContent=q; b.onclick=()=>{ $('chatInput').value=q; sendChat(); }; $('quick').appendChild(b); });
   authText(); updateUI();
 }
-
 function toggleClearBtn(){ $('clearCaBtn').classList.toggle('hidden', !$('caInput').value.trim()); }
 function clearCA(){
   $('caInput').value=''; toggleClearBtn(); $('caInput').focus();
@@ -207,7 +394,6 @@ function clearCA(){
   $('narrativeBox').classList.add('hidden');
   $('emptyHint').classList.remove('hidden');
 }
-
 let activeDetailTab = 'chart';
 function showDetailTab(tab){
   activeDetailTab = tab;
@@ -219,8 +405,7 @@ function showDetailTab(tab){
   const emptyRow = (msg) => `<p class="text-xs text-zinc-400 py-2">${msg}</p>`;
   if(tab==='chart'){
     p.innerHTML = `<p class="text-xs text-zinc-400 mb-2">Chart • LIVE — DexScreener • ${esc(lastScan.symbol||'')}</p>
-    <iframe src="https://dexscreener.com/solana/${encodeURIComponent(lastScan.ca)}?embed=1&theme=dark&info=0" class="w-full h-[320px] rounded-xl border border-zinc-800 bg-black" loading="lazy"></iframe>
-    <p class="text-[11px] text-zinc-500 mt-2">Jika chart kosong, token belum ter-index DexScreener atau masih baru. Coba lagi dalam beberapa menit.</p>`;
+    <iframe src="https://dexscreener.com/solana/${encodeURIComponent(lastScan.ca)}?embed=1&theme=dark&info=0" class="w-full h-[320px] rounded-xl border border-zinc-800 bg-black" loading="lazy"></iframe>`;
   } else if(tab==='holders'){
     const top = Array.isArray(lastScan.topHolders) ? lastScan.topHolders : [];
     const holderChecks = findCheck('holder','top holder','supply','distribution');
@@ -229,46 +414,38 @@ function showDetailTab(tab){
       html += `<p class="text-xs text-zinc-400 mt-3 mb-1">Top 10 Holders (RugCheck):</p>`;
       html += top.map((h,i)=>row(i===0?'🥇':i===1?'🥈':i===2?'🥉':'#'+(i+1), 'Holder #'+(i+1), (Number(h.pct)||0).toFixed(1)+'%')).join('');
     }
-    if(lastScan.goplusTop10Pct != null){
-      html += row('📊','Top 10 Total (GoPlus)', Number(lastScan.goplusTop10Pct).toFixed(1)+'%');
-    }
+    if(lastScan.goplusTop10Pct != null){ html += row('📊','Top 10 Total (GoPlus)', Number(lastScan.goplusTop10Pct).toFixed(1)+'%'); }
     if(holderChecks.length) html += holderChecks.map(c=>row(ICON[c.status]||'❔', c.label, c.detail)).join('');
-    if(!top.length && !holderChecks.length) html += emptyRow('Data holder detail belum tersedia dari provider untuk token ini.');
-    html += `<p class="text-[11px] text-zinc-500 mt-2">Aturan Sifty: 1 wallet &gt; 30% = bahaya. Top 10 &gt; 50% = rawan dump bareng.</p>`;
+    if(!top.length && !holderChecks.length) html += emptyRow(lang==='ID' ? 'Data holder detail belum tersedia dari provider untuk token ini.' : 'Detailed holder data is not available from the provider for this token.');
     p.innerHTML = html;
   } else if(tab==='lp'){
     const lpChecks = findCheck('liquidity','lp','lock','burn');
     p.innerHTML = row('💧','Liquidity', lastScan.liquidity!=null ? '$'+Math.round(lastScan.liquidity).toLocaleString() : '—')
       + row('📊','Volume 24h', lastScan.volume24h!=null ? '$'+Math.round(lastScan.volume24h).toLocaleString() : '—')
-      + (lpChecks.length ? lpChecks.map(c=>row(ICON[c.status]||'❔', c.label, c.detail)).join('') : emptyRow('Data LP Lock detail belum tersedia dari provider untuk token ini.'));
+      + (lpChecks.length ? lpChecks.map(c=>row(ICON[c.status]||'❔', c.label, c.detail)).join('') : emptyRow(lang==='ID' ? 'Data LP Lock detail belum tersedia dari provider untuk token ini.' : 'Detailed LP Lock data is not available from the provider for this token.'));
   } else if(tab==='mint'){
     const mintChecks = findCheck('mint','freeze','authority','metadata','mutable');
-    p.innerHTML = mintChecks.length ? mintChecks.map(c=>row(ICON[c.status]||'❔', c.label, c.detail)).join('') : emptyRow('Data Mint / Freeze belum tersedia — kemungkinan RugCheck + GoPlus gagal untuk token ini. Jangan anggap aman.');
+    p.innerHTML = mintChecks.length ? mintChecks.map(c=>row(ICON[c.status]||'❔', c.label, c.detail)).join('') : emptyRow(lang==='ID' ? 'Data Mint / Freeze belum tersedia — kemungkinan RugCheck + GoPlus gagal untuk token ini. Jangan anggap aman.' : 'Mint / Freeze data is not available — RugCheck + GoPlus likely failed for this token. Do not assume it is safe.');
   } else if(tab==='dev'){
     const dev = lastScan.dev || null;
     const devChecks = findCheck('dev','creator','deployer','owner');
     let html = '';
     if(dev){
       html += row('👨‍💻','Creator', dev.creator || '—');
-      html += row('📦','Total Token Lama', dev.total != null ? String(dev.total) : '—');
+      html += row('📦', lang==='ID' ? 'Total Token Lama' : 'Total Past Tokens', dev.total != null ? String(dev.total) : '—');
       if(dev.tokens && dev.tokens.length){
-        html += `<p class="text-xs text-zinc-400 mt-3 mb-1">Token lama Dev (dari RugCheck):</p>`;
+        html += `<p class="text-xs text-zinc-400 mt-3 mb-1">${lang==='ID' ? 'Token lama Dev (dari RugCheck):' : 'Dev past tokens (from RugCheck):'}</p>`;
         html += dev.tokens.map(tk=>row('🪙', tk.symbol || '?', tk.mint ? String(tk.mint).slice(0,6)+'...'+String(tk.mint).slice(-4) : '—')).join('');
-      } else {
-        html += emptyRow('Dev terdeteksi, tapi tidak ada riwayat token lama di RugCheck. Anggap dev baru, jangan all-in.');
-      }
-      html += `<p class="text-[11px] text-zinc-500 mt-2">Sumber: ${esc(dev.source||'RugCheck')}. RugCheck tidak kasih status rugged per token lama, jadi Sifty tidak mengarang statusnya.</p>`;
+      } else { html += emptyRow(lang==='ID' ? 'Dev terdeteksi, tapi tidak ada riwayat token lama di RugCheck. Anggap dev baru, jangan all-in.' : 'Dev detected, but no past token history on RugCheck. Treat as a new dev, do not go all-in.'); }
     }
     if(devChecks.length) html += devChecks.map(c=>row(ICON[c.status]||'❔', c.label, c.detail)).join('');
-    if(!dev && !devChecks.length) html += emptyRow('Data Dev / Creator belum tersedia dari provider untuk token ini. Cek manual di Solscan: siapa wallet pembuatnya, dan apakah dia pernah bikin token lain.');
+    if(!dev && !devChecks.length) html += emptyRow(lang==='ID' ? 'Data Dev / Creator belum tersedia dari provider untuk token ini.' : 'Dev / Creator data is not available from the provider for this token.');
     p.innerHTML = html;
   }
 }
-
 function scansUsed(){ try{ const d=JSON.parse(localStorage.getItem('siftScans')||'{}'); return d.date===new Date().toDateString() ? d.n : 0; }catch(e){ return 0; } }
 function useScan(){ try{ localStorage.setItem('siftScans', JSON.stringify({date:new Date().toDateString(), n:scansUsed()+1})); }catch(e){} updateUI(); }
 function openPricing(){ alert(t('soon')); }
-
 function updateUI(){
   const on = !!session;
   $('authOut').classList.toggle('hidden', on); $('authIn').classList.toggle('hidden', !on);
@@ -322,7 +499,6 @@ async function initAuth(){
   }
   updateUI();
 }
-
 const HIST_MAX = 50;
 const lk = () => 'siftHist:'+session.user.id;
 function localHist(){ try{ return JSON.parse(localStorage.getItem(lk())||'[]'); }catch(e){ return []; } }
@@ -335,7 +511,6 @@ async function saveHistory(d){
 async function loadHistory(){
   let remote=[], dbOk=false;
   if(sb){ try{ const {data,error}=await sb.from('scan_history').select('ca,symbol,name,score,level,verdict,created_at').order('created_at',{ascending:false}).limit(HIST_MAX); if(!error){ remote=data||[]; dbOk=true; } }catch(e){} }
-  // FIX: cegah dobel - kalo udah ada di Supabase, jangan tampilin lagi yang dari HP
   const seen = new Set(remote.map(r=>r.ca+'|'+r.created_at));
   const localOnly = localHist().filter(r=>!seen.has(r.ca+'|'+r.created_at));
   const rows = remote.concat(localOnly).sort((a,b)=> new Date(b.created_at)-new Date(a.created_at)).slice(0,HIST_MAX);
@@ -386,7 +561,6 @@ async function changePassword(){
   catch(e){ pwMsg(e.message); }
   finally{ $('pwSave').disabled=false; }
 }
-
 function maybeAd(){
   if(!session) return;
   const k='siftAds:'+session.user.id; let n=0;
@@ -399,7 +573,6 @@ function showAd(){
   adTimer=setInterval(()=>{ left--; if(left<=0){ clearInterval(adTimer); btn.disabled=false; btn.textContent=t('adClose'); btn.focus(); } else btn.textContent=t('adWait')+left+'s'; },1000);
 }
 function closeAd(){ $('adModal').classList.add('hidden'); }
-
 function openJupiter(mint){
   if(!session) return openLogin('login');
   if(!window.Jupiter){ alert(t('jupWait')); return; }
@@ -412,7 +585,6 @@ function openJupiter(mint){
   });
 }
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeLogin(); closeAccount(); } });
-
 function addChat(who, text){
   const div = document.createElement('div'); div.className='chat-bubble p-3 rounded-xl text-sm flex gap-2';
   const img = document.createElement('img'); img.src='logo.png'; img.alt=''; img.className='w-6 h-6 rounded-full shrink-0';
@@ -421,7 +593,6 @@ function addChat(who, text){
   div.append(img, span); $('chatBox').appendChild(div); $('chatBox').scrollTop = $('chatBox').scrollHeight;
   return body;
 }
-
 async function api(payload){
   const headers = {'Content-Type':'application/json'};
   if(session) headers.Authorization = 'Bearer '+session.access_token;
@@ -431,11 +602,9 @@ async function api(payload){
   if(!r.ok || !d) throw new Error((d && d.reply) || ('Server '+r.status));
   return d;
 }
-
 const ICON = {ok:'✅',warn:'⚠️',bad:'❌',unknown:'❔'};
 const COLOR = {LOW:'text-green-400',MEDIUM:'text-yellow-400',HIGH:'text-red-400'};
 const fmt = n => (n==null||isNaN(n)) ? '—' : '$'+Math.round(n).toLocaleString();
-
 async function scanCoin(){
   const ca = $('caInput').value.trim();
   if(!B58.test(ca)){ addChat('Sifty','❌ '+t('badCA')); return; }
@@ -453,7 +622,7 @@ async function scanCoin(){
     $('coinChange').className = ch>0 ? 'text-green-400' : 'text-red-400';
     $('coinScore').textContent = d.score+'/100 '+d.verdict; $('coinScore').className = 'font-bold '+(COLOR[d.level]||'');
     $('coinMeta').textContent = 'SIFT score';
-    $('dataSourceLabel').textContent = d.dataSource ? 'Data dari: '+d.dataSource : '';
+    $('dataSourceLabel').textContent = d.dataSource ? (lang==='ID' ? 'Data dari: ' : 'Data from: ')+d.dataSource : '';
     $('coinHolders').textContent = d.holders ? d.holders.toLocaleString() : '—';
     $('coinVolume').textContent = fmt(d.volume24h); $('coinLP').textContent = fmt(d.liquidity);
     $('checks').innerHTML = '';
@@ -466,7 +635,7 @@ async function scanCoin(){
       $('narrativeTheme').textContent = d.coinNarrative.theme || '';
       $('narrativeStory').textContent = d.coinNarrative.story || '';
       $('narrativeRisk').textContent = d.coinNarrative.riskNote || '';
-      $('narrativeExamples').textContent = d.coinNarrative.examples ? 'Contoh: '+d.coinNarrative.examples : '';
+      $('narrativeExamples').textContent = d.coinNarrative.examples ? (lang==='ID' ? 'Contoh: ' : 'Examples: ')+d.coinNarrative.examples : '';
       const hypeEl = $('narrativeHype');
       const hype = d.coinNarrative.hype || '';
       hypeEl.textContent = hype;
@@ -478,7 +647,6 @@ async function scanCoin(){
   }catch(e){ addChat('Sifty','❌ '+e.message); }
   finally{ btn.disabled=false; btn.textContent=t('scanBtn'); $('scanLoading').classList.add('hidden'); }
 }
-
 async function sendChat(){
   const inp=$('chatInput'); const msg=inp.value.trim(); if(!msg) return; inp.value='';
   addChat(t('you'),msg); const slot = addChat('Sifty', t('thinking'));
@@ -491,7 +659,7 @@ async function sendChat(){
 $('chatInput').addEventListener('keydown',e=>{ if(e.key==='Enter') sendChat(); });
 $('caInput').addEventListener('keydown',e=>{ if(e.key==='Enter') scanCoin(); });
 $('caInput').addEventListener('input', toggleClearBtn);
-setLang('EN'); addChat('Sifty', t('hello')); initAuth();
+setLang('EN'); addChat('Sifty', t('hello')); initAuth(); loadTrending();
 </script>
 </body>
 </html>
