@@ -1,9 +1,7 @@
 export const config = { maxDuration: 60 };
-
 const B58 = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
 const MODELS = ["deepseek/deepseek-chat", "openai/gpt-4o-mini", "google/gemini-2.0-flash-001"];
 const hits = new Map();
-
 function limited(ip) {
   const now = Date.now();
   const arr = (hits.get(ip) || []).filter(t => now - t < 60000);
@@ -12,10 +10,8 @@ function limited(ip) {
   if (hits.size > 5000) hits.clear();
   return arr.length > 15;
 }
-
 const guestDay = new Map(), userHits = new Map(), tokCache = new Map();
 const FREE_GUEST_SCANS = 3, USER_SCANS_PER_HOUR = 60;
-
 async function verifyUser(token) {
   const url = process.env.SUPABASE_URL, anon = process.env.SUPABASE_ANON_KEY;
   if (!token || !url || !anon) return null;
@@ -44,7 +40,6 @@ function guestLimited(ip) {
   guestDay.set(key, n);
   return n > FREE_GUEST_SCANS;
 }
-
 async function getJSON(url, ms = 7000, headers = {}) {
   const c = new AbortController();
   const t = setTimeout(() => c.abort(), ms);
@@ -54,7 +49,6 @@ async function getJSON(url, ms = 7000, headers = {}) {
     return await r.json();
   } finally { clearTimeout(t); }
 }
-
 async function callAI(key, messages, maxTokens = 500) {
   const start = Date.now();
   let lastErr = "all models failed";
@@ -77,7 +71,6 @@ async function callAI(key, messages, maxTokens = 500) {
   }
   throw new Error(lastErr);
 }
-
 function parseJSON(txt) {
   try {
     const s = txt.indexOf("{"), e = txt.lastIndexOf("}");
@@ -85,7 +78,6 @@ function parseJSON(txt) {
   } catch { return null; }
 }
 const clean = (s, n = 40) => String(s ?? "").replace(/[\r\n<>{}]/g, " ").slice(0, n);
-
 async function getGoPlusFallback(ca) {
   try {
     const j = await getJSON(`https://api.gopluslabs.io/api/v1/token_security/101?contract_addresses=${encodeURIComponent(ca)}`, 4000);
@@ -101,7 +93,6 @@ async function getGoPlusFallback(ca) {
     };
   } catch { return null; }
 }
-
 function buildDevFromRugCheck(rugRaw) {
   if (!rugRaw) return null;
   const creator = rugRaw.creator || rugRaw.token?.creator || null;
@@ -119,37 +110,23 @@ function buildDevFromRugCheck(rugRaw) {
     source: "RugCheck"
   };
 }
-
 function buildInsight({ topHolders, top10Pct, dev, isID }) {
   const lines = [];
   if (topHolders && topHolders.length) {
     const top = Math.max(...topHolders.map(h => h.pct || 0));
     const top5 = topHolders.slice(0, 5).reduce((a, h) => a + (h.pct || 0), 0);
-    if (top >= 30) lines.push(isID
-      ? `Top holder #1 pegang ${top.toFixed(1)}% supply. Dia bisa dump sendirian dan harga bisa anjlok.`
-      : `Top holder #1 holds ${top.toFixed(1)}% of supply. One wallet can dump alone and crash the price.`);
-    else if (top5 >= 50) lines.push(isID
-      ? `Top 5 holder pegang ${top5.toFixed(1)}% supply. Kalau mereka jualan bareng, harga bisa -50% dalam menit.`
-      : `Top 5 holders hold ${top5.toFixed(1)}% of supply. If they sell together, price can drop -50% in minutes.`);
-    else lines.push(isID
-      ? `Holder lumayan nyebar. Top 5 cuma pegang ${top5.toFixed(1)}% supply, tidak gampang di-dump 1 orang.`
-      : `Holders are fairly spread. Top 5 only hold ${top5.toFixed(1)}% of supply, hard for one person to dump.`);
-    if (top10Pct != null) lines.push(isID
-      ? `Top 10 holder total ${top10Pct.toFixed(1)}% (data GoPlus).`
-      : `Top 10 holders total ${top10Pct.toFixed(1)}% (GoPlus data).`);
+    if (top >= 30) lines.push(isID ? `Top holder #1 pegang ${top.toFixed(1)}% supply. Dia bisa dump sendirian dan harga bisa anjlok.` : `Top holder #1 holds ${top.toFixed(1)}% of supply. One wallet can dump alone and crash the price.`);
+    else if (top5 >= 50) lines.push(isID ? `Top 5 holder pegang ${top5.toFixed(1)}% supply. Kalau mereka jualan bareng, harga bisa -50% dalam menit.` : `Top 5 holders hold ${top5.toFixed(1)}% of supply. If they sell together, price can drop -50% in minutes.`);
+    else lines.push(isID ? `Holder lumayan nyebar. Top 5 cuma pegang ${top5.toFixed(1)}% supply, tidak gampang di-dump 1 orang.` : `Holders are fairly spread. Top 5 only hold ${top5.toFixed(1)}% of supply, hard for one person to dump.`);
+    if (top10Pct != null) lines.push(isID ? `Top 10 holder total ${top10Pct.toFixed(1)}% (data GoPlus).` : `Top 10 holders total ${top10Pct.toFixed(1)}% (GoPlus data).`);
   }
   if (dev) {
-    if (dev.total > 0) lines.push(isID
-      ? `Dev ini sudah bikin ${dev.total} token sebelumnya (${dev.creator || "creator terdeteksi"}). Cek tab Dev untuk daftarnya, jangan anggap dev baru.`
-      : `This dev already made ${dev.total} previous tokens (${dev.creator || "creator detected"}). Check the Dev tab for the list, do not treat as a new dev.`);
-    else if (dev.creator) lines.push(isID
-      ? `Dev terdeteksi (${dev.creator}), tapi tidak ada riwayat token lama di RugCheck. Anggap dev baru, jangan all-in.`
-      : `Dev detected (${dev.creator}), but no previous token history in RugCheck. Treat as a new dev, do not go all-in.`);
+    if (dev.total > 0) lines.push(isID ? `Dev ini sudah bikin ${dev.total} token sebelumnya (${dev.creator || "creator terdeteksi"}). Cek tab Dev untuk daftarnya, jangan anggap dev baru.` : `This dev already made ${dev.total} previous tokens (${dev.creator || "creator detected"}). Check the Dev tab for the list, do not treat as a new dev.`);
+    else if (dev.creator) lines.push(isID ? `Dev terdeteksi (${dev.creator}), tapi tidak ada riwayat token lama di RugCheck. Anggap dev baru, jangan all-in.` : `Dev detected (${dev.creator}), but no previous token history in RugCheck. Treat as a new dev, do not go all-in.`);
   }
   if (!lines.length) return null;
   return lines.join("\n");
 }
-
 function buildCoinNarrative({ name, symbol, volume24h, pairCreatedAt, isID }) {
   const text = `${name || ""} ${symbol || ""}`.toLowerCase();
   const has = (...words) => words.some(w => text.includes(w));
@@ -208,7 +185,6 @@ function buildCoinNarrative({ name, symbol, volume24h, pairCreatedAt, isID }) {
   else hype = isID ? "Tidak ada data volume" : "No volume data";
   return { theme, story, examples, riskNote, hype };
 }
-
 function assess(dex, rug, dev) {
   const checks = []; let risk = 0;
   const push = (label, status, detail, pts = 0) => {
@@ -252,7 +228,6 @@ function assess(dex, rug, dev) {
   const level = score >= 75 ? "LOW" : score >= 45 ? "MEDIUM" : "HIGH";
   return { score, level, verdict: level + " RISK", checks };
 }
-
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
   if (req.method !== "POST") return res.status(405).json({ reply: "Method Not Allowed" });
@@ -270,7 +245,6 @@ export default async function handler(req, res) {
   const isID = lang === "ID";
   const type = body.type === "scan" ? "scan" : "chat";
   const isTrending = body.trending === true;
-
   if (type === "scan") {
     if (!isTrending && (user ? userLimited(user.id) : guestLimited(ip))) {
       return res.status(user ? 429 : 401).json({ needLogin: !user, reply: user
@@ -331,7 +305,6 @@ export default async function handler(req, res) {
         liquidity: dex?.liquidity, volume24h: dex?.volume24h, holders: rug?.totalHolders ?? goplus?.holderCount ?? null, rugged: !!rug?.rugged, ...a, reason: "", roast: "",
         topHolders, dev, insight, narrative: insight,
         coinNarrative, dataSource, goplusTop10Pct: goplus?.top10Pct ?? null };
-
       if (isTrending) {
         out.reason = out.checks.filter(c => c.status === "bad" || c.status === "warn").map(c => c.label + ": " + c.detail).join(". ") || (isID ? "Tidak ada tanda bahaya besar yang terdeteksi." : "No major warning signs detected.");
         return res.status(200).json(out);
@@ -349,7 +322,6 @@ export default async function handler(req, res) {
       return res.status(200).json(out);
     } catch (e) { return res.status(500).json({ reply: "Scan error: " + e.message }); }
   }
-
   const message = String(body.message || "").slice(0, 500);
   if (!message) return res.status(400).json({ reply: isID ? "Pesan kosong." : "Empty message." });
   const hist = (Array.isArray(body.history) ? body.history : []).slice(-6)
