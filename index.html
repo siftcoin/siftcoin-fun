@@ -3,274 +3,182 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SiftCoin • siftcoin.fun - Sifty AI Safety Scanner</title>
-<script src="https://cdn.tailwindcss.com"></script>
+<title>SiftCoin - Sift Before You Ape</title>
 <style>
-  body{background:#0a0a0a;color:white;font-family:Inter,system-ui,sans-serif}
-  .gold{background:#FFD500;color:black}
-  .card{background:#161616;border:1px solid #262626;border-radius:16px}
-  .chat-bubble{background:#1e1e1e;border:1px solid #2a2a2a}
-  .ad-bar{background:linear-gradient(90deg,#4a3a00,#2a2100);border:1px solid #FFD50055}
-  .ad-box{background:linear-gradient(135deg,#FFD500,#FF8A00);color:black}
-  ::-webkit-scrollbar{width:6px}::-webkit-scrollbar-thumb{background:#333;border-radius:10px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0a0a0f;color:#fff;font-family:Inter,system-ui,sans-serif;min-height:100vh}
+a{color:#a78bfa}
+.top{max-width:1100px;margin:auto;padding:16px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:26px;font-weight:900}.logo span{color:#a78bfa}
+.btn{border:0;cursor:pointer;border-radius:999px;padding:10px 18px;font-weight:800}
+.btn-p{background:#a78bfa;color:#000}.btn-g{background:#222;color:#fff;border:1px solid #333}
+.hero{max-width:1100px;margin:auto;padding:40px 20px 10px;text-align:center}
+.hero h1{font-size:52px;line-height:1.05;font-weight:900}
+.hero h1 span{color:#a78bfa}
+.hero p{color:#aaa;margin-top:12px;font-size:16px}
+.card{max-width:760px;margin:24px auto;background:#14141d;border:1px solid #2a2a3a;border-radius:20px;padding:20px}
+.row{display:flex;gap:10px}
+input{flex:1;background:#0a0a0f;border:1px solid #333;border-radius:999px;padding:14px 16px;color:#fff;outline:none;font-size:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;justify-content:center}
+.chip{background:#222;border:1px solid #333;color:#ccc;border-radius:999px;padding:7px 12px;cursor:pointer;font-size:12px}
+.result{display:none;margin-top:18px;background:#0f0f16;border:1px solid #2a2a3a;border-radius:16px;padding:18px;text-align:left}
+.score-big{font-size:54px;font-weight:900}
+.badge{display:inline-block;padding:6px 12px;border-radius:999px;font-weight:900;font-size:13px}
+.badge.SAFE{background:#16a34a}.badge.CAUTION{background:#eab308;color:#000}.badge.RUG{background:#dc2626}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.mini{background:#14141d;border:1px solid #2a2a3a;border-radius:12px;padding:12px}
+.mini b{display:block;font-size:11px;color:#888;text-transform:uppercase}.mini span{font-size:15px;font-weight:700}
+.collab{margin-top:14px;background:#1a1428;border:1px solid #4c2a8a;border-radius:12px;padding:14px;font-size:13px;line-height:1.6}
+.collab b{color:#c4b5fd}
+.chat{max-width:760px;margin:10px auto 40px;background:#14141d;border:1px solid #2a2a3a;border-radius:20px;padding:16px}
+#chatBox{height:220px;overflow:auto;display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.msg{max-width:85%;padding:10px 14px;border-radius:14px;font-size:14px;line-height:1.5;white-space:pre-wrap}
+.msg.ai{background:#222;align-self:flex-start}.msg.me{background:#a78bfa;color:#000;align-self:flex-end}
+.loading{color:#a78bfa;font-size:13px}
+@media(max-width:600px){.hero h1{font-size:36px}.grid{grid-template-columns:1fr}.row{flex-direction:column}}
 </style>
 </head>
 <body>
-<header class="flex justify-between items-center px-4 md:px-8 py-2 border-b border-zinc-800 sticky top-0 bg-black/95 z-50">
-  <div class="flex items-center gap-2">
-    <img src="logo.png" class="w-11 h-11 rounded-full border-2 border-yellow-400 object-cover" alt="SiftCoin">
-    <b class="text-2xl tracking-wide">SIFTCOIN</b>
+<div class="top">
+  <div class="logo">Sift<span>Coin</span> 🧠</div>
+  <div style="display:flex;gap:8px">
+    <button class="btn btn-g" onclick="setLang('EN')">EN</button>
+    <button class="btn btn-g" onclick="setLang('ID')">ID</button>
   </div>
-  <div class="flex items-center gap-2">
-    <div class="flex bg-zinc-900 rounded-full px-1 py-1 text-sm">
-      <button onclick="setLang('EN')" id="langEN" class="gold px-3 py-1 rounded-full font-bold text-xs">EN</button>
-      <button onclick="setLang('ID')" id="langID" class="px-3 py-1 rounded-full text-zinc-400 text-xs">ID</button>
-    </div>
-    <span id="scanBadge" class="hidden lg:block text-xs bg-zinc-800 px-3 py-1.5 rounded-full border border-zinc-700">GUEST - Scans Left: 3/3</span>
-    <button onclick="openPricing()" class="hidden sm:flex items-center gap-1 border border-yellow-400/50 px-3 py-2 rounded-full text-xs"><span class="gold px-1.5 py-0.5 rounded text-[10px] font-black">PRO</span> • <span id="txtRemoveAds">Remove ads</span></button>
-    <button onclick="openLogin()" class="bg-white text-black font-bold px-3 md:px-4 py-2 rounded-lg text-sm" id="txtLogin">Login</button>
-    <button onclick="openLogin()" class="gold font-bold px-3 md:px-4 py-2 rounded-lg text-sm" id="txtSignup">Sign Up</button>
-  </div>
-</header>
-<div class="max-w-6xl mx-auto px-4 mt-3">
-  <div class="ad-bar rounded-lg px-3 py-2 flex justify-between text-xs md:text-sm"><p><span class="bg-yellow-400 text-black font-black px-2 py-0.5 rounded-full text-[10px] mr-2">AD</span><b id="txtAdTop">PEPE2.0 listed on SiftCoin • +120% 24h • View details</b></p><span class="hidden md:block text-yellow-200/70 text-xs">Sponsored</span></div>
 </div>
-<main class="max-w-6xl mx-auto px-4 pt-6 pb-10">
-  <div class="grid md:grid-cols-2 gap-8 items-center">
-    <div class="flex justify-center"><img src="logo.png" class="w-[280px] h-[280px] md:w-[360px] md:h-[360px] rounded-full object-cover shadow-[0_0_80px_#FFD50044] border-4 border-yellow-400/20" alt="SiftCoin Logo"></div>
-    <div>
-      <h1 id="txtHeroTitle" class="text-4xl md:text-5xl font-black leading-tight">SIFTY AI — Your Solana Memecoin Safety Scanner</h1>
-      <p id="txtHeroSub" class="text-zinc-400 mt-3">Instantly analyze tokens for risk. Powered by AI. Stay safe before you buy.</p>
-      <div class="card p-4 mt-5">
-        <b class="flex items-center gap-2"><img src="logo.png" class="w-6 h-6 rounded-full"> SIFTY AI</b>
-        <div class="flex flex-col md:flex-row gap-3 mt-3">
-          <div class="flex-1 bg-zinc-800 rounded-xl p-3 text-sm" id="txtChatQ">I just scanned $PEPE2.0. Is it safe?</div>
-          <div class="flex-1 bg-yellow-400 text-black rounded-xl p-3"><b class="text-sm">SIFT Score 88/100 — SAFE</b><p class="text-xs mt-1" id="txtChatA">Low honeypot risk • 92% liquidity locked • No suspicious mint • Holder distribution healthy</p></div>
-        </div>
+
+<div class="hero">
+  <h1 id="heroTitle">Sift Before<br><span>You Ape.</span></h1>
+  <p id="heroSub">Paste CA. Deepseek sifts fast. Luna verifies. You get the final verdict.</p>
+</div>
+
+<div class="card">
+  <div class="row">
+    <input id="caInput" placeholder="Paste Solana CA here...">
+    <button class="btn btn-p" id="scanBtn" onclick="scanCoin()">🔍 Scan Now</button>
+  </div>
+  <div class="chips">
+    <button class="chip" onclick="fillCA('DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPBw')">BONK</button>
+    <button class="chip" onclick="fillCA('7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2')">POPCAT</button>
+    <button class="chip" onclick="fillCA('EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zc')">WIF</button>
+    <button class="chip" onclick="fillCA('4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6')">RAY</button>
+  </div>
+
+  <div id="result" class="result">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <div>
+        <div id="rName" style="font-size:20px;font-weight:900">-</div>
+        <div id="rSym" style="color:#888;font-size:13px">-</div>
       </div>
-      <div class="ad-bar rounded-lg px-3 py-2 flex gap-2 text-xs mt-3"><span class="bg-yellow-400 text-black font-black px-2 py-0.5 rounded-full text-[10px]">AD</span><p id="txtAdMid">Try SiftCoin Pro: Advanced risk analytics • No limits • Upgrade now</p></div>
+      <div style="text-align:right">
+        <div class="score-big" id="rScore">-</div>
+        <span class="badge" id="rVerdict">-</span>
+      </div>
+    </div>
+    <p id="rReason" style="margin-top:12px;line-height:1.6;color:#ddd"></p>
+    <div id="rRoast" style="margin-top:8px;color:#a78bfa;font-style:italic"></div>
+
+    <div class="grid">
+      <div class="mini"><b>Price</b><span id="rPrice">-</span></div>
+      <div class="mini"><b>Liquidity</b><span id="rLiq">-</span></div>
+      <div class="mini"><b>Volume 24h</b><span id="rVol">-</span></div>
+      <div class="mini"><b>Market Cap</b><span id="rMcap">-</span></div>
+      <div class="mini"><b>Dev Risk (Luna)</b><span id="rDev">-</span></div>
+      <div class="mini"><b>LP Status (Luna)</b><span id="rLp">-</span></div>
+    </div>
+
+    <div class="collab" id="collabBox">
+      <b>🤖 Deepseek (Junior Sift):</b><br><span id="deepText">-</span><br><br>
+      <b>🌙 Luna (Senior Verifier):</b><br><span id="lunaText">-</span><br><br>
+      <b>💡 Luna Deep Note:</b> <span id="deepNote">-</span><br>
+      <b>🔧 Correction:</b> <span id="correction">-</span>
+    </div>
+
+    <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+      <button class="btn btn-g" onclick="copyCA()">Copy CA</button>
+      <button class="btn btn-g" onclick="openDex()">Open DexScreener ↗</button>
+      <button class="btn btn-g" onclick="askSifty()">Ask Sifty About This Coin ↓</button>
     </div>
   </div>
-  <div class="grid md:grid-cols-3 gap-4 mt-8">
-    <div class="md:col-span-2 space-y-4">
-      <div class="card p-4">
-        <div class="flex justify-between"><div class="flex gap-3"><div class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center text-xl">🐸</div><div><b id="coinName">PEPE2.0 <span class="text-green-400 text-xs">● LIVE</span></b><p class="text-xs text-zinc-400">PEPE / SOL • <span id="coinPrice">$0.00042</span> <span class="text-green-400">+18.2%</span></p></div></div><div class="text-right"><b class="text-yellow-400" id="coinScore">SIFT 88/100 SAFE ✅</b><p class="text-xs text-zinc-400" id="coinMeta">LP Burned • Dev 4%</p></div></div>
-        <div class="flex gap-2 mt-4 text-xs"><button class="gold px-3 py-1 rounded-full font-bold">1m</button><button class="bg-zinc-800 px-3 py-1 rounded-full">5m</button><button class="bg-zinc-800 px-3 py-1 rounded-full">15m</button><button class="bg-zinc-800 px-3 py-1 rounded-full">1H</button><button class="bg-zinc-800 px-3 py-1 rounded-full">4H</button></div>
-        <div class="h-56 mt-3 bg-zinc-900 rounded-xl flex items-end justify-between p-4 gap-1"><div class="w-full bg-green-500/20 rounded-t" style="height:30%"></div><div class="w-full bg-green-500/40 rounded-t" style="height:45%"></div><div class="w-full bg-green-500/50 rounded-t" style="height:35%"></div><div class="w-full bg-green-500/60 rounded-t" style="height:60%"></div><div class="w-full bg-green-500/70 rounded-t" style="height:50%"></div><div class="w-full bg-green-500 rounded-t" style="height:82%"></div><div class="w-full bg-yellow-400 rounded-t" style="height:95%"></div></div>
-        <div class="grid grid-cols-3 text-center text-xs mt-4"><div><p class="text-zinc-400" id="txtHolders">Holders</p><b id="coinHolders">12.400 ▲</b></div><div><p class="text-zinc-400">Volume 24h</p><b>$1.2M</b></div><div><p class="text-zinc-400" id="txtLiq">Liquidity</p><b class="text-green-400" id="coinLP">$128k Burned</b></div></div>
-      </div>
-      <div class="card p-4">
-        <b class="flex items-center gap-2"><img src="logo.png" class="w-6 h-6 rounded-full"> Sifty AI - Chat</b>
-        <div id="chatBox" class="mt-3 space-y-3 max-h-72 overflow-y-auto"><div class="chat-bubble p-3 rounded-xl text-sm flex gap-2"><img src="logo.png" class="w-6 h-6 rounded-full shrink-0"><span><b>Sifty:</b> <span id="txtWelcome">Yo boss! Paste CA above, I will sift it. I check dev, LP, holder, and honeypot. If safe I say safe, if rug I will shout.</span></span></div></div>
-        <div class="flex gap-2 mt-3 text-xs flex-wrap"><button onclick="askSifty('Why is it safe?')" class="bg-zinc-800 px-3 py-1.5 rounded-full" id="btnWhy">Why Safe?</button><button onclick="askSifty('When to sell?')" class="bg-zinc-800 px-3 py-1.5 rounded-full" id="btnWhen">When to Sell?</button><button onclick="askSifty('Who is the dev?')" class="bg-zinc-800 px-3 py-1.5 rounded-full" id="btnDev">Who is Dev?</button><button onclick="askSifty('Is it a rug?')" class="bg-zinc-800 px-3 py-1.5 rounded-full" id="btnRug">Is it Rug?</button></div>
-        <div class="flex gap-2 mt-2"><input id="chatInput" placeholder="Ask Sifty..." class="flex-1 bg-zinc-900 border border-zinc-700 rounded-full px-4 py-2 text-sm outline-none"><button onclick="sendChat()" class="gold px-4 rounded-full font-bold">➤</button></div>
-      </div>
-    </div>
-    <div class="space-y-4">
-      <div class="card p-5"><b class="text-lg" id="txtQuick">🔍 Quick Scanner</b><input id="caInput" placeholder="Enter token address..." class="w-full bg-zinc-800 rounded-lg px-4 py-3 text-sm mt-4 outline-none"><button onclick="scanCoin()" class="w-full gold font-bold py-3 rounded-lg mt-3" id="txtScanBtn">Scan Now →</button><p class="text-xs text-zinc-400 mt-3" id="txtScanSub">Scan any Solana token instantly</p><div class="flex gap-2 mt-3 flex-wrap text-xs"><button onclick="fillCA('PEPE2.0')" class="bg-zinc-800 px-3 py-1 rounded-full">PEPE2.0 - 88</button><button onclick="fillCA('SCAM69')" class="bg-zinc-800 px-3 py-1 rounded-full">SCAM69 - 12 🚨</button><button onclick="fillCA('SIFT')" class="gold px-3 py-1 rounded-full font-bold">$SIFT - 95</button></div></div>
-      <div id="buyPanel" class="card p-4 h-fit hidden">
-        <div class="flex justify-between text-sm"><span>Wallet</span><b id="balanceText">Not Connected</b></div>
-        <div class="flex bg-zinc-900 rounded-full p-1 mt-4"><button onclick="setTab('buy')" id="buyTab" class="flex-1 gold rounded-full py-2 font-bold text-sm">BUY</button><button onclick="setTab('sell')" id="sellTab" class="flex-1 py-2 font-bold text-sm text-zinc-400">SELL</button></div>
-        <div class="flex gap-2 mt-4"><button onclick="setAmount(0.1)" class="flex-1 bg-zinc-800 py-2 rounded-lg text-sm">0.1 SOL</button><button onclick="setAmount(0.5)" class="flex-1 bg-zinc-800 py-2 rounded-lg text-sm">0.5 SOL</button><button onclick="setAmount(1)" class="flex-1 bg-zinc-800 py-2 rounded-lg text-sm">1 SOL</button><button onclick="setAmount(2.5)" class="flex-1 bg-zinc-800 py-2 rounded-lg text-sm">MAX</button></div>
-        <div class="bg-zinc-900 rounded-xl p-3 mt-4 text-sm"><p class="flex justify-between"><span class="text-zinc-400" id="txtPay">You pay</span><b><span id="payAmount">0.1</span> SOL</b></p><p class="flex justify-between mt-2"><span class="text-zinc-400" id="txtGet">You get</span><b id="getAmount">~238.000 PEPE2.0</b></p><p class="flex justify-between mt-2"><span class="text-zinc-400">Slippage</span><b>Auto</b></p><p class="flex justify-between mt-2"><span class="text-zinc-400">Sifty Guard</span><b class="text-green-400" id="guardText">ON ✅ (PRO)</b></p></div>
-        <button onclick="handleBuy()" id="mainBuyBtn" class="w-full gold font-black py-3.5 rounded-xl mt-4">BUY NOW</button>
-        <p class="text-[11px] text-zinc-500 text-center mt-2" id="txtGuardNote">Sifty Guard will cancel transaction if dev rugs while you buy.</p>
-        <button onclick="openPricing()" class="w-full bg-zinc-800 font-bold py-2.5 rounded-xl mt-3 text-sm" id="txtProBtn">👑 Upgrade PRO - No Ads</button>
-      </div>
-      <div class="card p-5"><b class="text-lg" id="txtTokenomics">🥧 Tokenomics</b><ul class="text-sm space-y-2 mt-4 text-zinc-300"><li>• <span id="txtSupply">Total Supply:</span> 1,000,000,000 SIFT</li><li>• Tax: 0% Buy / 0% Sell</li><li>• Liquidity: Burned 🔒</li><li>• Holders: 12,547</li></ul><div class="grid grid-cols-3 gap-2 mt-5 text-center text-xs"><div class="bg-zinc-900 rounded-lg p-2"><p class="text-zinc-400">Holders</p><b>12.5K ▲ +8.2%</b></div><div class="bg-zinc-900 rounded-lg p-2"><p class="text-zinc-400">Liquidity</p><b>$210.4K</b></div><div class="bg-zinc-900 rounded-lg p-2"><p class="text-zinc-400">24h Scans</p><b>3,421</b></div></div></div>
-    </div>
+  <div id="scanLoading" class="loading" style="display:none;margin-top:12px;text-align:center">🧠 Deepseek lagi sift... Luna lagi verifikasi... sabar boz, 2 otak lagi kerja...</div>
+</div>
+
+<div class="chat">
+  <b id="chatTitle">💬 Ask Sifty...</b>
+  <div id="chatBox"><div class="msg ai">Yo! Paste CA di atas, terus tanya gue apa aja. Gue + Luna udah siap nge-roasting coin sampah. 😈</div></div>
+  <div class="row">
+    <input id="chatInput" placeholder="Tanya Sifty... e.g. ini coin aman gak?">
+    <button class="btn btn-p" onclick="sendChat()">Send</button>
   </div>
-  <p class="text-center text-xs text-zinc-600 mt-8">© 2026 SiftCoin.fun • Powered by Sifty AI • Sifty never asks for seed phrase</p>
-</main>
-<div id="walletModal" class="hidden fixed inset-0 bg-black/80 z-[100] flex items-center justify-center p-4"><div class="bg-zinc-900 w-full max-w-md rounded-2xl p-5 border border-zinc-700"><div class="flex justify-between"><b class="text-lg" id="txtConnectWallet">Connect Wallet</b><button onclick="closeWallet()">✕</button></div><p class="text-xs text-zinc-400 mt-1" id="txtConnectSub">Connect to Buy & Auto Monitor on SiftCoin</p><p class="text-xs mt-3 text-zinc-400">Most Popular</p><div class="mt-1 space-y-2"><button onclick="connect('Phantom')" class="w-full flex justify-between bg-zinc-800 p-3 rounded-xl"><span>👻 Phantom</span><span class="gold px-3 py-1 rounded-full text-xs font-bold">Connect</span></button><button onclick="connect('Solflare')" class="w-full flex justify-between bg-zinc-800 p-3 rounded-xl"><span>☀️ Solflare</span><span class="gold px-3 py-1 rounded-full text-xs font-bold">Connect</span></button><button onclick="connect('Backpack')" class="w-full flex justify-between bg-zinc-800 p-3 rounded-xl"><span>🎒 Backpack</span><span class="gold px-3 py-1 rounded-full text-xs font-bold">Connect</span></button></div><p class="text-xs mt-3 text-zinc-400">Mobile</p><button onclick="connect('Trust Wallet')" class="w-full flex justify-between bg-zinc-800 p-3 rounded-xl mt-1"><span>🛡️ Trust Wallet</span><span class="gold px-3 py-1 rounded-full text-xs font-bold">Connect</span></button><p class="text-[11px] text-center text-zinc-500 mt-4">⚠️ Sifty never asks for your seed phrase.</p></div></div>
-<div id="loginModal" class="hidden fixed inset-0 bg-black/80 z-[100] flex items-center justify-center p-4"><div class="bg-zinc-900 w-full max-w-sm rounded-2xl p-6 border border-zinc-700 text-center"><img src="logo.png" class="w-16 h-16 rounded-full mx-auto"><b class="text-xl block mt-2" id="txtLoginTitle">Login first boss</b><p class="text-sm text-zinc-400 mt-1" id="loginReason">So Sifty can guard your transactions + unlimited scan</p><button onclick="doLogin()" class="w-full bg-white text-black font-bold py-3 rounded-xl mt-4" id="txtLoginGoogle">Login with Google</button><button onclick="doLogin()" class="w-full bg-zinc-800 font-bold py-3 rounded-xl mt-2" id="txtLoginX">Login with X</button><button onclick="closeLogin()" class="text-xs text-zinc-500 mt-3" id="txtLater">Later</button></div></div>
-<div id="adModal" class="hidden fixed inset-0 bg-black/90 z-[120] flex items-center justify-center p-4"><div class="w-full max-w-md rounded-2xl overflow-hidden"><div class="ad-box p-6 text-center"><p class="text-xs font-bold tracking-widest">AD • SIFTCOIN ADS</p><h3 class="text-2xl font-black mt-2">🚀 EXCHANGE PROMO 20% First Deposit Bonus</h3><p class="text-sm mt-2">Sign up now, get trading bonus.</p><button class="bg-black text-white px-5 py-2 rounded-full font-bold text-sm mt-4">Claim Bonus →</button></div><div class="bg-zinc-900 p-3 text-center text-sm">Ad closes in <b id="adTimer">5</b> seconds... <span id="adCloseBtn" class="hidden"><button onclick="closeAd()" class="gold px-4 py-1 rounded-full font-bold text-xs ml-2">Skip Ad ✕</button></span></div></div></div>
-<div id="limitModal" class="hidden fixed inset-0 bg-black/80 z-[110] flex items-center justify-center p-4"><div class="bg-zinc-900 w-full max-w-sm rounded-2xl p-6 border border-zinc-700 text-center"><div class="text-4xl">🚨</div><b class="text-xl" id="txtLimitTitle">Free Limit Reached!</b><p class="text-sm text-zinc-400 mt-1" id="txtLimitSub">You used 3/3 free scans today. Login for unlimited scan, ads only 1x per 10x scan.</p><button onclick="closeLimitToLogin()" class="w-full gold font-bold py-3 rounded-xl mt-4" id="txtLimitLogin">LOGIN - FREE, UNLIMITED</button><button onclick="closeLimitToPro()" class="w-full bg-zinc-800 font-bold py-3 rounded-xl mt-2" id="txtLimitPro">👑 GO PRO - No Ads</button></div></div>
-<div id="pricingModal" class="hidden fixed inset-0 bg-black/80 z-[110] flex items-center justify-center p-4"><div class="bg-zinc-900 w-full max-w-md rounded-2xl p-6 border border-yellow-400/50"><div class="flex justify-between"><b class="text-xl">👑 SiftCoin PRO</b><button onclick="closePricing()">✕</button></div><p class="text-3xl font-black mt-3">$9.99 <span class="text-sm font-normal text-zinc-400">/ month</span></p><ul class="text-sm space-y-2 mt-4 text-left"><li>✅ UNLIMITED Scan</li><li>✅ NO ADS at all</li><li>✅ Sifty Guard ON - Auto cancel if dev rugs</li><li>✅ Real-time Dev Sell Alert</li><li>✅ Dev Tracker + AI Rug Predictor</li></ul><button onclick="buyPro()" class="w-full gold font-black py-3.5 rounded-xl mt-5">UPGRADE PRO NOW</button><p class="text-[11px] text-zinc-500 text-center mt-2">Cancel anytime. Pay with SOL / Card.</p></div></div>
+</div>
+
 <script>
-let isLogged=false,isPro=false,isConnected=false,mode='buy',currentLang='EN';
-let guestScan=0,memberScan=0;
-let currentCoin={name:'PEPE2.0',score:88,dev:4,lp:'$128k Burned',holders:'12.400 ▲',safe:true};
-const LANG = {
-  EN: {
-    heroTitle: "SIFTY AI — Your Solana Memecoin Safety Scanner",
-    heroSub: "Instantly analyze tokens for risk. Powered by AI. Stay safe before you buy.",
-    chatQ: "I just scanned $PEPE2.0. Is it safe?",
-    chatA: "Low honeypot risk • 92% liquidity locked • No suspicious mint • Holder distribution healthy",
-    adTop: "PEPE2.0 listed on SiftCoin • +120% 24h • View details",
-    adMid: "Try SiftCoin Pro: Advanced risk analytics • No limits • Upgrade now",
-    removeAds: "Remove ads",
-    login: "Login", signup: "Sign Up",
-    quick: "🔍 Quick Scanner",
-    scanBtn: "Scan Now →",
-    scanSub: "Scan any Solana token instantly",
-    caPlaceholder: "Enter token address or paste token...",
-    holders: "Holders", liq: "Liquidity",
-    tokenomics: "🥧 Tokenomics",
-    supply: "Total Supply:",
-    pay: "You pay", get: "You get",
-    guardNote: "Sifty Guard will cancel transaction if dev rugs while you buy.",
-    proBtn: "👑 Upgrade PRO - No Ads",
-    buyNow: "BUY NOW",
-    welcome: "Yo boss! Paste CA above, I will sift it. I check dev, LP, holder, and honeypot. If safe I say safe, if rug I will shout.",
-    btnWhy: "Why Safe?", btnWhen: "When to Sell?", btnDev: "Who is Dev?", btnRug: "Is it Rug?",
-    chatPlaceholder: "Ask Sifty...",
-    loginTitle: "Login first boss",
-    loginReason: "So Sifty can guard your transactions + unlimited scan",
-    loginGoogle: "Login with Google", loginX: "Login with X", later: "Later",
-    connectWallet: "Connect Wallet", connectSub: "Connect to Buy & Auto Monitor on SiftCoin",
-    limitTitle: "Free Limit Reached!", limitSub: "You used 3/3 free scans today. Login for unlimited scan, ads only 1x per 10x scan.",
-    limitLogin: "LOGIN - FREE, UNLIMITED", limitPro: "👑 GO PRO - No Ads",
-    badgeGuest: (n)=>`GUEST - Scans Left: ${n}/3`,
-    badgeMember: (n)=>`MEMBER - Unlimited | Ads per 10x (Scan: ${n})`,
-    badgePro: "👑 PRO - No Ads | Unlimited",
-    alertCA: "Paste CA first boss!",
-    scanning: "Sifting ",
-    balanceNot: "Not Connected"
-  },
-  ID: {
-    heroTitle: "SIFTY AI — Scanner Keamanan Memecoin Solana Kamu",
-    heroSub: "Analisa token secara instan untuk risiko. Didukung AI. Tetap aman sebelum kamu beli.",
-    chatQ: "Gue baru scan $PEPE2.0. Aman gak?",
-    chatA: "Risiko honeypot rendah • 92% likuiditas terkunci • Tidak ada mint mencurigakan • Distribusi holder sehat",
-    adTop: "PEPE2.0 listing di SiftCoin • +120% 24h • Lihat detail",
-    adMid: "Coba SiftCoin Pro: Analisa risiko lanjutan • Tanpa batas • Upgrade sekarang",
-    removeAds: "Hapus iklan",
-    login: "Login", signup: "Sign Up",
-    quick: "🔍 Quick Scanner",
-    scanBtn: "Scan Sekarang →",
-    scanSub: "Scan token Solana apa pun secara instan",
-    caPlaceholder: "Masukkan alamat token...",
-    holders: "Holders", liq: "Liquidity",
-    tokenomics: "🥧 Tokenomics",
-    supply: "Total Supply:",
-    pay: "Kamu bayar", get: "Kamu dapet",
-    guardNote: "Sifty Guard akan batalkan transaksi jika dev rug saat kamu beli.",
-    proBtn: "👑 Upgrade PRO - Tanpa Iklan",
-    buyNow: "BELI SEKARANG",
-    welcome: "Yo boz! Paste CA di atas, gue yang sift-in. Gue cek dev, LP, holder, sama honeypot. Kalau aman gue bilang aman, kalau rug gue teriakin.",
-    btnWhy: "Kenapa Aman?", btnWhen: "Kapan Jual?", btnDev: "Dev-nya Siapa?", btnRug: "Rug Gak?",
-    chatPlaceholder: "Tanya Sifty...",
-    loginTitle: "Login dulu boz",
-    loginReason: "Biar Sifty bisa jagain transaksi lu + scan unlimited",
-    loginGoogle: "Login with Google", loginX: "Login with X", later: "Nanti aja",
-    connectWallet: "Connect Wallet", connectSub: "Connect untuk Buy & Pantau Otomatis di SiftCoin",
-    limitTitle: "Jatah Gratis Abis!", limitSub: "Lu udah pake 3/3 scan gratis hari ini. Login biar bisa scan unlimited, iklan cuma 1x per 10x scan.",
-    limitLogin: "LOGIN - GRATIS, UNLIMITED", limitPro: "👑 LANGSUNG PRO - Tanpa Iklan",
-    badgeGuest: (n)=>`TAMU - Sisa Scan: ${n}/3`,
-    badgeMember: (n)=>`MEMBER - Unlimited | Iklan per 10x (Scan: ${n})`,
-    badgePro: "👑 PRO - No Ads | Unlimited",
-    alertCA: "Paste CA dulu boz!",
-    scanning: "Lagi nge-sift ",
-    balanceNot: "Belum Connect"
-  }
-};
-function setLang(l){
-  currentLang=l;
-  let T=LANG[l];
-  document.getElementById('langEN').className=l=='EN'?'gold px-3 py-1 rounded-full font-bold text-xs':'px-3 py-1 text-zinc-400 text-xs';
-  document.getElementById('langID').className=l=='ID'?'gold px-3 py-1 rounded-full font-bold text-xs':'px-3 py-1 text-zinc-400 text-xs';
-  document.getElementById('txtHeroTitle').innerText=T.heroTitle;
-  document.getElementById('txtHeroSub').innerText=T.heroSub;
-  document.getElementById('txtChatQ').innerText=T.chatQ;
-  document.getElementById('txtChatA').innerText=T.chatA;
-  document.getElementById('txtAdTop').innerText=T.adTop;
-  document.getElementById('txtAdMid').innerText=T.adMid;
-  document.getElementById('txtRemoveAds').innerText=T.removeAds;
-  document.getElementById('txtLogin').innerText=T.login;
-  document.getElementById('txtSignup').innerText=T.signup;
-  document.getElementById('txtQuick').innerText=T.quick;
-  document.getElementById('txtScanBtn').innerText=T.scanBtn;
-  document.getElementById('txtScanSub').innerText=T.scanSub;
-  document.getElementById('caInput').placeholder=T.caPlaceholder;
-  document.getElementById('txtHolders').innerText=T.holders;
-  document.getElementById('txtLiq').innerText=T.liq;
-  document.getElementById('txtTokenomics').innerText=T.tokenomics;
-  document.getElementById('txtSupply').innerText=T.supply;
-  document.getElementById('txtPay').innerText=T.pay;
-  document.getElementById('txtGet').innerText=T.get;
-  document.getElementById('txtGuardNote').innerText=T.guardNote;
-  document.getElementById('txtProBtn').innerText=T.proBtn;
-  document.getElementById('txtWelcome').innerText=T.welcome;
-  document.getElementById('btnWhy').innerText=T.btnWhy;
-  document.getElementById('btnWhen').innerText=T.btnWhen;
-  document.getElementById('btnDev').innerText=T.btnDev;
-  document.getElementById('btnRug').innerText=T.btnRug;
-  document.getElementById('chatInput').placeholder=T.chatPlaceholder;
-  document.getElementById('txtLoginTitle').innerText=T.loginTitle;
-  document.getElementById('loginReason').innerText=T.loginReason;
-  document.getElementById('txtLoginGoogle').innerText=T.loginGoogle;
-  document.getElementById('txtLoginX').innerText=T.loginX;
-  document.getElementById('txtLater').innerText=T.later;
-  document.getElementById('txtConnectWallet').innerText=T.connectWallet;
-  document.getElementById('txtConnectSub').innerText=T.connectSub;
-  document.getElementById('txtLimitTitle').innerText=T.limitTitle;
-  document.getElementById('txtLimitSub').innerText=T.limitSub;
-  document.getElementById('txtLimitLogin').innerText=T.limitLogin;
-  document.getElementById('txtLimitPro').innerText=T.limitPro;
-  if(!isConnected) document.getElementById('balanceText').innerText=T.balanceNot;
-  if(currentCoin.safe) document.getElementById('mainBuyBtn').innerText=T.buyNow;
-  updateBadge();
-}
-function openWallet(){document.getElementById('walletModal').classList.remove('hidden')}
-function closeWallet(){document.getElementById('walletModal').classList.add('hidden')}
-function openLogin(){document.getElementById('loginModal').classList.remove('hidden')}
-function closeLogin(){document.getElementById('loginModal').classList.add('hidden')}
-function openPricing(){document.getElementById('pricingModal').classList.remove('hidden')}
-function closePricing(){document.getElementById('pricingModal').classList.add('hidden')}
-function closeLimitToLogin(){document.getElementById('limitModal').classList.add('hidden');openLogin()}
-function closeLimitToPro(){document.getElementById('limitModal').classList.add('hidden');openPricing()}
-function fillCA(n){document.getElementById('caInput').value=n+'...';scanCoin()}
-function updateBadge(){let T=LANG[currentLang];let t=isPro?T.badgePro:isLogged?T.badgeMember(memberScan):T.badgeGuest(3-guestScan);document.getElementById('scanBadge').innerText=t}
-function scanCoin(){let input=document.getElementById('caInput').value.trim();if(!input){alert(LANG[currentLang].alertCA);return}if(!isLogged&&guestScan>=3){document.getElementById('limitModal').classList.remove('hidden');return}if(!isPro){if(!isLogged){showAd(()=>runScan(input));return}else{memberScan++;if(memberScan%10==0){showAd(()=>runScan(input));return}}}runScan(input)}
-function showAd(cb){document.getElementById('adModal').classList.remove('hidden');let s=5;document.getElementById('adTimer').innerText=s;document.getElementById('adCloseBtn').classList.add('hidden');let timer=setInterval(()=>{s--;document.getElementById('adTimer').innerText=s;if(s<=0){clearInterval(timer);document.getElementById('adCloseBtn').classList.remove('hidden')}},1000);window._adCb=cb}
-function closeAd(){document.getElementById('adModal').classList.add('hidden');if(window._adCb)window._adCb()}
-function runScan(input){
-  if(!isLogged)guestScan++;
-  addChat('Sifty:',LANG[currentLang].scanning+input+'... checking dev, LP, holder, honeypot...');
-  setTimeout(()=>{
-    let isScam=input.toLowerCase().includes('scam'); let isSift=input.toLowerCase().includes('sift');
-    if(isScam){currentCoin={name:'SCAM69',score:12,dev:42,lp:'$8k Not Locked',holders:'320',safe:false};document.getElementById('coinName').innerHTML='SCAM69 <span class="text-red-400 text-xs">● RUG RISK</span>';document.getElementById('coinScore').innerText='SIFT 12/100 RUG 🚨';document.getElementById('coinScore').className='text-red-400 font-bold';document.getElementById('coinMeta').innerText='Dev 42% • LP Not Locked';document.getElementById('coinHolders').innerText='320';document.getElementById('coinLP').innerText='$8k Not Locked';document.getElementById('coinLP').className='text-red-400 font-bold';addChat('Sifty:','SKIP BOSS! Score 12/100 🚨 Dev holds 42%, LP only $8k not locked. This is a classic rug pattern.');document.getElementById('mainBuyBtn').innerText='⚠️ STILL BUY (HIGH RISK)';document.getElementById('mainBuyBtn').className='w-full bg-red-600 font-black py-3.5 rounded-xl mt-4';}
-    else if(isSift){currentCoin={name:'$SIFT',score:95,dev:2,lp:'$250k Locked',holders:'25.000 ▲',safe:true};document.getElementById('coinName').innerHTML='$SIFT <span class="text-green-400 text-xs">● LIVE - OUR COIN</span>';document.getElementById('coinScore').innerText='SIFT 95/100 SAFE ✅';document.getElementById('coinScore').className='text-yellow-400 font-bold';document.getElementById('coinMeta').innerText='LP Locked • Dev 2%';document.getElementById('coinHolders').innerText='25.000 ▲';document.getElementById('coinLP').innerText='$250k Locked';document.getElementById('coinLP').className='text-green-400 font-bold';addChat('Sifty:','This is our own coin boss! Score 95/100 ✅ Dev only 2%, LP locked, 25,000 holders. Safest one!');document.getElementById('mainBuyBtn').innerText='BUY $SIFT NOW';document.getElementById('mainBuyBtn').className='w-full gold font-black py-3.5 rounded-xl mt-4';}
-    else{currentCoin={name:'PEPE2.0',score:88,dev:4,lp:'$128k Burned',holders:'12.400 ▲',safe:true};document.getElementById('coinName').innerHTML='PEPE2.0 <span class="text-green-400 text-xs">● LIVE</span>';document.getElementById('coinScore').innerText='SIFT 88/100 SAFE ✅';document.getElementById('coinScore').className='text-yellow-400 font-bold';document.getElementById('coinMeta').innerText='LP Burned • Dev 4%';document.getElementById('coinHolders').innerText='12.400 ▲';document.getElementById('coinLP').innerText='$128k Burned';document.getElementById('coinLP').className='text-green-400 font-bold';addChat('Sifty:','Safe boss, score 88/100 ✅ Dev only 4%, LP already burned. Holders 12,400 and still growing.');document.getElementById('mainBuyBtn').innerText=LANG[currentLang].buyNow;document.getElementById('mainBuyBtn').className='w-full gold font-black py-3.5 rounded-xl mt-4';}
-    updateBadge();
-  },1200);
-}
-function addChat(who,msg){let box=document.getElementById('chatBox');let d=document.createElement('div');d.className='chat-bubble p-3 rounded-xl text-sm flex gap-2';d.innerHTML='<img src="logo.png" class="w-6 h-6 rounded-full shrink-0"><span><b>'+who+'</b> '+msg+'</span>';box.appendChild(d);box.scrollTop=box.scrollHeight}
-async function callSifty(q){
+let LANG = 'EN';
+let LAST_CA = '';
+let LAST_COIN = '';
+
+function setLang(l){ LANG=l; document.getElementById('heroTitle').innerHTML = l==='ID' ? 'Sift Dulu<br><span>Sebelum Nge-Ape.</span>' : 'Sift Before<br><span>You Ape.</span>'; document.getElementById('heroSub').textContent = l==='ID' ? 'Paste CA. Deepseek sift cepet. Luna verifikasi. Lu dapet vonis akhir.' : 'Paste CA. Deepseek sifts fast. Luna verifies. You get the final verdict.'; }
+function fillCA(ca){ document.getElementById('caInput').value=ca; scanCoin(); }
+function copyCA(){ navigator.clipboard.writeText(LAST_CA); alert('CA copied!'); }
+function openDex(){ if(LAST_CA) window.open('https://dexscreener.com/solana/'+LAST_CA,'_blank'); }
+function askSifty(){ document.getElementById('chatInput').value = LANG==='ID' ? 'Jelasin coin '+LAST_COIN+' ini, aman apa scam?' : 'Explain this coin '+LAST_COIN+', is it safe or scam?'; document.getElementById('chatInput').focus(); }
+function fmt(n){ if(n==null||n===undefined) return '-'; if(n>=1e9) return '$'+(n/1e9).toFixed(2)+'B'; if(n>=1e6) return '$'+(n/1e6).toFixed(2)+'M'; if(n>=1e3) return '$'+(n/1e3).toFixed(1)+'K'; return '$'+Number(n).toFixed(6); }
+
+async function scanCoin(){
+  const ca = document.getElementById('caInput').value.trim();
+  if(!ca){ alert(LANG==='ID' ? 'Paste CA dulu boz!' : 'Paste CA first boss!'); return; }
+  LAST_CA = ca;
+  document.getElementById('scanBtn').disabled=true;
+  document.getElementById('scanLoading').style.display='block';
+  document.getElementById('result').style.display='none';
   try{
-    let r = await fetch('/.netlify/functions/chat',{method:'POST',headers:{'Content-Type':'application/json'},body: JSON.stringify({message:q, coin:currentCoin.name, lang:currentLang})});
-    let d = await r.json();
-    return d.reply || d.answer || d.text || null;
-  }catch(e){ return null; }
+    const res = await fetch('/.netlify/functions/chat', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ type:'scan', ca, lang: LANG })
+    });
+    const d = await res.json();
+    if(d.score===0 && !d.dex && !d.rug){ alert(d.reply); return; }
+    LAST_COIN = (d.dex?.symbol || '') + ' ' + (d.dex?.name || ca.slice(0,8));
+    document.getElementById('result').style.display='block';
+    document.getElementById('rName').textContent = d.dex?.name || 'Unknown Token';
+    document.getElementById('rSym').textContent = (d.dex?.symbol || '-') + ' • ' + ca.slice(0,8)+'...'+ca.slice(-4);
+    document.getElementById('rScore').textContent = d.score ?? '-';
+    document.getElementById('rScore').style.color = (d.score>=70?'#22c55e':d.score>=40?'#eab308':'#ef4444');
+    const v = document.getElementById('rVerdict'); v.textContent = d.verdict || 'CAUTION'; v.className='badge '+(d.verdict||'CAUTION');
+    document.getElementById('rReason').textContent = d.reason || d.reply || '-';
+    document.getElementById('rRoast').textContent = d.roast ? '🔥 '+d.roast : '';
+    document.getElementById('rPrice').textContent = d.dex?.price ? '$'+Number(d.dex.price).toFixed(6) : '-';
+    document.getElementById('rLiq').textContent = fmt(d.dex?.liquidity);
+    document.getElementById('rVol').textContent = fmt(d.dex?.volume24h);
+    document.getElementById('rMcap').textContent = fmt(d.dex?.marketCap || d.dex?.fdv);
+    document.getElementById('rDev').textContent = d.devRisk || '-';
+    document.getElementById('rLp').textContent = d.lpStatus || '-';
+    // Collab box
+    const deep = d.deepseek || {};
+    document.getElementById('deepText').textContent = `Score ${deep.score ?? '-'} | ${deep.verdict || '-'} | ${deep.quickNote || ''} | Red Flags: ${(deep.redFlags||[]).join(', ') || 'none'}`;
+    document.getElementById('lunaText').textContent = d.agreedWithDeepseek ? `Setuju sama Deepseek. Vonis akhir: ${d.verdict} (${d.score}/100).` : `KOREKSI Deepseek! Deepseek bilang ${deep.score} (${deep.verdict}), Luna bilang ${d.score} (${d.verdict}).`;
+    document.getElementById('deepNote').textContent = d.deepNote || '-';
+    document.getElementById('correction').textContent = d.correction || '-';
+  }catch(e){ alert('Scan error: '+e.message); }
+  finally{ document.getElementById('scanBtn').disabled=false; document.getElementById('scanLoading').style.display='none'; }
 }
-async function askSifty(q){
-  addChat('You:',q);
-  addChat('Sifty:','Sifting... ⏳');
-  let ans = await callSifty(q);
-  let box=document.getElementById('chatBox');
-  box.lastChild.remove();
-  addChat('Sifty:', ans || ('Let me check... overall this coin is '+(currentCoin.safe?'still safe':'dangerous')+', keep watching.'));
-}
+
 async function sendChat(){
-  let v=document.getElementById('chatInput').value;
-  if(!v) return;
-  addChat('You:',v);
-  document.getElementById('chatInput').value='';
-  addChat('Sifty:','Sifting... ⏳');
-  let ans = await callSifty(v);
-  let box=document.getElementById('chatBox');
-  box.lastChild.remove();
-  addChat('Sifty:', ans || ('Let me check... overall this coin is '+(currentCoin.safe?'still safe':'dangerous')+', keep watching.'));
+  const inp = document.getElementById('chatInput');
+  const msg = inp.value.trim(); if(!msg) return;
+  const box = document.getElementById('chatBox');
+  box.innerHTML += `<div class="msg me">${msg}</div>`;
+  inp.value=''; box.scrollTop=box.scrollHeight;
+  const loading = document.createElement('div'); loading.className='msg ai'; loading.textContent='Sifty lagi mikir...'; box.appendChild(loading);
+  try{
+    const res = await fetch('/.netlify/functions/chat', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ type:'chat', message: msg, coin: LAST_COIN, lang: LANG }) });
+    const d = await res.json();
+    loading.textContent = d.reply || 'Error bro.';
+  }catch(e){ loading.textContent='Error: '+e.message; }
+  box.scrollTop=box.scrollHeight;
 }
-function setTab(t){mode=t;document.getElementById('buyTab').className=t=='buy'?'flex-1 gold rounded-full py-2 font-bold text-sm':'flex-1 py-2 font-bold text-sm text-zinc-400';document.getElementById('sellTab').className=t=='sell'?'flex-1 bg-red-500 rounded-full py-2 font-bold text-sm':'flex-1 py-2 font-bold text-sm text-zinc-400';if(currentCoin.safe)document.getElementById('mainBuyBtn').innerText=t=='buy'?LANG[currentLang].buyNow:'SELL NOW'}
-function setAmount(a){document.getElementById('payAmount').innerText=a;document.getElementById('getAmount').innerText='~'+(a*2380000).toLocaleString('en-US')+' PEPE2.0'}
-function handleBuy(){if(!currentCoin.safe){if(!confirm('Sifty does not recommend buying, score 12/100 RUG. Continue anyway?'))return}if(!isLogged){openLogin();return}if(!isConnected){openWallet();return}addChat('Sifty:','Done! You bought '+document.getElementById('payAmount').innerText+' SOL '+currentCoin.name+'! I will keep watching it.');alert('Transaction success (Demo)!')}
-function doLogin(){isLogged=true;closeLogin();updateBadge();document.getElementById('buyPanel').classList.remove('hidden');openWallet()}
-function connect(name){isConnected=true;closeWallet();document.getElementById('balanceText').innerText='2.5 SOL • '+name;addChat('Sifty:','Connected '+name+'! Ready to buy '+currentCoin.name+'?')}
-function buyPro(){isPro=true;closePricing();updateBadge();document.getElementById('guardText').innerText='ON ✅ (PRO)';alert('Congrats! You are PRO 👑 No ads + Sifty Guard ON.')}
-setLang('EN');
-updateBadge();
+document.getElementById('chatInput').addEventListener('keydown', e=>{ if(e.key==='Enter') sendChat(); });
+document.getElementById('caInput').addEventListener('keydown', e=>{ if(e.key==='Enter') scanCoin(); });
 </script>
 </body>
 </html>
