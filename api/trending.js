@@ -1,40 +1,76 @@
-// api/trending.js - TRENDING JUJUR, multi-source, NO FAKE
+// api/trending.js - SiftCoin Trending - Robust version
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Cache-Control', 's-maxage=60, stale-while-revalidate=30');
+  res.setHeader('Cache-Control', 's-maxage=60, stale-while-revalidate=120');
   if (req.method === 'OPTIONS') return res.status(200).end();
-  const seen = new Map(); const errors = [];
-  const add = (ca, sym, name, source, extra={}) => {
-    if (!ca || !/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(ca)) return;
-    if (seen.has(ca)) return;
-    seen.set(ca, { ca, sym: String(sym||'').toUpperCase().slice(0,12), name: name||'', source, ...extra });
+
+  const out = new Map();
+  const sources = [];
+
+  const add = (ca, sym, name, priceUsd, change24h, source) => {
+    if (!ca || ca.length < 32 || ca.length > 44) return;
+    if (ca === 'So11111111111111111111111111111111111111112') return;
+    if (!out.has(ca)) out.set(ca, { ca, sym: (sym || ca.slice(0,4)).toUpperCase().slice(0,12), name: name || sym || 'Unknown', priceUsd: priceUsd || 0, change24h: change24h ?? null, source });
   };
+
+  // 1. DexScreener - boosted tokens Solana (paling stabil)
   try {
-    const r = await fetch('https://api.geckoterminal.com/api/v2/networks/solana/trending_pools?page=1', { headers: { accept: 'application/json' } });
-    if (!r.ok) throw new Error('gecko '+r.status);
-    const j = await r.json();
-    for (const p of (j.data||[]).slice(0,10)) {
-      const a = p.attributes; const base = p.relationships?.base_token?.data?.id?.split('_')[1];
-      if (base) add(base, a?.name?.split(' / ')[0]||'', a?.name||'', 'GeckoTerminal', { pool: a?.address });
+    const r = await fetch('https://api.dexscreener.com/token-boosts/top/v1', { headers: { 'User-Agent': 'SiftCoin/1.0' } });
+    if (r.ok) {
+      const j = await r.json();
+      let n = 0;
+      for (const t of Array.isArray(j) ? j : []) {
+        if (t.chainId !== 'solana') continue;
+        add(t.tokenAddress, t.symbol || t.tokenAddress, t.name || t.symbol, null, null, 'DexScreener');
+        if (++n >= 12) break;
+      }
+      if (n > 0) sources.push('DexScreener');
     }
-  } catch(e){ errors.push('GeckoTerminal: '+e.message); }
-  try {
-    const r = await fetch('https://api.dexscreener.com/token-profiles/latest/v1');
-    if (!r.ok) throw new Error('dex '+r.status);
-    const j = await r.json();
-    for (const c of (Array.isArray(j)?j:[]).filter(x=>x.chainId==='solana').slice(0,10)) add(c.tokenAddress, c.symbol, c.name, 'DexScreener');
-  } catch(e){ errors.push('DexScreener: '+e.message); }
-  try {
-    const r = await fetch('https://frontend-api-v2.pump.fun/coins?offset=0&limit=10&sort=created_timestamp&order=DESC&includeNsfw=false', { headers: { accept: '*/*' } });
-    if (r.ok) { const j = await r.json(); for (const c of (Array.isArray(j)?j:[]).slice(0,10)) add(c.mint, c.symbol, c.name, 'Pump.fun', { isPump: true }); }
-    else throw new Error('pump '+r.status);
-  } catch(e){ errors.push('Pump.fun: '+e.message); }
-  const list = [...seen.values()].slice(0,12);
-  if (!list.length) return res.status(502).json({ ok:false, list:[], errors, message: 'All trending sources down' });
-  try {
-    const cas = list.map(x=>x.ca).join(','); const r = await fetch('https://api.dexscreener.com/latest/dex/tokens/'+cas); const j = await r.json(); const map = {};
-    for (const p of (j.pairs||[])) if (!map[p.baseToken.address]) map[p.baseToken.address]=p;
-    for (const c of list) { const p = map[c.ca]; if (p) { c.priceUsd = p.priceUsd; c.change24h = p.priceChange?.h24; c.marketCap = p.marketCap; c.volume24h = p.volume?.h24; } }
-  } catch(e){}
-  return res.status(200).json({ ok:true, list, sources: [...new Set(list.map(x=>x.source))], errors });
+  } catch(e) {}
+
+  // 2. GeckoTerminal - trending pools Solana
+  if (out.size < 8) {
+    try {
+      const r = await fetch('https://api.geckoterminal.com/api/v2/networks/solana/trending_pools?include=base_token&page=1', { headers: { accept: 'application/json', 'User-Agent': 'SiftCoin/1.0' } });
+      if (r.ok) {
+        const j = await r.json();
+        const pools = j?.data || [];
+        const inc = j?.included || [];
+        const tokMap = {};
+        for (const t of inc) if (t.type === 'token') tokMap[t.id] = t.attributes;
+        let n = 0;
+        for (const p of pools) {
+          const a = p.attributes || {};
+          const rel = p.relationships?.base_token?.data?.id;
+          const tok = tokMap[rel] || {};
+          const ca = a.address || tok.address;
+          add(ca, tok.symbol || a.name, tok.name || a.name, parseFloat(a.base_token_price_usd || 0), parseFloat(a.price_change_percentage?.h24 || 0), 'GeckoTerminal');
+          if (++n >= 12) break;
+        }
+        if (n > 0 && !sources.includes('GeckoTerminal')) sources.push('GeckoTerminal');
+      }
+    } catch(e) {}
+  }
+
+  // 3. DexScreener search - fallback terakhir, cari pair Solana volume gede
+  if (out.size < 6) {
+    try {
+      const r = await fetch('https://api.dexscreener.com/latest/dex/search?q=solana', { headers: { 'User-Agent': 'SiftCoin/1.0' } });
+      if (r.ok) {
+        const j = await r.json();
+        let n = 0;
+        for (const pair of (j?.pairs || []).slice(0, 30)) {
+          if (pair.chainId !== 'solana') continue;
+          add(pair.baseToken?.address, pair.baseToken?.symbol, pair.baseToken?.name, parseFloat(pair.priceUsd || 0), parseFloat(pair.priceChange?.h24 || 0), 'DexScreener');
+          if (++n >= 10) break;
+        }
+        if (n > 0 && !sources.includes('DexScreener')) sources.push('DexScreener');
+      }
+    } catch(e) {}
+  }
+
+  const list = [...out.values()].slice(0, 12);
+  if (!list.length) return res.status(200).json({ ok: false, message: 'All trending sources down', list: [], sources: [] });
+
+  return res.status(200).json({ ok: true, list, sources });
 }
