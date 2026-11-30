@@ -65,6 +65,11 @@
     <div id="aiPanel-hunter" class="hidden mt-3 space-y-2"><p class="text-xs text-zinc-400" data-i="hunterDesc">Hunter scans new coins from Trending, filters the anti-rug ones.</p><button onclick="runHunter()" class="w-full gold font-bold py-2.5 rounded-lg text-sm" data-i="hunterBtn">Find Good Coins (PRO)</button><div id="hunterOut" class="text-sm text-zinc-300 bg-zinc-900 border border-zinc-800 rounded-xl p-3 hidden"></div></div>
     <div id="aiPanel-watchdog" class="hidden mt-3 space-y-2"><p class="text-xs text-zinc-400" data-i="watchdogDesc">Watchdog monitors the last coin you scanned.</p><button onclick="runWatchdog()" class="w-full gold font-bold py-2.5 rounded-lg text-sm" data-i="watchdogBtn">Check Changes (PRO)</button><div id="watchOut" class="text-sm text-zinc-300 bg-zinc-900 border border-zinc-800 rounded-xl p-3 hidden"></div></div>
   </div>
+    <footer class="border-t border-zinc-800 mt-10 pt-6 pb-4 text-center">
+    <p class="text-xs text-zinc-500">© <span id="footerYear">2026</span> SiftCoin — Sifty AI</p>
+    <p class="text-[11px] text-zinc-600 mt-1">Scanner Risiko Memecoin Solana • Not financial advice. DYOR.</p>
+  </footer>
+</main>
 </main>
 <!-- PRO COMING SOON MODAL - NO PAYMENT, NO PAYPAL, NO QRIS -->
 <div id="pricingModal" class="hidden fixed inset-0 bg-black/80 z-[60] flex items-center justify-center px-4"><div class="card p-5 w-full max-w-md max-h-[90vh] overflow-y-auto"><div class="flex justify-between items-center"><b id="pricingTitle">👑 SIFTY PRO — Coming Soon</b><button onclick="closePricing()" class="text-zinc-400 text-xl">✕</button></div>
@@ -163,8 +168,9 @@ async function connectGeneric(name){ const providers={phantom:window.solana?.isP
 async function disconnectWallet(){ try{ if(walletName==='phantom'&&window.solana) await window.solana.disconnect(); }catch(e){} walletAddr=null; walletName=''; updateWalletUI(); }
 function openJupiter(mint){ if(!session) return openLogin('login'); if(!window.Jupiter){ alert(t('jupWait')); return; } try{ window.Jupiter.close(); }catch(e){} window.Jupiter.init({ displayMode:'modal', formProps: mint?{initialInputMint:SOL,initialOutputMint:mint}:{initialInputMint:SOL,initialOutputMint:SOL}, onSuccess:({txid})=>addChat('Sifty',t('swapOk')+'https://solscan.io/tx/'+txid), onSwapError:()=>addChat('Sifty',t('swapErr')) }); }
 function openAd(){ const m=$('adModal'); m.classList.remove('hidden'); let s=5; const btn=$('adClose'); btn.disabled=true; btn.textContent='Please wait '+s+'s'; clearInterval(adTimer); adTimer=setInterval(()=>{ s--; if(s<=0){ clearInterval(adTimer); btn.disabled=false; btn.textContent='Close Ad'; } else btn.textContent='Please wait '+s+'s'; },1000); }
-function closeAd(){ $('adModal').classList.add('hidden'); clearInterval(adTimer); }
-document.addEventListener('DOMContentLoaded',()=>{ setLang('EN'); addChat('Sifty',t('hello')); renderQuick(); updateProUI(); updateProPrices(); if(location.hash.includes('reset')||location.hash.includes('type=recovery')) openLogin('newpass'); if(sb){ sb.auth.onAuthStateChange(()=>refreshSession()); refreshSession(); } else refreshUI(); loadTrending(); });
+function closeAd(){ $('adModal').classList.add('hidden'); clearInterval(adTimer); } 
+  document.addEventListener('DOMContentLoaded',()=>{ setLang('EN');
+  const fy=$('footerYear'); if(fy) fy.textContent=new Date().getFullYear(); addChat('Sifty',t('hello')); renderQuick(); updateProUI(); updateProPrices(); if(location.hash.includes('reset')||location.hash.includes('type=recovery')) openLogin('newpass'); if(sb){ sb.auth.onAuthStateChange(()=>refreshSession()); refreshSession(); } else refreshUI(); loadTrending(); });
 </script>
 </body>
 </html>
