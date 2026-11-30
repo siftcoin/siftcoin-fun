@@ -20,6 +20,7 @@
   .detail-row{display:flex;gap:8px;padding:8px 0;border-bottom:1px solid #262626;font-size:13px}
   .hype-hot{background:#ef4444;color:#fff}.hype-warm{background:#f59e0b;color:#000}.hype-cold{background:#3f3f46;color:#d4d4d4}
   .trend-row{cursor:pointer}.trend-row:hover{background:#1f1f1f}.trend-panel{display:none}.trend-panel.show{display:block}
+  .sifty-logo{width:24px;height:24px;border-radius:9999px;object-fit:cover;border:1px solid rgba(255,213,0,.4);flex-shrink:0}
 </style>
 </head>
 <body>
@@ -34,14 +35,20 @@
   </div>
 </header>
 <main class="max-w-6xl mx-auto px-4 pt-6 pb-10">
+  <!-- 1. HERO / LOGO ANJING KE-2 -->
   <div class="grid md:grid-cols-2 gap-8 items-center">
     <div class="flex justify-center"><img src="logo.png" class="w-[240px] h-[240px] md:w-[340px] md:h-[340px] rounded-full object-cover shadow-[0_0_80px_#FFD50044] border-4 border-yellow-400/20" alt="SiftCoin Logo"></div>
     <div><h1 class="text-4xl md:text-5xl font-black leading-tight" data-i="h1">SIFTY AI — Your Solana Memecoin Risk Scanner</h1><p class="text-zinc-400 mt-3" data-i="sub">Paste a token address. Sifty checks on-chain risk signals and explains them in plain words. Not financial advice.</p>
-      <div class="card p-4 mt-5"><div class="flex justify-between items-center"><b class="flex items-center gap-2"><img src="logo.png" class="w-6 h-6 rounded-full" alt=""> SIFTY AI</b><span class="text-[11px] bg-zinc-800 text-zinc-300 px-2 py-0.5 rounded-full" data-i="example">EXAMPLE ONLY</span></div><div class="flex flex-col md:flex-row gap-3 mt-3"><div class="flex-1 bg-zinc-800 rounded-xl p-3 text-sm" data-i="exQ">I just scanned a new coin. Is it risky?</div><div class="flex-1 bg-yellow-400 text-black rounded-xl p-3"><b class="text-sm" data-i="exA">Example: Score 82/100 — LOW RISK</b><p class="text-xs mt-1" data-i="exB">Mint authority revoked • LP mostly locked • No big warnings. Low risk is not a guarantee.</p></div></div></div>
+      <div class="card p-4 mt-5"><div class="flex justify-between items-center"><b class="flex items-center gap-2"><img src="logo.png" class="sifty-logo" alt=""> SIFTY AI</b><span class="text-[11px] bg-zinc-800 text-zinc-300 px-2 py-0.5 rounded-full" data-i="example">EXAMPLE ONLY</span></div><div class="flex flex-col md:flex-row gap-3 mt-3"><div class="flex-1 bg-zinc-800 rounded-xl p-3 text-sm" data-i="exQ">I just scanned a new coin. Is it risky?</div><div class="flex-1 bg-yellow-400 text-black rounded-xl p-3"><b class="text-sm" data-i="exA">Example: Score 82/100 — LOW RISK</b><p class="text-xs mt-1" data-i="exB">Mint authority revoked • LP mostly locked • No big warnings. Low risk is not a guarantee.</p></div></div></div>
     </div>
   </div>
-  <div class="grid md:grid-cols-3 gap-4 mt-8">
-    <div class="md:col-span-2 space-y-4">
+
+  <!-- 2. TRENDING - PALING ATAS, FULL LEBAR -->
+  <div class="card p-4 mt-8"><div class="flex items-center justify-between"><b class="text-lg" data-i="trendTitle">🔥 Trending on Solana</b><span class="text-[11px] bg-zinc-800 px-2 py-1 rounded-full text-zinc-400" id="trendStatus">Live</span></div><p id="trendSourceNote" class="text-[11px] text-zinc-500 mt-1">Live from GeckoTerminal + DexScreener + Pump.fun</p><div id="trendList" class="mt-4 divide-y divide-zinc-800"></div><button onclick="loadTrending()" class="w-full mt-3 bg-zinc-800 hover:bg-zinc-700 py-2 rounded-full text-xs font-bold">🔄 Refresh Trending</button></div>
+
+  <!-- 3. QUICK SCAN + HASIL SCAN - SEBELAHAN -->
+  <div class="grid md:grid-cols-3 gap-4 mt-4">
+    <div class="md:col-span-2">
       <div class="card p-4">
         <div class="flex justify-between gap-3"><div><b id="coinName">—</b><p class="text-xs text-zinc-400"><span id="coinPrice">—</span> <span id="coinChange"></span></p></div><div class="text-right"><b id="coinScore" class="text-zinc-400">—</b><p class="text-xs text-zinc-400" id="coinMeta"></p><p class="text-[11px] text-zinc-500 mt-1" id="dataSourceLabel"></p></div></div>
         <p id="emptyHint" class="text-sm text-zinc-400 mt-4" data-i="emptyHint"></p><div id="checks" class="mt-4 space-y-2 text-sm"></div>
@@ -50,14 +57,14 @@
         <div class="grid grid-cols-3 text-center text-xs mt-4"><div><p class="text-zinc-400" data-i="holders"></p><b id="coinHolders">—</b></div><div><p class="text-zinc-400" data-i="vol"></p><b id="coinVolume">—</b></div><div><p class="text-zinc-400" data-i="liq"></p><b id="coinLP">—</b></div></div>
         <div id="detailTabs" class="hidden mt-4 border-t border-zinc-800 pt-4"><div class="flex gap-2 overflow-x-auto pb-1" id="detailTabBtns"><button class="detail-tab active" data-tab="chart" onclick="showDetailTab('chart')">📊 Chart</button><button class="detail-tab" data-tab="holders" onclick="showDetailTab('holders')">👥 Holders</button><button class="detail-tab" data-tab="lp" onclick="showDetailTab('lp')">💧 LP Lock</button><button class="detail-tab" data-tab="mint" onclick="showDetailTab('mint')">🔒 Mint/Freeze</button><button class="detail-tab" data-tab="dev" onclick="showDetailTab('dev')">👨‍💻 Dev</button></div><div id="detailPanel" class="mt-3"></div></div>
       </div>
-      <div class="card p-4"><b class="flex items-center gap-2"><img src="logo.png" class="w-6 h-6 rounded-full" alt=""> Sifty AI - Chat</b><div id="chatBox" class="mt-3 space-y-3 max-h-72 overflow-y-auto" aria-live="polite"></div><div class="flex gap-2 mt-3 text-xs flex-wrap" id="quick"></div><div class="flex gap-2 mt-2"><input id="chatInput" maxlength="500" class="flex-1 bg-zinc-900 border border-zinc-700 rounded-full px-4 py-2 text-sm outline-none" data-ip="chatPh" aria-label="Chat"><button onclick="sendChat()" class="gold px-4 rounded-full font-bold">➤</button></div></div>
-      <div class="card p-4"><div class="flex items-center justify-between"><b class="text-lg" data-i="trendTitle">🔥 Trending on Solana</b><span class="text-[11px] bg-zinc-800 px-2 py-1 rounded-full text-zinc-400" id="trendStatus">Live</span></div><p id="trendSourceNote" class="text-[11px] text-zinc-500 mt-1">Live from GeckoTerminal + DexScreener + Pump.fun</p><div id="trendList" class="mt-4 divide-y divide-zinc-800"></div><button onclick="loadTrending()" class="w-full mt-3 bg-zinc-800 hover:bg-zinc-700 py-2 rounded-full text-xs font-bold">🔄 Refresh Trending</button></div>
     </div>
     <div class="space-y-4"><div class="card p-5"><b class="text-lg" data-i="scanTitle"></b><div class="relative mt-4"><input id="caInput" class="w-full bg-zinc-800 rounded-lg px-4 pr-10 py-3 text-sm outline-none" data-ip="caPh" autocomplete="off" spellcheck="false"><button id="clearCaBtn" onclick="clearCA()" class="hidden absolute right-2 top-1/2 -translate-y-1/2 bg-zinc-700 w-6 h-6 rounded-full text-xs">✕</button></div><button onclick="scanCoin()" class="w-full gold font-bold py-3 rounded-lg mt-3" id="scanBtn"></button><p id="scanLoading" class="hidden text-xs text-yellow-300 mt-3 text-center" data-i="loading"></p></div>
       <div id="proCard" class="card p-5 border-yellow-400/40 hidden"><b class="text-lg">👑 SIFTY PRO</b><p class="text-xs text-zinc-400 mt-1" data-i="proDesc">Unlock 3 Premium AI + Unlimited Scan</p><div class="mt-3 bg-yellow-400 text-black rounded-xl p-3 text-center"><b class="text-2xl" id="proPriceMain">$3.99<span class="text-sm" id="proPerMonth">/month</span></b><p class="text-[11px]" id="proTagline">About 2 coffees. One saved rug pays for it.</p><span class="inline-block mt-2 bg-black text-yellow-300 text-[11px] font-bold px-2 py-1 rounded-full" id="proComingSoonBadge">COMING SOON</span></div><div class="text-xs text-zinc-300 mt-3 space-y-1"><p>✅ Unlimited Scan</p><p>✅ Compare 2 Coins</p><p>✅ Hunter — Find Good Coins</p><p>✅ Watchdog — Monitor 24/7</p></div><button onclick="openPricing()" class="w-full bg-zinc-700 text-zinc-300 font-bold py-2.5 rounded-lg text-sm mt-3 cursor-not-allowed" id="proUpgradeBtn">🔒 PRO — Coming Soon</button><p class="text-[11px] text-zinc-500 text-center mt-2" id="proPlansText">$9.99 / 3 Months • $29.99 / Year</p><p class="text-[11px] text-zinc-500 text-center" id="proPayNote">Payment Coming Soon</p></div>
     </div>
   </div>
-  <div class="card p-4 mt-4"><div class="flex flex-wrap items-center justify-between gap-2"><b class="text-lg">🤖 Sifty AI</b><span id="aiStatus" class="text-[11px] bg-zinc-800 px-2 py-1 rounded-full text-zinc-400">2 AI Active</span></div>
+
+  <!-- 4. SIFTY AI - FULL LEBAR -->
+  <div class="card p-4 mt-4"><div class="flex flex-wrap items-center justify-between gap-2"><b class="flex items-center gap-2 text-lg"><img src="logo.png" class="sifty-logo" alt=""> Sifty AI</b><span id="aiStatus" class="text-[11px] bg-zinc-800 px-2 py-1 rounded-full text-zinc-400">2 AI Active</span></div>
     <div class="flex gap-2 overflow-x-auto pb-1 mt-4" id="aiTabs"><button onclick="switchAI('scanner')" id="aiBtn-scanner" class="detail-tab active">🔍 Scanner</button><button onclick="switchAI('penjelas')" id="aiBtn-penjelas" class="detail-tab">💬 Explainer</button><button onclick="switchAI('compare')" id="aiBtn-compare" class="detail-tab hidden">⚖️ Comparator 🔒 PRO</button><button onclick="switchAI('hunter')" id="aiBtn-hunter" class="detail-tab hidden">🎯 Hunter 🔒 PRO</button><button onclick="switchAI('watchdog')" id="aiBtn-watchdog" class="detail-tab hidden">🐶 Watchdog 🔒 PRO</button></div>
     <p id="proTeaser" class="text-[11px] text-zinc-500 mt-2" data-i="proTeaser">Log in to unlock more Sifty AI. 👀</p><p id="proUnlocked" class="hidden text-[11px] text-green-400 mt-2" data-i="proUnlocked">✨ 3 Premium AI Unlocked — Welcome to Sifty PRO!</p>
     <div id="aiPanel-scanner" class="mt-3"><p class="text-xs text-zinc-400" data-i="scannerDesc">Scanner is running. Paste a CA above, hit Scan.</p><div id="liveBox" class="hidden mt-3 bg-zinc-900 border border-zinc-800 rounded-xl p-3"><div class="flex justify-between"><b class="text-sm">📺 LIVE SCREEN</b><span class="text-[11px] text-green-400">● LIVE</span></div><p class="text-2xl font-black mt-1"><span id="livePrice">—</span> <span id="liveChg" class="text-sm"></span></p><p class="text-xs text-zinc-400 mt-1" id="liveMeta">—</p><p class="text-xs text-yellow-300 mt-2" id="liveNarrative">—</p></div></div>
@@ -65,6 +72,10 @@
     <div id="aiPanel-hunter" class="hidden mt-3 space-y-2"><p class="text-xs text-zinc-400" data-i="hunterDesc">Hunter scans new coins from Trending, filters the anti-rug ones.</p><button onclick="runHunter()" class="w-full gold font-bold py-2.5 rounded-lg text-sm" data-i="hunterBtn">Find Good Coins (PRO)</button><div id="hunterOut" class="text-sm text-zinc-300 bg-zinc-900 border border-zinc-800 rounded-xl p-3 hidden"></div></div>
     <div id="aiPanel-watchdog" class="hidden mt-3 space-y-2"><p class="text-xs text-zinc-400" data-i="watchdogDesc">Watchdog monitors the last coin you scanned.</p><button onclick="runWatchdog()" class="w-full gold font-bold py-2.5 rounded-lg text-sm" data-i="watchdogBtn">Check Changes (PRO)</button><div id="watchOut" class="text-sm text-zinc-300 bg-zinc-900 border border-zinc-800 rounded-xl p-3 hidden"></div></div>
   </div>
+
+  <!-- 5. SIFTY CHAT - PALING BAWAH, FULL LEBAR -->
+  <div class="card p-4 mt-4"><b class="flex items-center gap-2"><img src="logo.png" class="sifty-logo" alt=""> Sifty AI - Chat</b><div id="chatBox" class="mt-3 space-y-3 max-h-72 overflow-y-auto" aria-live="polite"></div><div class="flex gap-2 mt-3 text-xs flex-wrap" id="quick"></div><div class="flex gap-2 mt-2"><input id="chatInput" maxlength="500" class="flex-1 bg-zinc-900 border border-zinc-700 rounded-full px-4 py-2 text-sm outline-none" data-ip="chatPh" aria-label="Chat"><button onclick="sendChat()" class="gold px-4 rounded-full font-bold">➤</button></div></div>
+
     <footer class="border-t border-zinc-800 mt-10 pt-6 pb-4 text-center">
     <p class="text-xs text-zinc-500">© <span id="footerYear">2026</span> SiftCoin — Sifty AI</p>
     <p id="footerSub" class="text-[11px] text-zinc-600 mt-1">Solana Memecoin Risk Scanner • Not financial advice. DYOR.</p>
