@@ -35,18 +35,13 @@
   </div>
 </header>
 <main class="max-w-6xl mx-auto px-4 pt-6 pb-10">
-  <!-- 1. HERO / LOGO ANJING KE-2 -->
   <div class="grid md:grid-cols-2 gap-8 items-center">
     <div class="flex justify-center"><img src="logo.png" class="w-[240px] h-[240px] md:w-[340px] md:h-[340px] rounded-full object-cover shadow-[0_0_80px_#FFD50044] border-4 border-yellow-400/20" alt="SiftCoin Logo"></div>
     <div><h1 class="text-4xl md:text-5xl font-black leading-tight" data-i="h1">SIFTY AI — Your Solana Memecoin Risk Scanner</h1><p class="text-zinc-400 mt-3" data-i="sub">Paste a token address. Sifty checks on-chain risk signals and explains them in plain words. Not financial advice.</p>
       <div class="card p-4 mt-5"><div class="flex justify-between items-center"><b class="flex items-center gap-2"><img src="logo.png" class="sifty-logo" alt=""> SIFTY AI</b><span class="text-[11px] bg-zinc-800 text-zinc-300 px-2 py-0.5 rounded-full" data-i="example">EXAMPLE ONLY</span></div><div class="flex flex-col md:flex-row gap-3 mt-3"><div class="flex-1 bg-zinc-800 rounded-xl p-3 text-sm" data-i="exQ">I just scanned a new coin. Is it risky?</div><div class="flex-1 bg-yellow-400 text-black rounded-xl p-3"><b class="text-sm" data-i="exA">Example: Score 82/100 — LOW RISK</b><p class="text-xs mt-1" data-i="exB">Mint authority revoked • LP mostly locked • No big warnings. Low risk is not a guarantee.</p></div></div></div>
     </div>
   </div>
-
-  <!-- 2. TRENDING - PALING ATAS, FULL LEBAR -->
   <div class="card p-4 mt-8"><div class="flex items-center justify-between"><b class="text-lg" data-i="trendTitle">🔥 Trending on Solana</b><span class="text-[11px] bg-zinc-800 px-2 py-1 rounded-full text-zinc-400" id="trendStatus">Live</span></div><p id="trendSourceNote" class="text-[11px] text-zinc-500 mt-1">Live from GeckoTerminal + DexScreener + Pump.fun</p><div id="trendList" class="mt-4 divide-y divide-zinc-800"></div><button onclick="loadTrending()" class="w-full mt-3 bg-zinc-800 hover:bg-zinc-700 py-2 rounded-full text-xs font-bold">🔄 Refresh Trending</button></div>
-
-  <!-- 3. QUICK SCAN + HASIL SCAN - SEBELAHAN -->
   <div class="grid md:grid-cols-3 gap-4 mt-4">
     <div class="md:col-span-2">
       <div class="card p-4">
@@ -62,8 +57,6 @@
       <div id="proCard" class="card p-5 border-yellow-400/40 hidden"><b class="text-lg">👑 SIFTY PRO</b><p class="text-xs text-zinc-400 mt-1" data-i="proDesc">Unlock 3 Premium AI + Unlimited Scan</p><div class="mt-3 bg-yellow-400 text-black rounded-xl p-3 text-center"><b class="text-2xl" id="proPriceMain">$3.99<span class="text-sm" id="proPerMonth">/month</span></b><p class="text-[11px]" id="proTagline">About 2 coffees. One saved rug pays for it.</p><span class="inline-block mt-2 bg-black text-yellow-300 text-[11px] font-bold px-2 py-1 rounded-full" id="proComingSoonBadge">COMING SOON</span></div><div class="text-xs text-zinc-300 mt-3 space-y-1"><p>✅ Unlimited Scan</p><p>✅ Compare 2 Coins</p><p>✅ Hunter — Find Good Coins</p><p>✅ Watchdog — Monitor 24/7</p></div><button onclick="openPricing()" class="w-full bg-zinc-700 text-zinc-300 font-bold py-2.5 rounded-lg text-sm mt-3 cursor-not-allowed" id="proUpgradeBtn">🔒 PRO — Coming Soon</button><p class="text-[11px] text-zinc-500 text-center mt-2" id="proPlansText">$9.99 / 3 Months • $29.99 / Year</p><p class="text-[11px] text-zinc-500 text-center" id="proPayNote">Payment Coming Soon</p></div>
     </div>
   </div>
-
-  <!-- 4. SIFTY AI - FULL LEBAR -->
   <div class="card p-4 mt-4"><div class="flex flex-wrap items-center justify-between gap-2"><b class="flex items-center gap-2 text-lg"><img src="logo.png" class="sifty-logo" alt=""> Sifty AI</b><span id="aiStatus" class="text-[11px] bg-zinc-800 px-2 py-1 rounded-full text-zinc-400">2 AI Active</span></div>
     <div class="flex gap-2 overflow-x-auto pb-1 mt-4" id="aiTabs"><button onclick="switchAI('scanner')" id="aiBtn-scanner" class="detail-tab active">🔍 Scanner</button><button onclick="switchAI('penjelas')" id="aiBtn-penjelas" class="detail-tab">💬 Explainer</button><button onclick="switchAI('compare')" id="aiBtn-compare" class="detail-tab hidden">⚖️ Comparator 🔒 PRO</button><button onclick="switchAI('hunter')" id="aiBtn-hunter" class="detail-tab hidden">🎯 Hunter 🔒 PRO</button><button onclick="switchAI('watchdog')" id="aiBtn-watchdog" class="detail-tab hidden">🐶 Watchdog 🔒 PRO</button></div>
     <p id="proTeaser" class="text-[11px] text-zinc-500 mt-2" data-i="proTeaser">Log in to unlock more Sifty AI. 👀</p><p id="proUnlocked" class="hidden text-[11px] text-green-400 mt-2" data-i="proUnlocked">✨ 3 Premium AI Unlocked — Welcome to Sifty PRO!</p>
@@ -72,16 +65,12 @@
     <div id="aiPanel-hunter" class="hidden mt-3 space-y-2"><p class="text-xs text-zinc-400" data-i="hunterDesc">Hunter scans new coins from Trending, filters the anti-rug ones.</p><button onclick="runHunter()" class="w-full gold font-bold py-2.5 rounded-lg text-sm" data-i="hunterBtn">Find Good Coins (PRO)</button><div id="hunterOut" class="text-sm text-zinc-300 bg-zinc-900 border border-zinc-800 rounded-xl p-3 hidden"></div></div>
     <div id="aiPanel-watchdog" class="hidden mt-3 space-y-2"><p class="text-xs text-zinc-400" data-i="watchdogDesc">Watchdog monitors the last coin you scanned.</p><button onclick="runWatchdog()" class="w-full gold font-bold py-2.5 rounded-lg text-sm" data-i="watchdogBtn">Check Changes (PRO)</button><div id="watchOut" class="text-sm text-zinc-300 bg-zinc-900 border border-zinc-800 rounded-xl p-3 hidden"></div></div>
   </div>
-
-  <!-- 5. SIFTY CHAT - PALING BAWAH, FULL LEBAR -->
   <div class="card p-4 mt-4"><b class="flex items-center gap-2"><img src="logo.png" class="sifty-logo" alt=""> Sifty AI - Chat</b><div id="chatBox" class="mt-3 space-y-3 max-h-72 overflow-y-auto" aria-live="polite"></div><div class="flex gap-2 mt-3 text-xs flex-wrap" id="quick"></div><div class="flex gap-2 mt-2"><input id="chatInput" maxlength="500" class="flex-1 bg-zinc-900 border border-zinc-700 rounded-full px-4 py-2 text-sm outline-none" data-ip="chatPh" aria-label="Chat"><button onclick="sendChat()" class="gold px-4 rounded-full font-bold">➤</button></div></div>
-
     <footer class="border-t border-zinc-800 mt-10 pt-6 pb-4 text-center">
     <p class="text-xs text-zinc-500">© <span id="footerYear">2026</span> SiftCoin — Sifty AI</p>
     <p id="footerSub" class="text-[11px] text-zinc-600 mt-1">Solana Memecoin Risk Scanner • Not financial advice. DYOR.</p>
   </footer>
 </main>
-<!-- PRO COMING SOON MODAL - NO PAYMENT, NO PAYPAL, NO QRIS -->
 <div id="pricingModal" class="hidden fixed inset-0 bg-black/80 z-[60] flex items-center justify-center px-4"><div class="card p-5 w-full max-w-md max-h-[90vh] overflow-y-auto"><div class="flex justify-between items-center"><b id="pricingTitle">👑 SIFTY PRO — Coming Soon</b><button onclick="closePricing()" class="text-zinc-400 text-xl">✕</button></div>
 <p id="pricingDesc" class="text-xs text-zinc-400 mt-1">PRO is coming soon. Prices below are planned prices. Payment is not available yet.</p>
 <div class="grid grid-cols-3 gap-2 mt-4 text-center text-xs" id="planBtns">
@@ -109,9 +98,10 @@
 <p class="text-[11px] text-zinc-500 text-center pt-1" data-i="walletTip">Phantom is the most used in Indonesia. If not detected on mobile, open siftcoin.fun from inside Phantom app &gt; Browser.</p></div></div></div>
 <div id="adModal" class="hidden fixed inset-0 bg-black/80 z-[70] flex items-center justify-center px-4"><div class="card p-5 w-full max-w-sm text-center"><b>Ad</b><p class="text-sm text-zinc-400 mt-2">Thanks for using Sifty AI</p><button id="adClose" onclick="closeAd()" disabled class="w-full gold font-bold py-2.5 rounded-lg text-sm mt-4">Please wait...</button></div></div>
 <script>
+// ===== FIXED - LOGIN MENTAL FIX - PUBLISHABLE KEY VERSION =====
 const SUPABASE_URL = 'https://plfjfxglxpqcozefqsoz.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_lw2yyRzwuqFFTPeABXp0_w_N2pDDFzo';
-let sb=null; try{ if(window.supabase) sb=window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); }catch(e){ console.error('Supabase init failed', e); }
+let sb=null; try{ if(window.supabase) sb=window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storage: window.localStorage } }); }catch(e){ console.error('Supabase init failed', e); }
 const SOL='So11111111111111111111111111111111111111112'; const B58=/^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
 let TRENDING=[]; let lang='EN'; let session=null; let authMode='login'; let lastScan=null; let currentCoin=''; let lastContext=''; let adTimer=null;
 let isPro=false; let currentAI='scanner'; let lastWatchData=null; let selectedPlan='monthly';
@@ -156,7 +146,7 @@ function doTrendScan(ca){ $('caInput').value=ca; scanCoin(); window.scrollTo({to
 function openLogin(mode){ authMode=(mode==='reset'||mode==='newpass')?mode:(mode==='signup'?'signup':'login'); const m=$('loginModal'); m.classList.remove('hidden'); const isReset=(authMode==='reset'); const isNew=(authMode==='newpass'); $('authTitle').textContent=isReset?t('resetT'):isNew?t('newPassT'):authMode==='signup'?t('signupT'):t('loginT'); $('googleWrap').style.display=(isReset||isNew)?'none':'block'; $('emailWrap').style.display=isNew?'none':'block'; $('passWrap').style.display=isReset?'none':'block'; $('passLabel').textContent=isNew?t('newPass'):t('pass'); $('authSubmit').textContent=isReset?t('sendReset'):isNew?t('savePass'):authMode==='signup'?t('doSignup'):t('doLogin'); $('authSwitch').textContent=isReset||isNew?t('backToLogin'):authMode==='signup'?t('toLogin'):t('toSignup'); $('forgotBtn').style.display=(isReset||isNew)?'none':'block'; $('authMsg').textContent=''; }
 function closeLogin(){ $('loginModal').classList.add('hidden'); }
 function switchAuth(){ if(authMode==='reset'||authMode==='newpass') openLogin('login'); else openLogin(authMode==='login'?'signup':'login'); }
-async function submitAuth(){ const msg=$('authMsg'); const email=$('authEmail').value.trim(); const pw=$('authPass').value; if(authMode==='reset'){ if(!sb){ msg.textContent=t('supaMissing'); return; } if(!email){ msg.textContent=t('needEmail'); return; } const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname+'#reset'}); msg.textContent=error?error.message:t('resetSent'); return; } if(authMode==='newpass'){ if(pw.length<8){ msg.textContent=t('pw8'); return; } const {error}=await sb.auth.updateUser({password:pw}); msg.textContent=error?error.message:t('passUpdated'); if(!error) setTimeout(()=>closeLogin(),1200); return; } if(!sb){ msg.textContent=t('supaMissing'); return; } if(!email){ msg.textContent=t('needEmail'); return; } if(pw.length<8){ msg.textContent=t('pw8'); return; } let res; if(authMode==='signup') res=await sb.auth.signUp({email,password:pw}); else res=await sb.auth.signInWithPassword({email,password:pw}); if(res.error){ msg.textContent=res.error.message; msg.className='text-xs mt-3 min-h-[1rem] text-red-400'; return; } if(authMode==='signup'&&!res.data.session){ msg.textContent=t('checkEmail'); return; } closeLogin(); await refreshSession(); }
+async function submitAuth(){ const msg=$('authMsg'); const email=$('authEmail').value.trim(); const pw=$('authPass').value; if(authMode==='reset'){ if(!sb){ msg.textContent=t('supaMissing'); return; } if(!email){ msg.textContent=t('needEmail'); return; } const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname+'#reset'}); msg.textContent=error?error.message:t('resetSent'); return; } if(authMode==='newpass'){ if(pw.length<8){ msg.textContent=t('pw8'); return; } const {error}=await sb.auth.updateUser({password:pw}); msg.textContent=error?error.message:t('passUpdated'); if(!error) setTimeout(()=>closeLogin(),1200); return; } if(!sb){ msg.textContent=t('supaMissing'); return; } if(!email){ msg.textContent=t('needEmail'); return; } if(pw.length<8){ msg.textContent=t('pw8'); return; } let res; if(authMode==='signup') res=await sb.auth.signUp({email,password:pw}); else res=await sb.auth.signInWithPassword({email,password:pw}); if(res.error){ msg.textContent=res.error.message; msg.className='text-xs mt-3 min-h-[1rem] text-red-400'; return; } if(authMode==='signup'&&!res.data.session){ msg.textContent=t('checkEmail'); return; } session=res.data.session; closeLogin(); refreshUI(); }
 async function googleLogin(){ if(!sb){ $('authMsg').textContent=t('supaMissing'); return; } await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}}); }
 async function logout(){ if(sb) await sb.auth.signOut(); session=null; refreshUI(); }
 async function refreshSession(){ if(!sb) return; const {data}=await sb.auth.getSession(); session=data.session; refreshUI(); }
@@ -178,8 +168,8 @@ async function connectGeneric(name){ const providers={phantom:window.solana?.isP
 async function disconnectWallet(){ try{ if(walletName==='phantom'&&window.solana) await window.solana.disconnect(); }catch(e){} walletAddr=null; walletName=''; updateWalletUI(); }
 function openJupiter(mint){ if(!session) return openLogin('login'); if(!window.Jupiter){ alert(t('jupWait')); return; } try{ window.Jupiter.close(); }catch(e){} window.Jupiter.init({ displayMode:'modal', formProps: mint?{initialInputMint:SOL,initialOutputMint:mint}:{initialInputMint:SOL,initialOutputMint:SOL}, onSuccess:({txid})=>addChat('Sifty',t('swapOk')+'https://solscan.io/tx/'+txid), onSwapError:()=>addChat('Sifty',t('swapErr')) }); }
 function openAd(){ const m=$('adModal'); m.classList.remove('hidden'); let s=5; const btn=$('adClose'); btn.disabled=true; btn.textContent='Please wait '+s+'s'; clearInterval(adTimer); adTimer=setInterval(()=>{ s--; if(s<=0){ clearInterval(adTimer); btn.disabled=false; btn.textContent='Close Ad'; } else btn.textContent='Please wait '+s+'s'; },1000); }
-function closeAd(){ $('adModal').classList.add('hidden'); clearInterval(adTimer); } 
-  document.addEventListener('DOMContentLoaded',()=>{ try{ setLang('EN'); const fy=$('footerYear'); if(fy) fy.textContent=new Date().getFullYear(); addChat('Sifty',t('hello')); renderQuick(); updateProUI(); updateProPrices(); if(location.hash.includes('reset')||location.hash.includes('type=recovery')) openLogin('newpass'); if(sb){ sb.auth.onAuthStateChange(()=>refreshSession()); refreshSession(); } else refreshUI(); }catch(e){ console.error('init error',e); } try{ loadTrending(); }catch(e){ console.error('trending init error',e); } setTimeout(()=>{ if(!TRENDING.length) loadTrending(); },1500); });
+function closeAd(){ $('adModal').classList.add('hidden'); clearInterval(adTimer); }
+  document.addEventListener('DOMContentLoaded',()=>{ try{ setLang('EN'); const fy=$('footerYear'); if(fy) fy.textContent=new Date().getFullYear(); addChat('Sifty',t('hello')); renderQuick(); updateProUI(); updateProPrices(); if(location.hash.includes('reset')||location.hash.includes('type=recovery')) openLogin('newpass'); if(sb){ sb.auth.onAuthStateChange((event, sess)=>{ session=sess; refreshUI(); }); refreshSession(); } else refreshUI(); }catch(e){ console.error('init error',e); } try{ loadTrending(); }catch(e){ console.error('trending init error',e); } setTimeout(()=>{ if(!TRENDING.length) loadTrending(); },1500); });
 </script>
 </body>
 </html>
