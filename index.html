@@ -98,7 +98,7 @@
 <p class="text-[11px] text-zinc-500 text-center pt-1" data-i="walletTip">Phantom is the most used in Indonesia. If not detected on mobile, open siftcoin.fun from inside Phantom app &gt; Browser.</p></div></div></div>
 <div id="adModal" class="hidden fixed inset-0 bg-black/80 z-[70] flex items-center justify-center px-4"><div class="card p-5 w-full max-w-sm text-center"><b>Ad</b><p class="text-sm text-zinc-400 mt-2">Thanks for using Sifty AI</p><button id="adClose" onclick="closeAd()" disabled class="w-full gold font-bold py-2.5 rounded-lg text-sm mt-4">Please wait...</button></div></div>
 <script>
-// ===== SIFTCOIN FIXED - GOOGLE OAUTH + LOGIN MENTAL FIX =====
+// ===== SIFTCOIN FIXED - GOOGLE REDIRECT DIKUNCI KE WWW =====
 const SUPABASE_URL = 'https://plfjfxglxpqcozefqsoz.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_lw2yyRzwuqFFTPeABXp0_w_N2pDDFzo';
 let sb=null;
@@ -149,8 +149,8 @@ function doTrendScan(ca){ $('caInput').value=ca; scanCoin(); window.scrollTo({to
 function openLogin(mode){ authMode=(mode==='reset'||mode==='newpass')?mode:(mode==='signup'?'signup':'login'); const m=$('loginModal'); m.classList.remove('hidden'); const isReset=(authMode==='reset'); const isNew=(authMode==='newpass'); $('authTitle').textContent=isReset?t('resetT'):isNew?t('newPassT'):authMode==='signup'?t('signupT'):t('loginT'); $('googleWrap').style.display=(isReset||isNew)?'none':'block'; $('emailWrap').style.display=isNew?'none':'block'; $('passWrap').style.display=isReset?'none':'block'; $('passLabel').textContent=isNew?t('newPass'):t('pass'); $('authSubmit').textContent=isReset?t('sendReset'):isNew?t('savePass'):authMode==='signup'?t('doSignup'):t('doLogin'); $('authSwitch').textContent=isReset||isNew?t('backToLogin'):authMode==='signup'?t('toLogin'):t('toSignup'); $('forgotBtn').style.display=(isReset||isNew)?'none':'block'; $('authMsg').textContent=''; }
 function closeLogin(){ $('loginModal').classList.add('hidden'); }
 function switchAuth(){ if(authMode==='reset'||authMode==='newpass') openLogin('login'); else openLogin(authMode==='login'?'signup':'login'); }
-async function submitAuth(){ const msg=$('authMsg'); const email=$('authEmail').value.trim(); const pw=$('authPass').value; if(authMode==='reset'){ if(!sb){ msg.textContent=t('supaMissing'); return; } if(!email){ msg.textContent=t('needEmail'); return; } const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname+'#reset'}); msg.textContent=error?error.message:t('resetSent'); return; } if(authMode==='newpass'){ if(pw.length<8){ msg.textContent=t('pw8'); return; } const {error}=await sb.auth.updateUser({password:pw}); msg.textContent=error?error.message:t('passUpdated'); if(!error) setTimeout(()=>closeLogin(),1200); return; } if(!sb){ msg.textContent=t('supaMissing'); return; } if(!email){ msg.textContent=t('needEmail'); return; } if(pw.length<8){ msg.textContent=t('pw8'); return; } let res; if(authMode==='signup') res=await sb.auth.signUp({email,password:pw}); else res=await sb.auth.signInWithPassword({email,password:pw}); if(res.error){ msg.textContent=res.error.message; msg.className='text-xs mt-3 min-h-[1rem] text-red-400'; return; } if(authMode==='signup'&&!res.data.session){ msg.textContent=t('checkEmail'); return; } session=res.data.session; closeLogin(); refreshUI(); }
-async function googleLogin(){ if(!sb){ $('authMsg').textContent=t('supaMissing'); return; } await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}}); }
+async function submitAuth(){ const msg=$('authMsg'); const email=$('authEmail').value.trim(); const pw=$('authPass').value; if(authMode==='reset'){ if(!sb){ msg.textContent=t('supaMissing'); return; } if(!email){ msg.textContent=t('needEmail'); return; } const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:'https://www.siftcoin.fun/#reset'}); msg.textContent=error?error.message:t('resetSent'); return; } if(authMode==='newpass'){ if(pw.length<8){ msg.textContent=t('pw8'); return; } const {error}=await sb.auth.updateUser({password:pw}); msg.textContent=error?error.message:t('passUpdated'); if(!error) setTimeout(()=>closeLogin(),1200); return; } if(!sb){ msg.textContent=t('supaMissing'); return; } if(!email){ msg.textContent=t('needEmail'); return; } if(pw.length<8){ msg.textContent=t('pw8'); return; } let res; if(authMode==='signup') res=await sb.auth.signUp({email,password:pw}); else res=await sb.auth.signInWithPassword({email,password:pw}); if(res.error){ msg.textContent=res.error.message; msg.className='text-xs mt-3 min-h-[1rem] text-red-400'; return; } if(authMode==='signup'&&!res.data.session){ msg.textContent=t('checkEmail'); return; } session=res.data.session; closeLogin(); refreshUI(); }
+async function googleLogin(){ if(!sb){ $('authMsg').textContent=t('supaMissing'); return; } await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:'https://www.siftcoin.fun/'}}); }
 async function logout(){ if(sb) await sb.auth.signOut(); session=null; refreshUI(); }
 async function refreshSession(){ if(!sb) return; const {data}=await sb.auth.getSession(); session=data.session; refreshUI(); }
 function refreshUI(){ $('authOut').classList.toggle('hidden',!!session); $('authIn').classList.toggle('hidden',!session); if(session){ $('userEmail').textContent=session.user.email||''; } updateScansLeft(); updateProUI(); updateProPrices(); }
@@ -181,12 +181,9 @@ document.addEventListener('DOMContentLoaded', async ()=>{
     if(location.hash.includes('reset')||location.hash.includes('type=recovery')) openLogin('newpass');
     if(sb){
       sb.auth.onAuthStateChange((event, sess)=>{ if(sess){ session=sess; refreshUI(); } else if(event==='SIGNED_OUT'){ session=null; refreshUI(); } });
-      // Kasih waktu Supabase baca #access_token dari Google
       await new Promise(r=>setTimeout(r, 900));
       await refreshSession();
-      // Coba lagi sekali lagi, kadang token telat 1 detik
       setTimeout(async()=>{ if(!session) await refreshSession(); }, 1500);
-      // Bersihin hash token dari URL biar rapi, tapi session udah ke-save
       if(location.hash.includes('access_token')){ history.replaceState(null,'',location.pathname); }
     } else refreshUI();
   }catch(e){ console.error('init error',e); }
