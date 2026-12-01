@@ -98,10 +98,13 @@
 <p class="text-[11px] text-zinc-500 text-center pt-1" data-i="walletTip">Phantom is the most used in Indonesia. If not detected on mobile, open siftcoin.fun from inside Phantom app &gt; Browser.</p></div></div></div>
 <div id="adModal" class="hidden fixed inset-0 bg-black/80 z-[70] flex items-center justify-center px-4"><div class="card p-5 w-full max-w-sm text-center"><b>Ad</b><p class="text-sm text-zinc-400 mt-2">Thanks for using Sifty AI</p><button id="adClose" onclick="closeAd()" disabled class="w-full gold font-bold py-2.5 rounded-lg text-sm mt-4">Please wait...</button></div></div>
 <script>
-// ===== FIXED - LOGIN MENTAL FIX - PUBLISHABLE KEY VERSION =====
+// ===== SIFTCOIN FIXED - GOOGLE OAUTH + LOGIN MENTAL FIX =====
 const SUPABASE_URL = 'https://plfjfxglxpqcozefqsoz.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_lw2yyRzwuqFFTPeABXp0_w_N2pDDFzo';
-let sb=null; try{ if(window.supabase) sb=window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storage: window.localStorage } }); }catch(e){ console.error('Supabase init failed', e); }
+let sb=null;
+try{
+  if(window.supabase) sb=window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: 'siftcoin-auth', storage: window.localStorage } });
+}catch(e){ console.error('Supabase init failed', e); }
 const SOL='So11111111111111111111111111111111111111112'; const B58=/^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
 let TRENDING=[]; let lang='EN'; let session=null; let authMode='login'; let lastScan=null; let currentCoin=''; let lastContext=''; let adTimer=null;
 let isPro=false; let currentAI='scanner'; let lastWatchData=null; let selectedPlan='monthly';
@@ -169,7 +172,27 @@ async function disconnectWallet(){ try{ if(walletName==='phantom'&&window.solana
 function openJupiter(mint){ if(!session) return openLogin('login'); if(!window.Jupiter){ alert(t('jupWait')); return; } try{ window.Jupiter.close(); }catch(e){} window.Jupiter.init({ displayMode:'modal', formProps: mint?{initialInputMint:SOL,initialOutputMint:mint}:{initialInputMint:SOL,initialOutputMint:SOL}, onSuccess:({txid})=>addChat('Sifty',t('swapOk')+'https://solscan.io/tx/'+txid), onSwapError:()=>addChat('Sifty',t('swapErr')) }); }
 function openAd(){ const m=$('adModal'); m.classList.remove('hidden'); let s=5; const btn=$('adClose'); btn.disabled=true; btn.textContent='Please wait '+s+'s'; clearInterval(adTimer); adTimer=setInterval(()=>{ s--; if(s<=0){ clearInterval(adTimer); btn.disabled=false; btn.textContent='Close Ad'; } else btn.textContent='Please wait '+s+'s'; },1000); }
 function closeAd(){ $('adModal').classList.add('hidden'); clearInterval(adTimer); }
-  document.addEventListener('DOMContentLoaded',()=>{ try{ setLang('EN'); const fy=$('footerYear'); if(fy) fy.textContent=new Date().getFullYear(); addChat('Sifty',t('hello')); renderQuick(); updateProUI(); updateProPrices(); if(location.hash.includes('reset')||location.hash.includes('type=recovery')) openLogin('newpass'); if(sb){ sb.auth.onAuthStateChange((event, sess)=>{ session=sess; refreshUI(); }); refreshSession(); } else refreshUI(); }catch(e){ console.error('init error',e); } try{ loadTrending(); }catch(e){ console.error('trending init error',e); } setTimeout(()=>{ if(!TRENDING.length) loadTrending(); },1500); });
+// ===== FIX GOOGLE: Tunggu token kebaca dulu baru render UI =====
+document.addEventListener('DOMContentLoaded', async ()=>{
+  try{
+    setLang('EN');
+    const fy=$('footerYear'); if(fy) fy.textContent=new Date().getFullYear();
+    addChat('Sifty',t('hello')); renderQuick(); updateProUI(); updateProPrices();
+    if(location.hash.includes('reset')||location.hash.includes('type=recovery')) openLogin('newpass');
+    if(sb){
+      sb.auth.onAuthStateChange((event, sess)=>{ if(sess){ session=sess; refreshUI(); } else if(event==='SIGNED_OUT'){ session=null; refreshUI(); } });
+      // Kasih waktu Supabase baca #access_token dari Google
+      await new Promise(r=>setTimeout(r, 900));
+      await refreshSession();
+      // Coba lagi sekali lagi, kadang token telat 1 detik
+      setTimeout(async()=>{ if(!session) await refreshSession(); }, 1500);
+      // Bersihin hash token dari URL biar rapi, tapi session udah ke-save
+      if(location.hash.includes('access_token')){ history.replaceState(null,'',location.pathname); }
+    } else refreshUI();
+  }catch(e){ console.error('init error',e); }
+  try{ loadTrending(); }catch(e){ console.error('trending init error',e); }
+  setTimeout(()=>{ if(!TRENDING.length) loadTrending(); },1500);
+});
 </script>
 </body>
 </html>
