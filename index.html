@@ -172,6 +172,23 @@ async function disconnectWallet(){ try{ if(walletName==='phantom'&&window.solana
 function openJupiter(mint){ if(!session) return openLogin('login'); if(!window.Jupiter){ alert(t('jupWait')); return; } try{ window.Jupiter.close(); }catch(e){} window.Jupiter.init({ displayMode:'modal', formProps: mint?{initialInputMint:SOL,initialOutputMint:mint}:{initialInputMint:SOL,initialOutputMint:SOL}, onSuccess:({txid})=>addChat('Sifty',t('swapOk')+'https://solscan.io/tx/'+txid), onSwapError:()=>addChat('Sifty',t('swapErr')) }); }
 function openAd(){ const m=$('adModal'); m.classList.remove('hidden'); let s=5; const btn=$('adClose'); btn.disabled=true; btn.textContent='Please wait '+s+'s'; clearInterval(adTimer); adTimer=setInterval(()=>{ s--; if(s<=0){ clearInterval(adTimer); btn.disabled=false; btn.textContent='Close Ad'; } else btn.textContent='Please wait '+s+'s'; },1000); }
 function closeAd(){ $('adModal').classList.add('hidden'); clearInterval(adTimer); }
+// ===== PAKSA BACA TOKEN GOOGLE MANUAL =====
+async function forceReadToken(){
+  try{
+    if(!sb) return false;
+    if(location.hash && location.hash.includes('access_token')){
+      const p = new URLSearchParams(location.hash.replace('#','?'));
+      const at = p.get('access_token');
+      const rt = p.get('refresh_token');
+      if(at && rt){
+        const {data, error} = await sb.auth.setSession({access_token: at, refresh_token: rt});
+        if(data && data.session){ session = data.session; refreshUI(); return true; }
+        console.error('setSession error', error);
+      }
+    }
+  }catch(e){ console.error('forceRead', e); }
+  return false;
+}
 // ===== FIX GOOGLE: Tunggu token kebaca dulu baru render UI =====
 document.addEventListener('DOMContentLoaded', async ()=>{
   try{
@@ -181,6 +198,7 @@ document.addEventListener('DOMContentLoaded', async ()=>{
     if(location.hash.includes('reset')||location.hash.includes('type=recovery')) openLogin('newpass');
     if(sb){
       sb.auth.onAuthStateChange((event, sess)=>{ if(sess){ session=sess; refreshUI(); } else if(event==='SIGNED_OUT'){ session=null; refreshUI(); } });
+      await forceReadToken();
       await new Promise(r=>setTimeout(r, 900));
       await refreshSession();
       setTimeout(async()=>{ if(!session) await refreshSession(); }, 1500);
