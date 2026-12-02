@@ -172,10 +172,17 @@ async function disconnectWallet(){ try{ if(walletName==='phantom'&&window.solana
 function openJupiter(mint){ if(!session) return openLogin('login'); if(!window.Jupiter){ alert(t('jupWait')); return; } try{ window.Jupiter.close(); }catch(e){} window.Jupiter.init({ displayMode:'modal', formProps: mint?{initialInputMint:SOL,initialOutputMint:mint}:{initialInputMint:SOL,initialOutputMint:SOL}, onSuccess:({txid})=>addChat('Sifty',t('swapOk')+'https://solscan.io/tx/'+txid), onSwapError:()=>addChat('Sifty',t('swapErr')) }); }
 function openAd(){ const m=$('adModal'); m.classList.remove('hidden'); let s=5; const btn=$('adClose'); btn.disabled=true; btn.textContent='Please wait '+s+'s'; clearInterval(adTimer); adTimer=setInterval(()=>{ s--; if(s<=0){ clearInterval(adTimer); btn.disabled=false; btn.textContent='Close Ad'; } else btn.textContent='Please wait '+s+'s'; },1000); }
 function closeAd(){ $('adModal').classList.add('hidden'); clearInterval(adTimer); }
-// ===== PAKSA BACA TOKEN GOOGLE MANUAL =====
+// ===== PAKSA BACA TOKEN GOOGLE MANUAL - PKCE + IMPLICIT =====
 async function forceReadToken(){
   try{
     if(!sb) return false;
+    const urlParams = new URLSearchParams(location.search);
+    const code = urlParams.get('code');
+    if(code){
+      const {data, error} = await sb.auth.exchangeCodeForSession(code);
+      if(data && data.session){ session = data.session; refreshUI(); return true; }
+      console.error('exchangeCode error', error);
+    }
     if(location.hash && location.hash.includes('access_token')){
       const p = new URLSearchParams(location.hash.replace('#','?'));
       const at = p.get('access_token');
